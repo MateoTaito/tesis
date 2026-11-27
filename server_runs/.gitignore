@@ -4,3 +4,6 @@ data/merged/
 logs/
 .supervisor.lock
 __pycache__/
+# residuos de tests locales
+data/slim/smoke_*
+data/slim/perstep_test_*

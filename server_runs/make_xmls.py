@@ -100,6 +100,8 @@ SPECS = [
      ['0.005', '0.01', '0.015', '0.02', '0.025'], ['strategic'], ['1', '5'], True),
     ('smoke', 'Smoke', 2, 200, ['0.02'], ['random'], ['1'], False,
      '100', '5'),
+    ('perstep_test', 'PerStepTest', 2, 300, ['0.02'], ['strategic'], ['1'], True,
+     '100', '5'),
 ]
 
 for spec in SPECS:

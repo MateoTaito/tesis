@@ -49,18 +49,14 @@ def main():
         w.writerow(header)
         for _ in range(META_ROWS + 1):
             next(fi)
-        cur_run, first = None, True
         for row in csv.reader(fi):
             if len(row) != len(header):
                 continue
             run = row[i_run]
-            if run != cur_run:
-                cur_run, first = run, True
             step = int(float(row[i_step]))
-            if first or step % k == 0:
+            if step % k == 0:
                 w.writerow(row)
                 written += 1
-                first = False
             last_row[run] = row
         for run, row in last_row.items():
             if int(float(row[i_step])) % k != 0:

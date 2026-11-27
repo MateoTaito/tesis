@@ -85,44 +85,42 @@ def main():
 
     os.makedirs(MERGED, exist_ok=True)
     out = os.path.join(MERGED, f'{tag}.csv')
-    assigned = Counter()          # runs ya asignados por celda
-    sigs = set()                  # firmas de runs para detectar seeds repetidas
-    dups = 0
+    assigned = Counter()      # runs asignados por celda
+    run_ids = {}              # (archivo, celda, run original) -> run nuevo
+    acc = {}                  # run nuevo -> [n_filas, ultima_fila_metricas]
     total = 0
-
-    def close_run(key, n, last):
-        nonlocal dups
-        if key is None:
-            return
-        sig = (key, n, last)
-        if sig in sigs:
-            dups += 1
-        else:
-            sigs.add(sig)
 
     with open(out, 'w', newline='', encoding='utf-8') as fo:
         w = csv.writer(fo)
         w.writerows([next(csv.reader([line.rstrip('\n')])) for line in meta])
         w.writerow(header + ['batch'])
-        cur_key = cur_orig = cur_new = None
-        cur_n, cur_last = 0, None
         for p in files:
             bname = os.path.basename(p)
             for r in stream(p):
                 if len(r) != len(header):
                     continue
                 key = tuple(r[i] for i in param_idx)
-                if key != cur_key or r[i_run] != cur_orig:
-                    close_run(cur_key, cur_n, cur_last)
+                rid = (bname, key, r[i_run])
+                if rid not in run_ids:
                     assigned[key] += 1
-                    cur_key, cur_orig, cur_new = key, r[i_run], assigned[key]
-                    cur_n, cur_last = 0, None
-                r[i_run] = str(cur_new)
-                cur_n += 1
-                cur_last = tuple(r[i] for i in metric_idx)
+                    run_ids[rid] = assigned[key]
+                    acc[run_ids[rid]] = [0, None]
+                new = run_ids[rid]
+                r[i_run] = str(new)
+                a = acc[new]
+                a[0] += 1
+                a[1] = tuple(r[i] for i in metric_idx)
                 total += 1
                 w.writerow(r + [bname])
-        close_run(cur_key, cur_n, cur_last)
+
+    sigs, dups = set(), 0
+    for rid, new in run_ids.items():
+        n, last = acc[new]
+        sig = (rid[1], n, last)
+        if sig in sigs:
+            dups += 1
+        else:
+            sigs.add(sig)
 
     per_cell, _ = count_runs(files, header)
     mn = min(per_cell.values()) if per_cell else 0

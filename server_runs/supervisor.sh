@@ -16,6 +16,7 @@ MAX_LOAD_FRACTION="${MAX_LOAD_FRACTION:-0.6}"
 GATE_SLEEP="${GATE_SLEEP:-300}"
 
 # tag | xml | objetivo por celda | runs por invocacion
+# Se puede sustituir con SUPERVISOR_PLAN=archivo (lineas "tag|xml|target|inc")
 PLAN=(
   "strategic_50k|strategic_50k_perstep|30|5"
   "random_50k|random_50k_final|30|10"
@@ -25,6 +26,15 @@ PLAN=(
 )
 
 log(){ echo "[$(date '+%F %T')] $*" | tee -a "$LOGS/supervisor.log"; }
+
+if [ -n "${SUPERVISOR_PLAN:-}" ] && [ -f "$SUPERVISOR_PLAN" ]; then
+  PLAN=()
+  while IFS= read -r line; do
+    [ -z "$line" ] && continue
+    case "$line" in \#*) continue;; esac
+    PLAN+=("$line")
+  done < "$SUPERVISOR_PLAN"
+fi
 
 if [ "${1:-}" = "--plan" ]; then
   for p in "${PLAN[@]}"; do IFS='|' read -r tag xml tgt inc <<< "$p"; echo "$tag: $xml target=$tgt inc=$inc"; done
@@ -47,6 +57,7 @@ gate(){
 
 commit_push(){
   local msg="$1"
+  if [ "${DRY_RUN:-0}" = "1" ]; then log "[dry-run] commit: $msg"; return 0; fi
   git -C "$ROOT" add -A server_runs/data server_runs/STATUS.md 2>/dev/null
   if git -C "$ROOT" diff --cached --quiet; then log "sin cambios que commitear"; return 0; fi
   git -C "$ROOT" commit -q -m "$msg" || { log "WARN commit fallo"; return 0; }
@@ -67,6 +78,15 @@ post(){ # tag xml
   "$PY" "$HERE/downsample.py" "$1" 100 >> "$LOGS/supervisor.log" 2>&1
   "$PY" "$HERE/status.py" >> "$LOGS/supervisor.log" 2>&1
 }
+
+if [ "${1:-}" = "--selftest" ]; then
+  log "=== SELFTEST (plan reducido, DRY_RUN=${DRY_RUN:-0}) ==="
+  gate; run_one smoke smoke || { log "selftest: run fallo"; exit 1; }
+  post smoke smoke 2
+  commit_push "selftest"
+  log "=== SELFTEST OK ==="
+  exit 0
+fi
 
 if [ "${1:-}" = "--once" ]; then
   TAG="${2:?falta tag}"

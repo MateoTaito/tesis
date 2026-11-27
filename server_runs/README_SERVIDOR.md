@@ -120,4 +120,13 @@ tar czf ~/respaldo_raw_$(date +%F).tgz server_runs/data/raw
 
 ```bash
 THREADS=6 MAX_LOAD_FRACTION=0.5 bash server_runs/supervisor.sh
+
+# correr solo un subconjunto (una linea por experimento: tag|xml|target|inc)
+cat > /tmp/plan.txt <<'PLAN'
+strategic_50k|strategic_50k_perstep|30|5
+PLAN
+SUPERVISOR_PLAN=/tmp/plan.txt bash server_runs/supervisor.sh
+
+# ensayo sin commit ni push
+DRY_RUN=1 bash server_runs/supervisor.sh --selftest
 ```
