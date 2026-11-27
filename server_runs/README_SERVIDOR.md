@@ -9,7 +9,7 @@ Todo funciona **sin sudo** y respeta a los otros usuarios (nice 19 + 8 hilos + g
 
 | Experimento | XML | Runs por invocación | Invocaciones | Total |
 |---|---|---|---|---|
-| strategic per-step 50k | `strategic_50k_perstep.xml` | 80 | 6 | 480 (N=30) |
+| strategic per-step 50k | `strategic_50k_perstep.xml` | 80 | 6 | 480 (N=30), ~5,2 GB |
 | random final 50k | `random_50k_final.xml` | 160 | 3 | 480 (N=30) |
 | income-level final 50k | `income_50k_final.xml` | 80 | 3 | 240 (N=15) |
 | controles per-step 50k | `controles_50k_perstep.xml` | 32 | 5 | 160 (N=5) |

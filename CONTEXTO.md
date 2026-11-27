@@ -76,7 +76,7 @@ más 300 runs a 100k para las celdas conflictivas.
 - estrategias: {random, strategic, income-level}
 - `period-frauds`: {1, 5}
 - `k=1`, `noise=0` pinneados; switches visuales en false.
-- **per-step solo para strategic** (480 runs, ~7 GB); random e income-level solo
+- **per-step solo para strategic** (480 runs, ~5,2 GB medidos: 215 B/fila); random e income-level solo
   valor final; controles per-step con N=5 (`random` e `income-level`, ~2,4 GB).
 - Se reportan **ambas métricas**: valor final y ventana 30k–50k.
 - `income-level` con N=15 (control negativo).
