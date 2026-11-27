@@ -1,6 +1,6 @@
 # Estado de las corridas en servidor
 
-Actualizado: 2026-11-26 22:15:48
+Actualizado: 2026-11-27 15:02:16
 
 | Experimento | N (min por celda) | Objetivo | Runs | Celdas | Estado |
 |---|---|---|---|---|---|
