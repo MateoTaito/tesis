@@ -1,8 +1,8 @@
 # Estado de las corridas en servidor
 
-Actualizado: 2026-11-26 22:02:11
+Actualizado: 2026-11-26 22:09:26
 
-| Experimento | N alcanzado (min por celda) | Objetivo | Filas | Celdas | Estado |
+| Experimento | N (min por celda) | Objetivo | Runs | Celdas | Estado |
 |---|---|---|---|---|---|
 | `strategic_50k` (strategic per-step 50k) | 0 | 30 | 0 | 0 | en curso |
 | `random_50k` (random final 50k) | 0 | 30 | 0 | 0 | en curso |

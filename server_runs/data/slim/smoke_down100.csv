@@ -1,0 +1,9 @@
+BehaviorSpace results (NetLogo 6.4.0),Table version 2.0
+/home/mts/Proyectos/Tesis/tesis/ABM_TESIS_FIXBOOKS.nlogo
+Smoke
+11/26/2026 22:09:26:231 -0300
+min-pxcor,max-pxcor,min-pycor,max-pycor
+0,29,0,29
+[run number],nr-tax-payers,nr-auditors,actual-audit-rate,tax-rate,penalty-rate,learning-rate,initial-Risk-aversion,treshold-influence-income,institutional-memory,audit-noise,visual-fraud-spread?,start-all-honest?,seed-fraud?,tax-payer-audit-selection,period-frauds,max-nr-simulated-steps,[step],mean [pct-income-report] of tax-payers,mean [risk-aversion] of tax-payers,PIAR_10000,PRA_10000,acum_frauds_detected,acum_frauds_perpretated,acum_frauds_perpretated_all_ags,SS_PIAR,SS_RA,count tax-payers with [sum fraud-detect-hist > 0] / count tax-payers,mean [fiscal-risk-score] of tax-payers,batch
+1,100,5,0.02,0.27,1.5,0.05,0.5,1.65,1,0,false,false,false,random,1,200,200,0.4237895033998835,0.4693186970068599,0,0,0,0,0,0,25,0.68,0,smoke_20261126_220922.csv
+2,100,5,0.02,0.27,1.5,0.05,0.5,1.65,1,0,false,false,false,random,1,200,200,0.4792062030128355,0.492383535181296,0,0,0,0,0,0,33,0.66,0,smoke_20261126_220922.csv
