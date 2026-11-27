@@ -1,6 +1,6 @@
 # Datos crudos y logs de corridas en servidor (no versionar)
-server_runs/data/raw/
-server_runs/data/merged/
-server_runs/logs/
-server_runs/.supervisor.lock
+data/raw/
+data/merged/
+logs/
+.supervisor.lock
 __pycache__/
