@@ -12,6 +12,7 @@ LOGS="$HERE/logs"
 mkdir -p "$LOGS" "$HERE/data/raw" "$HERE/data/merged" "$HERE/data/slim"
 
 THREADS="${THREADS:-8}"
+export THREADS
 MAX_LOAD_FRACTION="${MAX_LOAD_FRACTION:-0.6}"
 GATE_SLEEP="${GATE_SLEEP:-300}"
 
@@ -46,7 +47,9 @@ exec 9>"$HERE/.supervisor.lock"
 if ! flock -n 9; then echo "ya hay un supervisor corriendo"; exit 1; fi
 
 gate(){
-  local lim; lim=$(awk -v n="$(nproc)" -v f="$MAX_LOAD_FRACTION" 'BEGIN{printf "%.1f", n*f}')
+  # el limite nunca debe quedar por debajo de los hilos propios (deadlock)
+  local lim; lim=$(awk -v n="$(nproc)" -v f="$MAX_LOAD_FRACTION" -v t="$THREADS" \
+    'BEGIN{l=n*f; if (l < t+1) l=t+1; printf "%.1f", l}')
   while :; do
     local l; l=$(awk '{print $1}' /proc/loadavg)
     if awk -v l="$l" -v m="$lim" 'BEGIN{exit !(l<m)}'; then return 0; fi
