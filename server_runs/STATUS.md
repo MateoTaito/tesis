@@ -1,6 +1,6 @@
 # Estado de las corridas en servidor
 
-Actualizado: 2026-11-29 19:17:18
+Actualizado: 2026-11-29 19:20:05
 
 | Experimento | N (min por celda) | Objetivo | Runs | Celdas | Estado |
 |---|---|---|---|---|---|
@@ -11,3 +11,4 @@ Actualizado: 2026-11-29 19:17:18
 | `conflictivos_100k` (strategic per-step 100k) | 5 | 30 | 300 | 60 | en curso |
 
 **Global: EN CURSO**
+DONE 2026-11-29 19:22:42
