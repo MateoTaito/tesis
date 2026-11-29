@@ -1,6 +1,6 @@
 # Estado de las corridas en servidor
 
-Actualizado: 2026-11-29 16:37:01
+Actualizado: 2026-11-29 17:59:44
 
 | Experimento | N (min por celda) | Objetivo | Runs | Celdas | Estado |
 |---|---|---|---|---|---|
@@ -8,6 +8,6 @@ Actualizado: 2026-11-29 16:37:01
 | `random_50k` (random final 50k) | 10 | 30 | 480 | 48 | en curso |
 | `income_50k` (income-level final 50k) | 5 | 15 | 240 | 48 | en curso |
 | `controles_50k` (random+income per-step 50k) | 1 | 5 | 160 | 160 | en curso |
-| `conflictivos_100k` (strategic per-step 100k) | 5 | 30 | 250 | 50 | en curso |
+| `conflictivos_100k` (strategic per-step 100k) | 5 | 30 | 300 | 60 | en curso |
 
 **Global: EN CURSO**
