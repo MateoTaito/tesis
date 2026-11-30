@@ -34,7 +34,7 @@ y `Conclusiones` no existen aún (están comentadas en `main.tex`).
 | `ABM_TESIS_FIXBOOKS.nlogo` | **Modelo canónico actual**: igual al anterior + libros vivos (`income-reported = pct-income-report × income` cada tick, 3 líneas) |
 
 Verificación: los experimentos nuevos corren sobre `ABM_TESIS_FIXBOOKS.nlogo`
-(md5 `7e3ac2466c689fb1088a2a30382731b6`).
+(md5 `eaab6fc316d5d61ffb2801b622e800be`, idéntico en `main` y `server_exp_runs`).
 
 ## 4. Hallazgos establecidos
 
@@ -67,10 +67,11 @@ Verificación: los experimentos nuevos corren sobre `ABM_TESIS_FIXBOOKS.nlogo`
 | `Resultados_experimentos/Exp_confirmacion/ANALISIS_CONFIRMACION.md` | N=30 confirmatorio |
 | `Recursos/JUSTIFICACION_calibracion_chile.md` | Calibración a Chile (PGCT 2026) |
 
-## 6. Experimento definitivo (en preparación)
+## 6. Experimento definitivo (en ejecución, 27 nov 2026)
 
-Diseño acordado: **8 tasas × 3 estrategias × 2 PF × N=30 = 1.440 runs** a 50k ticks,
-más 300 runs a 100k para las celdas conflictivas.
+Diseño acordado: **8 tasas × 3 estrategias × 2 PF**, con N=30 para `strategic`/`random`,
+N=15 para `income-level` y N=5 para los controles per-step. En total **1.660 runs**:
+1.360 a 50k ticks + 300 a 100k para las celdas conflictivas.
 
 - `audit-rate`: {0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.035, 0.04}
 - estrategias: {random, strategic, income-level}
@@ -81,7 +82,9 @@ más 300 runs a 100k para las celdas conflictivas.
 - Se reportan **ambas métricas**: valor final y ventana 30k–50k.
 - `income-level` con N=15 (control negativo).
 
-Harness listo en `server_runs/` (ver `server_runs/README_SERVIDOR.md`).
+Harness en `server_runs/` (ver `server_runs/README_SERVIDOR.md`). Las corridas están
+en marcha en un servidor aparte, rama `server_exp_runs`; el estado autoritativo es
+`git show origin/server_exp_runs:server_runs/STATUS.md`.
 
 ## 7. Cómo correr en el servidor
 
@@ -112,7 +115,8 @@ bash server_runs/supervisor.sh
 
 ## 9. Próximos pasos (orden acordado)
 
-1. **Correr el experimento definitivo** en el servidor (harness listo).
+1. **Experimento definitivo**: corriendo en el servidor (rama `server_exp_runs`);
+   monitorear `STATUS.md` remoto.
 2. **Análisis de resultados** (cuando existan): zona de fase completa, ambas métricas.
 3. **100k** solo en celdas conflictivas (regla pre-registrada: no convergencia o
    fracción en techo entre 0.10 y 0.90).

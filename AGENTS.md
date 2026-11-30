@@ -1,12 +1,40 @@
-# AGENTS.md — Tesis Magíster: ABM Tax Evasion con Memoria Institucional
+# AGENTS.md — Tesis Magíster: ABM Tax Evasion (cobertura × focalización × memoria social)
 
 ## Projecto
 
-Tesis de magíster. Simulaciones NetLogo de evasión tributaria (modelo basado en agentes).
-- **Modelo base**: `ABM_Original.nlogo` (modelo de Canessa)
-- **Modelo de trabajo**: `ABM_TESIS_CHANGES.nlogo` — añade **memoria institucional** (auditores pueden revisar períodos pasados)
-- **Repo**: `git@github.com:MateoTaito/tesis.git` (branch `main`)
-- **Sin reglas estrictas de contribución** — es investigación académica, se itera libremente
+Tesis de magíster (UAI). Simulaciones NetLogo de evasión tributaria (modelo basado en
+agentes), extensión del modelo de Canessa–Peña–Quezada. Pregunta actual: **cómo
+interactúan la cobertura de fiscalización, la estrategia de selección y la memoria social**
+para producir cumplimiento alto, colapso o biestabilidad.
+
+- **Repo**: `git@github.com:MateoTaito/tesis.git` (rama `main`; experimentos en `server_exp_runs`)
+- **Enfoque A (26 nov 2026)**: la memoria institucional (`institutional-memory`,
+  `audit-noise`) **sale del relato**; queda pinneada en `k=1`, `noise=0` y solo como
+  brecha futura. No genera celdas experimentales.
+- **Sin reglas estrictas de contribución** — es investigación académica, se itera libremente.
+- Contexto de traspaso y estado detallado: `CONTEXTO.md`.
+
+## Modelos
+
+| Archivo | Rol |
+|---|---|
+| `ABM_Original.nlogo` | Referencia Canessa. **No tocar.** |
+| `ABM_TESIS_CHANGES.nlogo` | Extensión con memoria institucional + switches visuales |
+| `ABM_TESIS_FIXBOOKS.nlogo` | **Modelo canónico actual**: CHANGES + libros vivos (3 líneas: `income-reported = pct-income-report × income` cada tick) |
+
+md5 de `ABM_TESIS_FIXBOOKS.nlogo` (idéntico en `main` y `server_exp_runs`):
+`eaab6fc316d5d61ffb2801b622e800be`.
+
+## Estado actual (27 nov 2026)
+
+- **El experimento definitivo está corriendo en un servidor aparte**, rama
+  `server_exp_runs`, lanzado con `server_runs/supervisor.sh` dentro de `tmux`.
+- El estado autoritativo es el remoto:
+  `git show origin/server_exp_runs:server_runs/STATUS.md`. El `server_runs/STATUS.md`
+  local puede estar desactualizado.
+- **No lanzar el supervisor en esta máquina ni duplicar corridas** salvo pedido explícito.
+- Si se toca `server_runs/` mientras corre, no romper la interfaz de `supervisor.sh`,
+  `run_batch.sh`, nombres de tags ni el formato de `STATUS.md`.
 
 ## NetLogo
 
@@ -22,28 +50,45 @@ Wrappers en `~/.local/bin` (`netlogo`, `netlogo-headless`) — requiere `~/.loca
 
 ```bash
 netlogo-headless \
-  --model "ABM_TESIS_CHANGES.nlogo" \
-  --setup-file experiment.xml \
-  --experiment "my-experiment" \
+  --model "ABM_TESIS_FIXBOOKS.nlogo" \
+  --setup-file server_runs/xml/smoke.xml \
+  --experiment smoke \
   --table results.csv
 ```
 
-### Experimentos existentes
+### Experimentos
 
-- `Especificacion_Exper_emu_paper.md` — especificación del experimento `Exper_emu_paper` (interacción memoria social × estrategia de auditoría)
-- Los XML de experimentos se guardan dentro de los `.nlogo` o como archivos `.xml` separados
+- **Activo**: harness `server_runs/` — 5 XMLs generados por `make_xmls.py`, supervisor
+  reanudable, merge/downsample/status en streaming, commit+push automático. Ver
+  `server_runs/README_SERVIDOR.md`.
+- Diseño: 8 `audit-rate` × 3 estrategias × 2 `period-frauds`; N=30 `strategic`/`random`,
+  N=15 `income-level`, N=5 controles per-step. Total 1.660 runs (1.360 a 50k + 300 a
+  100k en celdas conflictivas).
+- **Históricos**: `Especificacion_Exper_emu_paper.md` (interacción memoria social ×
+  estrategia, previo al Enfoque A) y XMLs dentro de los `.nlogo`. No son el diseño vigente.
 
-## Modelo: Tax-Evation con Memoria Institucional
+## Modelo: Tax-Evasion
 
 ### Agentes
 - **tax-payers**: contribuyentes que deciden cuánto ingreso reportar (`pct-income-report`)
-- **auditors**: fiscalizadores con eficiencia imperfecta y memoria histórica
+- **auditors**: fiscalizadores con eficiencia imperfecta; `strategy` define a quién auditan
 
-### Feature clave: memoria institucional
-- `institutional-memory` (1–15): cuántos períodos hacia atrás pueden auditar
-- `audit-noise` (0–0.5): degradación de detección en períodos lejanos
-- Cada contribuyente mantiene `income-history` (FIFO) y `audited-periods` (ventana deslizante sincronizada: marca por `institutional-memory` ticks, no permanente)
-- Ver `Especificación ABM_ Tax-Evation_1_2_con_memoria_institucional.md` para detalle completo
+### Parámetros relevantes hoy
+- `audit-rate` (cobertura), `strategy` {`random`, `strategic`, `income-level`},
+  `period-frauds` {1, 5}, `penalty-rate`, `risk-aversion` y sus reglas de actualización.
+- `institutional-memory=1` y `audit-noise=0` pinneados (la maquinaria sigue en el modelo,
+  pero no se estudia).
+
+### Memoria institucional (legado, fuera del relato)
+- `institutional-memory` (1–15), `audit-noise` (0–0.5).
+- Cada contribuyente mantiene `income-history` (FIFO) y `audited-periods` (ventana
+  deslizante sincronizada).
+- Ver `Docu/Especificación ABM_ Tax-Evation_1_2_con_memoria_institucional.md`.
+
+### Libros vivos
+`ABM_TESIS_FIXBOOKS.nlogo` actualiza `income-reported` cada tick. Sin esto quedaba
+congelado en `setup` y los resultados no eran interpretables. Los libros vivos son
+load-bearing: cambian niveles, varianzas y el tipo de biestabilidad.
 
 ### Métricas principales
 - `PIAR_ticks`: serie temporal de % ingreso reportado
@@ -54,10 +99,12 @@ netlogo-headless \
 ## Análisis de resultados
 
 Scripts Python en `Resultados_experimentos/`:
-- `plot_interaction_analysis.py` — genera gráficos de interacción (líneas, barras, heatmap, facetas)
+- `plot_interaction_analysis.py` — gráficos de interacción (líneas, barras, heatmap, facetas)
 - `plot_interaction_analysis_3runs.py` — variante para múltiples repeticiones
-- Entorno: `Resultados_experimentos/venv/` (creado con `uv venv`, paquetes: `pandas`, `matplotlib`, `seaborn`, `numpy`). Los scripts legacy con paths absolutos `/home/MTS/UAI/...` fueron migrados a `Path(__file__).parent` (2026-10-14).
-- Los datos de entrada son CSV de BehaviorSpace (6 filas de metadata, datos desde fila 7)
+- `plot_full_inst_mem.py`, `plot_postfix.py` — análisis históricos
+- Entorno: `Resultados_experimentos/venv/` (`uv venv`; `pandas`, `matplotlib`, `seaborn`,
+  `numpy`). Scripts migrados a `Path(__file__).parent` (2026-10-14).
+- Los CSV de BehaviorSpace traen **6 filas de metadata**; datos desde la fila 7.
 
 ### Re-generar gráficos
 
@@ -69,22 +116,54 @@ python3 plot_interaction_analysis.py
 
 Si falta el venv: `uv venv Resultados_experimentos/venv && uv pip install --python Resultados_experimentos/venv/bin/python pandas matplotlib seaborn numpy`.
 
+## Hallazgos establecidos
+
+1. El "umbral 0.04" a 10k era transitorio; a 50k `strategic PF1` domina en todo el rango.
+2. Zona crítica ~0.02: `strategic PF5` colapsa en 0.015 (PIR 0.23–0.34),
+   indeterminado/bimodal en 0.02 (GMM 0.45/0.90) y satura desde 0.025. `random` es
+   determinista en todas las celdas.
+3. El fenómeno es del targeting, no de PF5: PF1 muestra lo mismo desplazado.
+4. Libros vivos: suben niveles, colapsan varianzas, eliminan el escape de PF1 y hacen
+   PF5 bimodal genuino.
+5. No hay contagio vecinal de evasión; solo se propaga la disuasión. La velocidad de
+   expansión del fraude no es medible; la de la auditoría sí.
+6. SII real: strategic (67% de horas al 2.8% de contribuyentes) pero cobertura 0.1–0.3%,
+   bajo el umbral del modelo. Ley 21.713: horizonte 3 años, denunciante anónimo,
+   fiscalización de grupos.
+
 ## Documentos de referencia
 
 | Archivo | Contenido |
 |---------|-----------|
-| `Especificación ABM_ Tax-Evation_1_2_con_memoria_institucional.md` | Especificación completa del modelo (agentes, variables, flujo de ticks) |
-| `Especificacion_Exper_emu_paper.md` | Parámetros del experimento de interacción |
-| `vODD_docs.pdf` | Protocolo ODD del modelo |
-| `Tax-Evation_ODD_Optional.svg` | Diagrama visual ODD |
-| `Resultados_experimentos/ANALYSIS_SUMMARY.txt` | Resumen de hallazgos de experimentos |
+| `CONTEXTO.md` | Traspaso de sesión: decisiones, estado, próximos pasos |
+| `Notas/00_indice.md` | Índice de las 6 notas de trabajo |
+| `Notas/05_cambio_de_fase.md` | Historia de los experimentos de fase |
+| `Notas/06_justificacion_sustantiva.md` | Anclaje SII / Ley 21.713 / literatura |
+| `Resultados_experimentos/Exp_phase_transition/ANALISIS_PHASE50k.md` | N=10 |
+| `Resultados_experimentos/Exp_trajectories/ANALISIS_TRAJECTORIES.md` | Trayectorias |
+| `Resultados_experimentos/Exp_fixbooks/ANALISIS_FIXBOOKS.md` | Comparación libros vivos |
+| `Resultados_experimentos/Exp_confirmacion/ANALISIS_CONFIRMACION.md` | N=30 confirmatorio |
+| `Recursos/JUSTIFICACION_calibracion_chile.md` | Calibración a Chile (PGCT 2026) |
+| `Docu/` | Especificación del modelo + ODD |
+| `Entregas taller/Escritto_final/EntregaFinal/` | Tesis LaTeX (`main.tex` y capítulos) |
 
 ## Notas para agentes
 
-- **No hay tests automatizados** — la verificación es visual (GUI) o por análisis de resultados CSV
-- **El modelo tarda miles de ticks** en converger; experimentos largos son normales (50k+ steps)
-- **Los experimentos se definen en XML** compatible con BehaviorSpace (DTD `behaviorspace.dtd`)
-- **Los CSV de salida tienen 6 filas de metadata** antes de los datos — los scripts de análisis las saltan
-- **No modificar `ABM_Original.nlogo`** — es la referencia base, todo cambio va en `ABM_TESIS_CHANGES.nlogo`
-- **Equivalencia bit-a-bit**: con `institutional-memory=1, audit-noise=0` (defaults del slider), `ABM_TESIS_CHANGES.nlogo` produce **resultados idénticos** a `ABM_Original.nlogo` bajo la misma seed (validado para seeds 42, 7, 100 en 1000 ticks con 3 estrategias). Esto se logra porque (a) la captura de historial se hace al inicio de `go` antes de `make-audit` (offset 0 = período actual) y (b) la guarda `any-audit-happened` evita que el `ask x [...]` se ejecute cuando el auditor no pasó la verificación de eficiencia, replicando exactamente la guarda del modelo original
-- **Estructura clave del fix** (2026-07-06): la captura de historial es `ask turtle w` por who-number (no `ask tax-payers`) para evitar consumo aleatorio del agentset; la auditoría está envuelta en `if any-audit-happened [...]` para mantener la guarda original
+- **No hay tests automatizados** — la verificación es visual (GUI) o por análisis de CSV.
+- **El modelo tarda miles de ticks** en converger; 50k+ ticks es lo normal.
+- **Los experimentos se definen en XML** compatible con BehaviorSpace (DTD `behaviorspace.dtd`).
+- **No modificar `ABM_Original.nlogo`** — todo cambio va en los modelos de tesis.
+- **Equivalencia bit-a-bit**: con `institutional-memory=1, audit-noise=0`,
+  `ABM_TESIS_CHANGES.nlogo` reproduce `ABM_Original.nlogo` (seeds 42, 7, 100; 1000 ticks;
+  3 estrategias). **FIXBOOKS no es equivalente**: los libros vivos cambian la dinámica.
+  El fix se apoya en (a) captura de historial al inicio de `go` antes de `make-audit` y
+  (b) guarda `any-audit-happened` para replicar la guarda original.
+- **Captura de historial**: `ask turtle w` por who-number (no `ask tax-payers`) para no
+  consumir aleatorio del agentset.
+- **Equivalencia/reglas**: no declarar resultados nuevos sin revisar N; toda extensión
+  secuencial de N debe declararse (N=10 y N=30 ya analizados).
+- **Pre-registrar reglas de decisión** antes de mirar resultados; reportar también
+  resultados nulos o incómodos (dip test incluido).
+- **Datos crudos no van a git**: `server_runs/data/raw/` y `data/merged/` están ignorados;
+  `data/slim/` (cada 100 ticks) y los finales sí se versionan.
+- **Español** en documentos; inglés solo si se apunta a revista.
