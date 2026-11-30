@@ -282,6 +282,8 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 
 **Lectura.**
 
+> **Advertencia inferencial.** Con bimodalidad, techos y varianzas desiguales, el contraste de medias (Welch) y el rank-sum (Wilcoxon) se reportan como **descriptivos**, no como pruebas de una diferencia poblacional. Wilcoxon detecta dominancia estocástica, no una diferencia de medianas, cuando las formas distribucionales difieren; por eso se acompaña de Cliff's δ.
+
 - En PF1, la separación es completa (Cliff = +1) en todas las tasas: no hay solapamiento entre strategic y random. La ventaja es máxima en 0.015–0.020.
 - En PF5, la separación también es completa pero **en contra** de strategic en 0.005–0.015 (Cliff = −1). En 0.020 es −0.94. En 0.025 el Cliff cambia a +0.61, pero la diferencia de medias es −0.017 y Welch p = 0.221: la “ventaja” es de forma/techo, no de nivel. En 0.030–0.040 las diferencias son ≤0.001 y no tienen relevancia práctica, aunque algunas p sean <0.05 por la varianza casi nula.
 - **Cohen's d no es interpretable** en varias celdas: la razón de DE strategic/random llega a 44 (0.020 PF5) y 21 (0.010 PF1); con DE random ~0.002–0.01, d explota. Se reporta en `contrastes.csv` solo como referencia; la evidencia es Cliff's δ + diferencia de medias.
