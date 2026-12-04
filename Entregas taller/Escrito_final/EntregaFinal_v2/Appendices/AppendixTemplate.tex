@@ -1,0 +1,109 @@
+\chapter{Tablas complementarias}
+\label{app:tablas}
+
+Este apéndice reúne las tablas completas que respaldan las figuras y los resúmenes del Capítulo~\ref{sec:resultados}. Se reportan medias y desviaciones estándar entre corridas; no son intervalos de confianza poblacionales.
+
+\section{PIR final a 50.000 ticks}
+\label{app:pir-50k}
+
+\begin{table}[H]
+  \centering
+  \caption{PIR final a 50.000 ticks: media y desviación estándar}
+  \label{tab:app-pir-50k}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{rcccccc}
+    \toprule
+    Tasa & \multicolumn{2}{c}{Estratégica} & \multicolumn{2}{c}{Aleatoria} & \multicolumn{2}{c}{Nivel de ingreso} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+     & PF1 & PF5 & PF1 & PF5 & PF1 & PF5 \\
+    \midrule
+    0,005 & 0,135 (0,017) & 0,189 (0,007) & 0,073 (0,002) & 0,718 (0,013) & 0,058 (0,003) & 0,526 (0,006) \\
+    0,010 & 0,304 (0,068) & 0,216 (0,007) & 0,108 (0,003) & 0,861 (0,014) & 0,111 (0,005) & 0,611 (0,006) \\
+    0,015 & 0,929 (0,104) & 0,276 (0,043) & 0,170 (0,006) & 0,958 (0,005) & 0,222 (0,010) & 0,673 (0,004) \\
+    0,020 & 0,995 (0,010) & 0,537 (0,197) & 0,218 (0,008) & 0,981 (0,004) & 0,292 (0,012) & 0,701 (0,007) \\
+    0,025 & 0,998 (0,002) & 0,976 (0,073) & 0,288 (0,010) & 0,992 (0,003) & 0,360 (0,011) & 0,729 (0,007) \\
+    0,030 & 0,998 (0,002) & 0,998 (0,002) & 0,328 (0,008) & 0,997 (0,002) & 0,397 (0,010) & 0,746 (0,008) \\
+    0,035 & 0,998 (0,002) & 0,999 (0,002) & 0,381 (0,008) & 0,997 (0,002) & 0,433 (0,009) & 0,772 (0,006) \\
+    0,040 & 0,998 (0,002) & 0,998 (0,002) & 0,417 (0,009) & 0,998 (0,002) & 0,447 (0,010) & 0,780 (0,009) \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} $N=30$ para estratégica y aleatoria; $N=15$ para nivel de ingreso. Fuente: elaboración propia con datos del experimento definitivo.
+\end{table}
+
+\section{PIR final a 100.000 ticks}
+\label{app:pir-100k}
+
+\begin{table}[H]
+  \centering
+  \caption{PIR final a 100.000 ticks: estrategia estratégica}
+  \label{tab:app-pir-100k}
+  \small
+  \begin{tabular}{rcc}
+    \toprule
+    Tasa & PF1 & PF5 \\
+    \midrule
+    0,005 & 0,110 (0,032) & 0,166 (0,005) \\
+    0,010 & 0,576 (0,175) & 0,186 (0,007) \\
+    0,015 & 0,992 (0,026) & 0,267 (0,138) \\
+    0,020 & 0,998 (0,001) & 0,950 (0,135) \\
+    0,025 & 0,998 (0,002) & 0,999 (0,002) \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} $N=30$ por celda. Las corridas de 50.000 y 100.000 son independientes. Fuente: elaboración propia.
+\end{table}
+
+\section{Bimodalidad a 50.000 ticks}
+\label{app:bimod-50k}
+
+\begin{table}[H]
+  \centering
+  \caption{Diagnóstico de bimodalidad a 50.000 ticks}
+  \label{tab:app-bimod-50k}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lccccccc}
+    \toprule
+    Tasa & PF & Media (DE) & dip $p$ & Holm & $\Delta$BIC & Componentes & Pesos \\
+    \midrule
+    0,015 & 1 & 0,929 (0,104) & 0,040 & 0,279 & $+103$ & 0,839/0,998 & 44/56 \\
+    0,015 & 5 & 0,276 (0,043) & 0,865 & 1,000 & $+26$ & 0,269/0,471 & 97/3 \\
+    0,020 & 5 & 0,537 (0,197) & 0,932 & 1,000 & $-3,2$ & 0,427/0,738 & 65/35 \\
+    0,025 & 5 & 0,976 (0,073) & 0,0001 & 0,0009 & $+141$ & 0,867/0,998 & 17/83 \\
+    0,020 & 1 & 0,995 (0,010) & $1,4\times10^{-5}$ & 0,0001 & $+87$ & 0,945/0,997 & 3/97 \\
+    0,025 & 1 & 0,998 (0,002) & $1,2\times10^{-5}$ & 0,0001 & $-8,9$ & 0,996/0,998 & 26/74 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} $\Delta\mathrm{BIC}=\mathrm{BIC}(1)-\mathrm{BIC}(2)$; positivo favorece dos componentes. Holm se aplica a las celdas de baja cobertura ($m=10$). Las componentes se ordenan de menor a mayor; los pesos se expresan en porcentaje. Fuente: elaboración propia.
+\end{table}
+
+\section{Bimodalidad a 100.000 ticks}
+\label{app:bimod-100k}
+
+\begin{table}[H]
+  \centering
+  \caption{Diagnóstico de bimodalidad a 100.000 ticks}
+  \label{tab:app-bimod-100k}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lccccccc}
+    \toprule
+    Tasa & PF & Media (DE) & dip $p$ & Holm & $\Delta$BIC & Componentes & Pesos \\
+    \midrule
+    0,010 & 1 & 0,576 (0,175) & 0,264 & 1,000 & $+3,6$ & 0,397/0,711 & 43/57 \\
+    0,015 & 1 & 0,992 (0,026) & 0,0003 & 0,0019 & $+128$ & 0,851/0,997 & 3/97 \\
+    0,015 & 5 & 0,267 (0,138) & 0,399 & 1,000 & $+52$ & 0,243/0,951 & 97/3 \\
+    0,020 & 5 & 0,950 (0,135) & $7\times10^{-5}$ & 0,0006 & $+178$ & 0,758/0,999 & 20/80 \\
+    0,025 & 5 & 0,999 (0,002) & $8\times10^{-5}$ & 0,0006 & $-9,5$ & 0,998/0,999 & 22/78 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} Misma lectura que la tabla anterior. Las celdas de techo con $\Delta\mathrm{BIC}$ negativo se marcan como artefactos de micro-gaps. Fuente: elaboración propia.
+\end{table}

@@ -1,0 +1,195 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Masters/Doctoral Thesis
+% LaTeX Template
+% Version 2.5 (27/8/17)
+%
+% This template was downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Version 2.x major modifications by:
+% Vel (vel@latextemplates.com)
+%
+% This template is based on a template by:
+% Steve Gunn (http://users.ecs.soton.ac.uk/srg/softwaretools/document/templates/)
+% Sunil Patel (http://www.sunilpatel.co.uk/thesis-template/)
+%
+% Template license:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[
+11pt,
+oneside,
+spanish,
+singlespacing,
+parskip,
+headsepline,
+table
+]{MastersDoctoralThesis}
+
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{soul}
+\usepackage[bottom]{footmisc}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepackage{hyperref}
+
+\usepackage[style=apa,backend=biber]{biblatex}
+\DeclareLanguageMapping{spanish}{spanish-apa}
+\addbibresource{citas.bib}
+\usepackage[autostyle=true]{csquotes}
+
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\setlength{\emergencystretch}{2em}
+\setcounter{biburlnumpenalty}{10000}
+\setcounter{biburlucpenalty}{10000}
+\setcounter{biburllcpenalty}{10000}
+
+\geometry{
+	paper=a4paper,
+	inner=2.5cm,
+	outer=3.8cm,
+	bindingoffset=.5cm,
+	top=1.5cm,
+	bottom=1.5cm,
+}
+
+\thesistitle{Cobertura, focalización y memoria social: un modelo basado en agentes para el cumplimiento tributario}
+\thesistitleEnglish{Coverage, Targeting, and Social Memory: An Agent-Based Model of Tax Compliance}
+\supervisor{Danilo Bórquez\\Enrique Canessa\\Richard Peña\\Ariel Quezada}
+\examiner{}
+\degree{Magíster en Ciencias de la Ingeniería, mención tecnologías de la información}
+\degreeEnglish{Master of Science in Engineering, concentration Information Technologies}
+\author{Mateo Taito Stambuk}
+\addresses{}
+\subject{Cumplimiento tributario, focalización de auditorías y memoria social}
+\keywords{cumplimiento tributario, evasión fiscal, modelos basados en agentes, focalización de auditorías, cobertura de fiscalización, memoria social}
+\university{\href{https://www.uai.cl/}{Universidad Adolfo Ibáñez}}
+\department{\href{https://ingenieria.uai.cl/}{Facultad de Ingeniería y Ciencias}}
+\faculty{\href{https://ingenieria.uai.cl/}{Facultad de Ingeniería y Ciencias}}
+\facultyEnglish{\href{https://ingenieria.uai.cl/}{Faculty of Engineering and Science}}
+
+\AtBeginDocument{
+\hypersetup{pdftitle=\ttitle}
+\hypersetup{pdfauthor=\authorname}
+\hypersetup{pdfkeywords=\keywordnames}
+}
+
+\begin{document}
+
+\frontmatter
+\pagestyle{plain}
+
+\begin{titlepage}
+\begin{center}
+\vspace*{.06\textheight}
+{\scshape\LARGE \univname\par}\vspace{1.5cm}
+\textsc{\Large Tesis de Magíster}\\[0.5cm]
+\HRule \\[0.4cm]
+{\LARGE \bfseries \ttitle\par}\vspace{0.4cm}
+\HRule \\[1.5cm]
+
+\begin{minipage}[t]{0.4\textwidth}
+\begin{flushleft} \large
+\emph{Autor:}\\
+{\authorname}
+\end{flushleft}
+\end{minipage}
+\begin{minipage}[t]{0.4\textwidth}
+\begin{flushright} \large
+\emph{Profesores guía:} \\
+\supname\\
+\end{flushright}
+\end{minipage}\\[2.5cm]
+
+\vfill
+\large \textit{Tesis realizada acorde a los requerimientos para el grado de\\ \degreename}\\[0.3cm]
+\textit{de la}\\[0.4cm]
+\facname\\[0.8cm]
+\vfill
+{\large \today}\\[0.5cm]
+\includegraphics[width=3.5cm]{fic.png}
+\vfill
+\end{center}
+\end{titlepage}
+
+\renewcommand{\abstractname}{Resumen}
+\begin{resumen}
+\addchaptertocentry{\abstractname}
+
+Esta tesis estudia cómo interactúan la cobertura de fiscalización, la estrategia de selección de auditorías y la memoria social de los contribuyentes para producir regímenes de cumplimiento tributario. El problema surge de una tensión observable en Chile: el Servicio de Impuestos Internos focaliza sus esfuerzos en contribuyentes de alto riesgo, pero opera con una cobertura anual inferior al 1\,\% en auditorías puras. La literatura ha estudiado la focalización y la memoria social por separado; no ha mapeado de forma conjunta qué ocurre cuando la cobertura es escasa y la memoria varía.
+
+Se extiende el modelo basado en agentes de Canessa, Peña y Quezada (2025) y se ejecuta un factorial de 1.660 corridas: ocho tasas de auditoría (0,5--4\,\%), tres estrategias (aleatoria, nivel de ingreso y estratégica), dos horizontes de memoria social (PF 1 y 5) y dos horizontes temporales (50.000 y 100.000 ticks). Se analizan el nivel, la distribución, la persistencia y el colapso del porcentaje de ingreso reportado, junto con la bimodalidad y los tamaños de efecto.
+
+El resultado central es una reversión cualitativa del ranking. Con memoria corta, la focalización estratégica domina en todo el rango; con memoria larga y cobertura baja, es la peor alternativa, con separación completa respecto de la auditoría aleatoria. El sistema no muestra una biestabilidad estable entre trampa y techo: muestra una trampa baja, una transición con escapes heterogéneos y un techo, y la aparente bimodalidad de algunos cortes es una mezcla transitoria. El colapso profundo se concentra en la cobertura mínima con memoria corta. La implicancia es que la focalización necesita un piso de cobertura y que su rendimiento depende de la memoria social; la sofisticación del targeting no sustituye la cobertura. El modelo es condicional y explicativo, no un pronóstico para Chile.
+
+\textbf{Palabras clave:} cumplimiento tributario, evasión fiscal, modelos basados en agentes, focalización de auditorías, cobertura de fiscalización, memoria social.
+\end{resumen}
+
+\renewcommand{\abstractname}{Abstract}
+\begin{abstract}
+\addchaptertocentry{\abstractname}
+
+This thesis studies how audit coverage, audit selection strategy, and taxpayers' social memory interact to produce tax compliance regimes. The problem arises from a tension observable in Chile: the tax administration targets high-risk taxpayers, but operates with an annual coverage below 1\,\% in pure audits. The literature has studied targeting and social memory separately; it has not jointly mapped what happens when coverage is scarce and memory varies.
+
+I extend the agent-based model of Canessa, Peña, and Quezada (2025) and run a factorial design of 1,660 simulations: eight audit rates (0.5--4\,\%), three strategies (random, income-level, and strategic), two social-memory horizons (PF 1 and 5), and two time horizons (50,000 and 100,000 ticks). I analyze the level, distribution, persistence, and collapse of the reported-income percentage, together with bimodality and effect sizes.
+
+The central result is a qualitative reversal of the ranking. With short memory, strategic targeting dominates across the range; with long memory and low coverage, it is the worst alternative, with complete separation from random auditing. The system does not show stable bistability between a trap and a ceiling: it shows a low trap, a transition with heterogeneous escapes, and a ceiling, and the apparent bimodality in some cross-sections is a transient mixture. Deep collapse is concentrated at the minimum coverage with short memory. The implication is that targeting needs a coverage floor and that its performance depends on social memory; sophisticated targeting does not substitute for coverage. The model is conditional and explanatory, not a forecast for Chile.
+
+\textbf{Keywords:} tax compliance, tax evasion, agent-based models, audit targeting, audit coverage, social memory.
+\end{abstract}
+
+\begin{acknowledgements}
+\addchaptertocentry{\acknowledgementname}
+Agradezco a mis profesores guía, Danilo Bórquez, Enrique Canessa, Richard Peña y Ariel Quezada, por su orientación y por las discusiones que dieron forma a esta tesis. Agradezco también a la Facultad de Ingeniería y Ciencias de la Universidad Adolfo Ibáñez por el apoyo institucional, y a mi familia y amigos por su paciencia durante el proceso. Los errores que quedan son de mi responsabilidad.
+\end{acknowledgements}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\begin{abbreviations}{ll}
+\textbf{ABM} & Modelo basado en agentes \\
+\textbf{APA} & American Psychological Association \\
+\textbf{BIC} & Criterio de información bayesiano \\
+\textbf{DE} & Desviación estándar \\
+\textbf{GMM} & Modelo de mezclas gaussianas \\
+\textbf{IC} & Intervalo de confianza \\
+\textbf{INE} & Instituto Nacional de Estadísticas \\
+\textbf{ODD} & Overview, Design concepts, and Details \\
+\textbf{PGCT} & Plan de Gestión de Cumplimiento Tributario \\
+\textbf{PIR} & Porcentaje de ingreso reportado \\
+\textbf{PF} & Períodos de fraude recordados (memoria social) \\
+\textbf{PRA} & Aversión al riesgo media \\
+\textbf{SII} & Servicio de Impuestos Internos \\
+\end{abbreviations}
+
+\mainmatter
+\pagestyle{thesis}
+
+\include{Chapters/Introduccion}
+\include{Chapters/Problema}
+\include{Chapters/EstadoArte}
+\include{Chapters/Hipotesis}
+\include{Chapters/Metodologia}
+\include{Chapters/Resultados}
+\include{Chapters/Conclusiones}
+
+\appendix
+\include{Appendices/AppendixTemplate}
+
+\printbibliography[heading=bibintoc]
+
+\end{document}

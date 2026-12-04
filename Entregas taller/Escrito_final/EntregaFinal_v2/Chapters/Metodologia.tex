@@ -1,0 +1,248 @@
+\chapter{Metodología}
+\label{sec:metodologia}
+
+\section{Estrategia metodológica y propósito del modelo}
+\label{sec:met-estrategia}
+
+La pregunta de esta tesis es sobre un mecanismo dinámico: cómo la cobertura, la selección y la memoria social producen regímenes de cumplimiento. Responderla con datos observacionales requeriría manipular la cobertura y la estrategia de fiscalización, algo que no es factible ni ético a escala. Un experimento de campo podría variar la intensidad de auditoría, pero no permitiría observar el mismo sistema bajo todas las combinaciones de cobertura, estrategia y memoria, ni seguir la dinámica durante horizontes largos. El modelo basado en agentes permite construir ese contrafactual de forma controlada.
+
+El propósito del modelo es explicativo, no predictivo. Siguiendo la distinción de \textcite{edmonds2019}, se busca mostrar cómo un conjunto de reglas micro produce patrones macro y bajo qué condiciones esos patrones cambian. La validación no consiste en preguntar si el modelo ``es verdadero'', sino en evaluar si es adecuado para el propósito y si la evidencia ---réplica, calibración, robustez y triangulación--- sostiene esa adecuación \parencite{windrum2007}. El modelo se documenta con el protocolo ODD \parencite{grimm2020} y se analiza con métodos adecuados a salidas estocásticas \parencite{lee2015}.
+
+\section{Modelo base y extensión}
+\label{sec:met-modelo}
+
+El modelo base es el de \textcite{canessa2025}. Representa una población de contribuyentes heterogéneos que interactúan en una vecindad de Moore y un conjunto de auditores que seleccionan contribuyentes según tres estrategias. La versión utilizada en esta tesis se implementó en NetLogo 6.4.0 y se denomina \texttt{ABM\_TESIS\_FIXBOOKS.nlogo}. La Figura~\ref{fig:esquema-modelo} resume los componentes.
+
+\begin{figure}[htbp]
+  \centering
+  \shorthandoff{<>}
+  \begin{tikzpicture}[
+    box/.style={draw, rounded corners, align=center, minimum width=3.1cm, minimum height=1.15cm, font=\small},
+    arrow/.style={-{Latex[length=2mm]}, thick}
+  ]
+    \node[box] (tp) {Contribuyentes\\PIR, aversión al riesgo\\memoria social (PF)};
+    \node[box, right=1.4cm of tp] (nb) {Vecindad de Moore\\señales de auditoría\\y sanción};
+    \node[box, below=1.1cm of tp] (au) {Auditores\\cobertura y estrategia\\de selección};
+    \draw[arrow, <->] (tp) -- node[above, font=\scriptsize]{observación} (nb);
+    \draw[arrow] (au) -- node[left, font=\scriptsize]{selección} (tp);
+    \draw[arrow] (tp) -- node[right, font=\scriptsize]{declaración} (au);
+  \end{tikzpicture}
+  \shorthandon{<>}
+  \caption{Esquema del modelo. Los contribuyentes actualizan su declaración y su aversión al riesgo a partir de su experiencia y de las señales de su vecindad; los auditores seleccionan contribuyentes según la cobertura y la estrategia. Fuente: elaboración propia.}
+  \label{fig:esquema-modelo}
+\end{figure}
+
+La extensión respecto del modelo base es acotada. Se incorporan libros vivos: el ingreso reportado se actualiza en cada tick como el producto entre la proporción declarada y el ingreso del período. Sin esa corrección, el ingreso reportado quedaba congelado en el \textit{setup} y la detección se calculaba sobre un registro contable que no seguía la decisión conductual. La corrección es necesaria para que el PIR y la detección sean consistentes. La contrapartida es que el modelo con libros vivos no es bit a bit equivalente al original: la réplica bit a bit se verificó en la versión sin libros vivos, y los libros vivos cambian la dinámica. Esa decisión se declara como una elección de modelación, no como una validación empírica.
+
+La memoria institucional ---la capacidad del auditor de revisar períodos pasados--- se fija en 1, y el ruido de auditoría en 0. Con esos valores, el auditor opera sobre el período corriente y el modelo se concentra en la cobertura, la selección y la memoria social. La retroauditoría queda fuera del alcance y se retoma como línea futura.
+
+\section{Agentes y reglas}
+\label{sec:met-agentes}
+
+\subsection{Contribuyentes}
+\label{sec:met-contribuyentes}
+
+Cada contribuyente $i$ tiene un ingreso $y_{i,t}$, una proporción declarada $r_{i,t}\in[0,1]$, una aversión al riesgo $a_{i,t}\in[0,1]$ y un historial de detecciones de fraude en su vecindad. El ingreso se genera cada tick a partir de una distribución log-normal parametrizada como en el modelo base. La proporción declarada inicial se sortea uniforme en $[0,1)$ y la aversión al riesgo inicial es 0,5.
+
+El ingreso reportado se define como
+\begin{equation}
+  y^{r}_{i,t} = r_{i,t}\, y_{i,t}.
+  \label{eq:income-reported}
+\end{equation}
+El fraude existe cuando $y^{r}_{i,t}<y_{i,t}$. La variable PIR es el promedio de $r_{i,t}$ sobre los 500 contribuyentes:
+\begin{equation}
+  \mathrm{PIR}_{t} = \frac{1}{N}\sum_{i=1}^{N} r_{i,t}.
+  \label{eq:pir}
+\end{equation}
+
+\subsection{Auditores y selección}
+\label{sec:met-auditores}
+
+Hay 20 auditores. Cada auditor $j$ tiene una eficiencia $e_j$ sorteada uniforme en $[0{,}5,1)$ y una cartera de contribuyentes asignados en cada tick. La cobertura se define como la fracción de contribuyentes seleccionados:
+\begin{equation}
+  n_{t} = \mathrm{round}(\rho\, N),
+  \label{eq:cobertura}
+\end{equation}
+donde $\rho$ es la tasa de auditoría y $N=500$. La selección depende de la estrategia:
+
+\begin{itemize}
+  \item \textbf{Aleatoria}: se eligen $n_t$ contribuyentes al azar, sin reemplazo.
+  \item \textbf{Nivel de ingreso}: se seleccionan primero los contribuyentes con ingreso reportado igual o superior a la mediana; si faltan casos para completar $n_t$, se completa aleatoriamente entre los no seleccionados.
+  \item \textbf{Estratégica}: se calcula un puntaje de riesgo
+  \begin{equation}
+    s_{i,t} = (1-r_{i,t})\, y_{i,t}\, (1-a_{i,t}),
+    \label{eq:score}
+  \end{equation}
+  y se seleccionan los $n_t$ contribuyentes con mayor $s_{i,t}$.
+\end{itemize}
+
+La detección es imperfecta. Un auditor detecta el fraude del contribuyente $i$ si su eficiencia supera un sorteo uniforme:
+\begin{equation}
+  \text{detección}_{i,j,t} = \mathbf{1}\{e_j > U(0,1)\}.
+  \label{eq:deteccion}
+\end{equation}
+Si hay detección, la penalidad se calcula sobre el ingreso no reportado:
+\begin{equation}
+  p_{i,t} = (y_{i,t}-y^{r}_{i,t})\,\pi,
+  \label{eq:penalidad}
+\end{equation}
+donde $\pi=1{,}5$ es la tasa de penalidad. El ingreso después de impuestos es
+\begin{equation}
+  y^{d}_{i,t} = \max\{0,\,(1-\tau)y_{i,t}-p_{i,t}\},
+  \label{eq:after-tax-detectado}
+\end{equation}
+con $\tau=0{,}27$. Si no hay detección, el ingreso después de impuestos es
+\begin{equation}
+  y^{d}_{i,t} = y_{i,t}-\tau\,y^{r}_{i,t}.
+  \label{eq:after-tax-no}
+\end{equation}
+
+\subsection{Aversión al riesgo y memoria social}
+\label{sec:met-ra}
+
+La aversión al riesgo se actualiza por influencia de la vecindad. Para cada vecino $k$ de $i$, se calcula un ingreso percibido $\tilde{y}_{k,t}=y_{k,t}+\varepsilon_{k,t}$, con $\varepsilon_{k,t}\sim N(0,2)$ truncado en cero. Si la razón $\tilde{y}_{k,t}/y_{i,t}$ es al menos 1,65, se suma un peso de ingreso. Si el vecino tiene detecciones de fraude en su historial, cada una se observa con probabilidad 0,7 y se suma un peso de sanción, con un máximo de un peso por vecino y tick. La influencia social es
+\begin{equation}
+  I_{i,t} = \frac{w^{y}_{i,t}+w^{s}_{i,t}}{8},
+  \label{eq:influencia}
+\end{equation}
+y la aversión al riesgo se actualiza como
+\begin{equation}
+  a_{i,t+1} = \mathrm{clip}\left\{a_{i,t}+\lambda\,(I_{i,t}-a_{i,t}),\,0,\,1\right\},
+  \label{eq:ra}
+\end{equation}
+con $\lambda=0{,}05$.
+
+La memoria social opera a través del historial de detecciones. Cada contribuyente mantiene una ventana deslizante de longitud PF con las detecciones observadas en su vecindad. Con PF igual a 1, solo la señal del período corriente entra en la actualización; con PF igual a 5, las señales de los últimos cinco períodos permanecen. La ventana no transmite la estrategia de evasión del vecino: transmite la señal de que fue detectado y sancionado. Esa distinción es importante para interpretar el mecanismo: el modelo captura la disuasión social, no la imitación del fraude.
+
+\subsection{Actualización de la declaración}
+\label{sec:met-declaracion}
+
+La proporción declarada se actualiza de forma multiplicativa, según el resultado de la auditoría:
+\begin{equation}
+  r_{i,t+1} =
+  \begin{cases}
+    r_{i,t}\,(1{,}005)^{a_{i,t}}, & \text{auditado y detectado},\\
+    r_{i,t}\,(0{,}998)^{1-a_{i,t}}, & \text{auditado y no detectado},\\
+    r_{i,t}\,(0{,}999)^{1-a_{i,t}}, & \text{no auditado},
+  \end{cases}
+  \label{eq:report-update}
+\end{equation}
+con truncamiento en 1. La lógica es que la detección eleva la declaración, mientras que la no detección y la ausencia de auditoría la reducen; la magnitud depende de la aversión al riesgo. Después de actualizar $r_{i,t+1}$, se recalcula $y^{r}_{i,t+1}$ con la ecuación~\eqref{eq:income-reported} y se sortea un nuevo ingreso para el tick siguiente.
+
+\section{Dinámica temporal}
+\label{sec:met-tiempo}
+
+Cada tick ejecuta la siguiente secuencia:
+\begin{enumerate}
+  \item Se registra el PIR y la aversión al riesgo media en las series temporales.
+  \item Se guarda el par ingreso--ingreso reportado en el historial contable (con memoria institucional 1, solo el período corriente).
+  \item Se seleccionan los contribuyentes a auditar y se asignan a los auditores.
+  \item Se ejecuta la detección y se actualizan el ingreso después de impuestos, el historial de detecciones y las métricas acumuladas.
+  \item Se actualiza la aversión al riesgo por influencia vecinal.
+  \item Se actualiza la proporción declarada y el ingreso reportado.
+  \item Se sortea un nuevo ingreso para el tick siguiente.
+\end{enumerate}
+
+El orden importa: la captura del historial ocurre antes de la auditoría, de modo que el período corriente esté disponible para la revisión. Con memoria institucional 1 y ruido 0, la auditoría revisa exactamente el período corriente.
+
+\section{Diseño experimental}
+\label{sec:met-diseno}
+
+El diseño es un factorial incompleto y desbalanceado a propósito. Se cruzan ocho tasas de auditoría, tres estrategias y dos niveles de memoria social. La Tabla~\ref{tab:diseno} resume las fuentes de datos y el número de corridas.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Diseño experimental y número de corridas}
+  \label{tab:diseno}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    Fuente & Estrategia & Tasas & PF & $N$/celda & Horizonte & Corridas \\
+    \midrule
+    \texttt{strategic\_50k} & estratégica & 8 & 1, 5 & 30 & 50.000 & 480 \\
+    \texttt{conflictivos\_100k} & estratégica & 5 & 1, 5 & 30 & 100.000 & 300 \\
+    \texttt{random\_50k} & aleatoria & 8 & 1, 5 & 30 & 50.000 & 480 \\
+    \texttt{income\_50k} & nivel de ingreso & 8 & 1, 5 & 15 & 50.000 & 240 \\
+    \texttt{controles\_50k} & aleatoria + ingreso & 8 & 1, 5 & 5 & 50.000 & 160 \\
+    \midrule
+    Total & & & & & & 1.660 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} Las tasas son 0,005; 0,010; 0,015; 0,020; 0,025; 0,030; 0,035 y 0,040. A 100.000 ticks solo se corren las cinco tasas conflictivas (0,005--0,025) para la estrategia estratégica. Los controles per-step tienen $N=5$ y se usan para comparar el valor final con la ventana 30k--50k en las estrategias que solo tienen valor final.
+\end{table}
+
+El total de 1.660 corridas se compone de 1.360 a 50.000 ticks y 300 a 100.000 ticks. La extensión a 100.000 se aplicó solo a las celdas conflictivas, con una regla pre-registrada: no convergencia o fracción en techo entre 0,10 y 0,90. La regla evita extender todas las celdas y concentra el cómputo donde la estacionariedad está en duda. Las corridas de 50.000 y 100.000 son muestras independientes; la comparación entre horizontes es entre corridas, salvo dentro de las corridas de 100.000, donde se puede comparar el mismo run a 50.000 y 100.000.
+
+Los parámetros fijos son: 500 contribuyentes, 20 auditores, tasa impositiva 0,27, penalidad 1,5, tasa de aprendizaje 0,05, aversión al riesgo inicial 0,5, umbral de influencia del ingreso 1,65, memoria institucional 1 y ruido de auditoría 0. Los switches visuales están desactivados. Cada corrida usa una semilla distinta; las semillas son la única fuente de variación entre réplicas de una misma celda.
+
+\section{Métricas y definiciones}
+\label{sec:met-metricas}
+
+\subsection{PIR y ventana}
+\label{sec:met-pir}
+
+La métrica principal es el PIR. Se reportan dos medidas: el valor final en el último tick y la media de la ventana 30.000--50.000 (o 80.000--100.000) ticks. La ventana es un diagnóstico de estacionariedad: si el valor final difiere de la media de la ventana, la corrida todavía se está moviendo. En las celdas de transición, el valor final debe interpretarse como ``PIR al horizonte'', no como un equilibrio.
+
+\subsection{Colapso}
+\label{sec:met-colapso}
+
+El colapso se define como el primer tick con PIR inferior a 0,15 en 21 muestras consecutivas (2.000 ticks), sobre la grilla de 100 ticks. Si no ocurre, la corrida se censura al horizonte. La definición es conservadora: exige que el PIR se mantenga bajo durante 2.000 ticks y no reacciona a un bajón transitorio. Se reporta la fracción de corridas que colapsan, la mediana del tiempo de colapso y la mediana de Kaplan--Meier, que incorpora las corridas censuradas \parencite{kaplan1958}. Como el umbral de 0,15 deja fuera las trampas de PF5 (0,16--0,28), se reporta en paralelo la fracción con PIR inferior a 0,35 como medida descriptiva de baja conformidad.
+
+\subsection{Bimodalidad}
+\label{sec:met-bimodalidad}
+
+La bimodalidad se evalúa con dos herramientas. La prueba de dip de \textcite{hartigan1985} contrasta la hipótesis de unimodalidad; un valor $p$ pequeño indica que una sola moda no describe bien la distribución. El ajuste de mezclas gaussianas compara una y dos componentes con el criterio de información bayesiano \parencite{mclachlan2000, schwarz1978}:
+\begin{equation}
+  \mathrm{BIC} = -2\ln L + k\ln n,
+  \label{eq:bic}
+\end{equation}
+donde $k$ es el número de parámetros y $n$ el número de observaciones. Se reporta $\Delta\mathrm{BIC}=\mathrm{BIC}(1)-\mathrm{BIC}(2)$; un valor positivo favorece dos componentes. Siguiendo a \textcite{kass1995}, la magnitud se interpreta como evidencia descriptiva, no como una prueba formal. Los $p$ del dip se corrigen con Holm en las celdas de baja cobertura \parencite{holm1979}. Se marcan como artefactos las celdas de techo con rango menor a 0,03 o con una componente minoritaria inferior al 10\,\%. Este análisis se trata como exploratorio: con $N=30$ no se puede distinguir una mezcla sutil de una cola de escape, de modo que no se usa como prueba confirmatoria de biestabilidad.
+
+\subsection{Contrastes y tamaños de efecto}
+\label{sec:met-contrastes}
+
+Para comparar estrategias se reporta la diferencia de medias, el estadístico de Cliff
+\begin{equation}
+  \delta = \frac{2U}{n_1 n_2}-1,
+  \label{eq:cliff}
+\end{equation}
+donde $U$ es el número de pares en los que un run de un grupo supera a uno del otro, con empates contados como 0,5 \parencite{cliff1993}. $\delta=+1$ indica separación total a favor del primer grupo; $\delta=-1$, separación total en contra. Se acompañan los contrastes de Welch y Mann--Whitney como descripciones, no como inferencia poblacional, porque las varianzas son desiguales y las distribuciones pueden ser bimodales. Se privilegian los tamaños de efecto y los intervalos sobre los valores $p$, en línea con la crítica a la inferencia basada solo en significancia \parencite{cumming2014}. Los $p$ de los contrastes por celda se corrigen con Benjamini--Hochberg \parencite{benjamini1995}.
+
+\subsection{ANOVA descriptiva}
+\label{sec:met-anova}
+
+Se estima un ANOVA de dos vías \textit{rate} $\times$ PF sobre el PIR final de la estrategia estratégica, con celdas balanceadas ($N=30$). Se reportan los tamaños de efecto $\eta^2$ y $\eta^2$ parcial, junto con los diagnósticos de normalidad (Shapiro--Wilk), curtosis, homocedasticidad (Levene) y razón de desviaciones estándar \parencite{shapiro1965, levene1960, gelman2005}. Si los supuestos fallan, los $F$ y $p$ se interpretan como descriptores de señal, no como pruebas de una diferencia poblacional.
+
+\subsection{Correlaciones}
+\label{sec:met-correlaciones}
+
+Se calculan correlaciones de Spearman globales, parciales controlando la tasa de auditoría y por subgrupo (PF1, PF5 y cada tasa). La correlación parcial se obtiene sobre los residuos de los rangos. El objetivo es detectar paradojas de Simpson: asociaciones que cambian de signo al condicionar por una variable relevante. No se aplica corrección de comparaciones múltiples a las correlaciones porque son exploratorias; se reportan como descriptivas.
+
+\section{Protocolo de análisis}
+\label{sec:met-protocolo}
+
+El análisis se organizó en seis pasos. Primero, verificación de integridad: número de corridas por celda, duplicados, valores faltantes, rango del PIR y constancia de los parámetros fijos. Segundo, estimación de la curva de fase con el valor final y la ventana. Tercero, detección de colapso y análisis de supervivencia. Cuarto, evaluación exploratoria de bimodalidad con dip y GMM. Quinto, contrastes por celda y ANOVA descriptiva. Sexto, correlaciones y diagnóstico de endogeneidad.
+
+El protocolo distingue entre resultados confirmatorios y exploratorios. Las reglas de colapso y la extensión a 100.000 ticks se fijaron antes de observar los resultados. La bimodalidad (H3) se reporta como observación exploratoria, no como prueba confirmatoria. Los 44 chequeos de integridad (número de corridas por celda, duplicados, valores faltantes, rango del PIR y constancia de los parámetros fijos) pasaron sin fallos. Las comparaciones por celda y los tamaños de efecto se reportan completos, incluidas las celdas nulas o incómodas. No se extiende el número de réplicas después de ver los resultados sin declararlo. Los $p$ se acompañan siempre de tamaños de efecto y de la distribución completa.
+
+\section{Calibración a Chile}
+\label{sec:met-calibracion}
+
+La calibración es parcial y explícita. Los parámetros observables se anclan a datos chilenos: tasa impositiva de 27\,\% (régimen general de Primera Categoría), penalidad de 1,5 (centro conservador del rango legal), 500 contribuyentes y 20 auditores como escala estilizada, y una grilla de cobertura de 0,5\,\% a 4\,\%. La cobertura real del SII es de 0,097\,\% en auditorías puras y 0,34\,\% al sumar revisiones de cumplimiento \parencite{sii2026pgct}. La grilla no reproduce ese nivel: si un tick representa un año, una cobertura de 0,1--0,3\,\% sería demasiado baja para observar dinámica en horizontes computacionalmente viables. La grilla es, por tanto, una estilización al alza que preserva el orden de magnitud relativo y permite localizar el umbral.
+
+Los parámetros conductuales ---aversión al riesgo inicial, tasa de aprendizaje, umbral de influencia del ingreso--- provienen del modelo base y de la literatura, no de una estimación econométrica con datos chilenos. Esa es una limitación de validez externa. La conexión con Chile se argumenta por la estructura del problema ---cobertura baja, focalización alta, memoria social--- y por la triangulación con evidencia de campo \parencite{pomeranz2015, naritomi2019, bachas2025}, no por una calibración completa.
+
+\section{Validación, réplica y límites}
+\label{sec:met-validacion}
+
+La validación tiene tres componentes. Primero, la réplica estructural: la versión sin libros vivos reproduce el modelo original con memoria institucional 1 y ruido 0 en las semillas 42, 7 y 100 durante 1.000 ticks. Esa réplica verifica que la implementación de las reglas base es correcta, no que el modelo sea empíricamente válido. Segundo, la consistencia contable: los libros vivos corrigen el desfase entre la decisión de declarar y el ingreso reportado; sin ellos, la detección se calcula sobre un registro que no sigue la decisión. Tercero, la robustez: el diseño varía cobertura, estrategia y memoria, y reporta ambas métricas y varios tests.
+
+Los límites son los propios de un ABM estilizado. El modelo no distingue entre ingreso auto-reportado e ingreso de terceros, no incorpora imitación de evasión, no modela la heterogeneidad individual del PIR y no estudia la retroauditoría. La grilla de cobertura es finita y el umbral se localiza con una precisión de 0,005. La comparación 50k--100k es entre corridas independientes, salvo dentro de las corridas de 100k. Esas limitaciones se retoman en las conclusiones.
+
+\section{Reproducibilidad y software}
+\label{sec:met-software}
+
+El modelo se ejecutó en NetLogo 6.4.0 con BehaviorSpace. Los datos se procesaron con Python 3.14, pandas, NumPy, SciPy, scikit-learn, \texttt{diptest}, Matplotlib y Seaborn. El análisis definitivo se implementó en un script reproducible que lee los archivos \textit{slim} versionados, valida la integridad, genera las tablas y produce las figuras. Los datos crudos y los archivos intermedios no se versionan; se conservan los datos \textit{slim} (cada 100 ticks) y los valores finales. El código, los XML de BehaviorSpace y los archivos de análisis están disponibles en el repositorio del proyecto.
