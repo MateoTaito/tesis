@@ -29,7 +29,7 @@ def count_tag(tag):
         header = next(csv.reader([next(f)]))
         i_run = header.index('[run number]')
         param_idx = [i for i, h in enumerate(header)
-                     if i != i_run and h != '[step]'
+                     if i != i_run and h not in ('[step]', 'batch')
                      and not h.startswith(('mean ', 'PIAR', 'PRA', 'acum_', 'SS_', 'count tax'))]
         runs = set()
         for row in csv.reader(f):

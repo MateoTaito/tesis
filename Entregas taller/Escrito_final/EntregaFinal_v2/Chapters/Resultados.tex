@@ -1,0 +1,351 @@
+\chapter{Resultados}
+\label{sec:resultados}
+
+\section{Curva de fase y reversión del ranking}
+\label{sec:res-fase}
+
+La Figura~\ref{fig:curva-fase} presenta el PIR final a 50.000 ticks para las tres estrategias y los dos niveles de memoria social. La forma de la curva no es la misma en PF1 y PF5. Con memoria corta, la estrategia estratégica domina en todo el rango: parte en 0,135 en la cobertura mínima y alcanza 0,929 en 0,015 y 0,995 en 0,020. Con memoria larga, la estrategia estratégica queda atrapada en niveles bajos hasta 0,020 y solo satura desde 0,025. La auditoría aleatoria sigue el patrón opuesto: es la peor con PF1 y la mejor con PF5 en cobertura baja.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{Figures/fig_curva_fase.png}
+  \caption{PIR final a 50.000 ticks por tasa de auditoría, estrategia y memoria social. Cada punto es la media de 30 corridas (estratégica y aleatoria) o 15 corridas (nivel de ingreso); las barras son intervalos de confianza al 95\,\%. Fuente: elaboración propia.}
+  \label{fig:curva-fase}
+\end{figure}
+
+La Tabla~\ref{tab:pir-50k} cuantifica esa reversión. En PF1, la diferencia entre estratégica y aleatoria es máxima en 0,015 (0,929 frente a 0,170) y en 0,020 (0,995 frente a 0,218). En PF5, la estratégica es la peor en 0,010 (0,216 frente a 0,861) y en 0,015 (0,276 frente a 0,958). La estrategia por nivel de ingreso queda en un lugar intermedio en PF5 y es la peor en cobertura alta con PF1: en 0,040 rinde 0,447, frente a 0,998 de las otras dos estrategias.
+
+\begin{table}[htbp]
+  \centering
+  \caption{PIR final a 50.000 ticks por tasa, estrategia y memoria social}
+  \label{tab:pir-50k}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{rcccccc}
+    \toprule
+    Tasa & \multicolumn{2}{c}{Estratégica} & \multicolumn{2}{c}{Aleatoria} & \multicolumn{2}{c}{Nivel de ingreso} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+     & PF1 & PF5 & PF1 & PF5 & PF1 & PF5 \\
+    \midrule
+    0,005 & 0,135 & 0,189 & 0,073 & 0,718 & 0,058 & 0,526 \\
+    0,010 & 0,304 & 0,216 & 0,108 & 0,861 & 0,111 & 0,611 \\
+    0,015 & 0,929 & 0,276 & 0,170 & 0,958 & 0,222 & 0,673 \\
+    0,020 & 0,995 & 0,537 & 0,218 & 0,981 & 0,292 & 0,701 \\
+    0,025 & 0,998 & 0,976 & 0,288 & 0,992 & 0,360 & 0,729 \\
+    0,030 & 0,998 & 0,998 & 0,328 & 0,997 & 0,397 & 0,746 \\
+    0,035 & 0,998 & 0,999 & 0,381 & 0,997 & 0,433 & 0,772 \\
+    0,040 & 0,998 & 0,998 & 0,417 & 0,998 & 0,447 & 0,780 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} Medias de 30 corridas (estratégica y aleatoria) o 15 corridas (nivel de ingreso). La desviación estándar completa se reporta en el Apéndice~\ref{app:tablas}. Fuente: elaboración propia con datos del experimento definitivo.
+\end{table}
+
+La reversión no es un cambio de magnitud: es un cambio de signo y de orden. Con PF1, el orden es estratégica $>$ aleatoria $>$ nivel de ingreso en todo el rango. Con PF5 y cobertura menor o igual a 0,020, el orden es aleatoria $>$ nivel de ingreso $>$ estratégica. Con PF5 y cobertura mayor o igual a 0,030, estratégica y aleatoria se igualan en el techo y el nivel de ingreso queda por debajo. Esa inversión es el hallazgo central del experimento.
+
+\section{Contrastes entre estrategias}
+\label{sec:res-contrastes}
+
+La Tabla~\ref{tab:contrastes} compara estratégica y aleatoria en las celdas críticas. El estadístico de Cliff resume la separación: $+1$ indica que todos los runs estratégicos superan a todos los aleatorios; $-1$, lo inverso. En PF1, la separación es completa y positiva en todas las tasas: no hay solapamiento entre las dos distribuciones. En PF5 y cobertura baja, la separación es completa y negativa: la estrategia estratégica es peor que la aleatoria, no solo en media sino en todos los pares de corridas.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Contraste estratégica frente a aleatoria en celdas seleccionadas (50.000 ticks)}
+  \label{tab:contrastes}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{rccccccc}
+    \toprule
+    Tasa & PF & Estratégica & Aleatoria & Diferencia & Cliff $\delta$ & Welch $p$ (BH) & Levene $p$ \\
+    \midrule
+    0,005 & 1 & 0,135 & 0,073 & $+0,061$ & $+1,00$ & $<10^{-17}$ & $2,1\times10^{-8}$ \\
+    0,010 & 1 & 0,304 & 0,108 & $+0,196$ & $+1,00$ & $1,4\times10^{-15}$ & $5,5\times10^{-9}$ \\
+    0,015 & 1 & 0,929 & 0,170 & $+0,759$ & $+1,00$ & $<10^{-26}$ & $1,1\times10^{-3}$ \\
+    0,020 & 1 & 0,995 & 0,218 & $+0,777$ & $+1,00$ & $1,9\times10^{-93}$ & $0,135$ \\
+    0,005 & 5 & 0,189 & 0,718 & $-0,529$ & $-1,00$ & $<10^{-64}$ & $3,3\times10^{-4}$ \\
+    0,010 & 5 & 0,216 & 0,861 & $-0,645$ & $-1,00$ & $<10^{-69}$ & $6,1\times10^{-3}$ \\
+    0,015 & 5 & 0,276 & 0,958 & $-0,682$ & $-1,00$ & $<10^{-36}$ & $2,2\times10^{-3}$ \\
+    0,020 & 5 & 0,537 & 0,981 & $-0,444$ & $-0,94$ & $<10^{-12}$ & $3,4\times10^{-7}$ \\
+    0,025 & 5 & 0,976 & 0,992 & $-0,017$ & $+0,61$ & $0,221$ & $0,114$ \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} Diferencia = estratégica $-$ aleatoria. Cliff $\delta=2U/(n_1n_2)-1$, con empates contados como 0,5. Los $p$ de Welch se corrigen con Benjamini--Hochberg sobre 16 celdas y se reportan como descriptivos, no como inferencia poblacional. Fuente: elaboración propia.
+\end{table}
+
+Tres matices importan. Primero, la significancia estadística no es el criterio principal: con 30 corridas y varianzas casi nulas en algunas celdas, un $p$ pequeño puede convivir con una diferencia sustantiva mínima. Por eso se reporta Cliff $\delta$ y la diferencia de medias. Segundo, en PF5 0,025 la diferencia de medias es $-0,017$ y el $p$ de Welch es 0,221: la estrategia estratégica no es peor en nivel, pero la forma de la distribución cambia. Tercero, Levene rechaza la igualdad de varianzas en varias celdas; la heterocedasticidad es parte del fenómeno, no un defecto que se pueda ignorar.
+
+\section{Regímenes y distribuciones}
+\label{sec:res-regimenes}
+
+La Figura~\ref{fig:trayectorias} muestra las trayectorias medianas y el rango intercuartílico por tasa. Con PF1, las tasas altas saturan temprano; la tasa 0,015 cruza el 0,5 alrededor de los 15.000 ticks y llega a 0,93 a los 50.000. Con PF5, la tasa 0,015 permanece atrapada durante todo el horizonte; la tasa 0,020 se separa lentamente y la tasa 0,025 satura. La forma de la transición es un desplazamiento gradual, no un salto instantáneo.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{Figures/fig_trayectorias.png}
+  \caption{Trayectorias de la estrategia estratégica por tasa y memoria social. Línea gruesa: mediana de 30 corridas; banda: rango intercuartílico; líneas finas: seis corridas por celda; línea vertical: inicio de la ventana de medición (30.000 ticks). Fuente: elaboración propia.}
+  \label{fig:trayectorias}
+\end{figure}
+
+La Figura~\ref{fig:distribuciones} muestra la distribución por corrida al final del horizonte. La media sola no describe estas celdas. En PF1 0,015, la media es 0,929 pero la mediana es 0,997: ocho corridas están entre 0,669 y 0,876 y arrastran el promedio. En PF5 0,020, la media es 0,537 y el rango va de 0,258 a 0,986: hay corridas en trampa, corridas en transición y corridas cerca del techo. Esa dispersión es la que obliga a mirar la distribución completa.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{Figures/fig_distribuciones.png}
+  \caption{Distribución del PIR final por corrida en las celdas estratégicas, PF1 y PF5. Cada violín resume 30 corridas; los puntos azules y naranjos son las medias de las estrategias aleatoria y por nivel de ingreso. No se trazan umbrales: la lectura se hace sobre la distribución completa. Fuente: elaboración propia.}
+  \label{fig:distribuciones}
+\end{figure}
+
+La Tabla~\ref{tab:regimenes} resume los tres regímenes de PF5. En 0,015, la media es 0,276 y el 96,7\,\% de las corridas queda por debajo de 0,35: es una trampa de baja conformidad. En 0,020, la media es 0,537 y el rango es 0,258--0,986: es una transición, no una bimodalidad limpia. En 0,025, la media es 0,976 y el 93,3\,\% supera 0,90: es un techo. Con PF1, el mismo patrón aparece desplazado: trampa en 0,005--0,010, transición en 0,015 y techo desde 0,020.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Regímenes de la estrategia estratégica a 50.000 ticks}
+  \label{tab:regimenes}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Memoria & Trampa & Transición & Techo \\
+    \midrule
+    PF1 & 0,005--0,010 & 0,015 & $\geq 0,020$ \\
+     & 0,135--0,304 & 0,929 & 0,995--0,998 \\
+    PF5 & $\leq 0,015$ & 0,020 & $\geq 0,025$ \\
+     & 0,189--0,276 & 0,537 & 0,976--0,999 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} La primera fila de cada memoria indica el rango de tasas; la segunda, el PIR medio. ``Trampa'' = baja conformidad sin salida rápida; ``transición'' = corridas que aún se mueven al horizonte; ``techo'' = saturación cerca de 1. Los límites son descriptivos y se derivan de la distribución, no de un corte fijo. Fuente: elaboración propia.
+\end{table}
+
+\section{Bimodalidad (exploratoria)}
+\label{sec:res-bimodalidad}
+
+La Figura~\ref{fig:gmm} presenta las funciones de distribución acumulada y los ajustes de mezclas gaussianas en cuatro celdas críticas de 50.000 ticks. La Tabla~\ref{tab:bimodalidad} resume los tests. La bimodalidad estadísticamente consistente aparece solo en dos celdas: PF5 0,025 a 50.000 ticks (componentes 0,867 y 0,998; pesos 17/83; $\Delta\mathrm{BIC}=+141$; Holm $=0,0009$) y PF5 0,020 a 100.000 ticks (0,758 y 0,999; 20/80; $\Delta\mathrm{BIC}=+178$; Holm $=0,0006$). En ambos casos la componente ``baja'' es conformidad parcial, no la trampa de 0,25. Son mezclas de tiempos de escape, no dos cuencas estables.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{Figures/fig_gmm.png}
+  \caption{Distribuciones acumuladas y mezclas gaussianas en celdas críticas de 50.000 ticks. La línea verde es la ECDF observada; la punteada, el ajuste de una componente; la discontinua, el de dos componentes. Las líneas verticales grises marcan las medias estimadas de las componentes. Fuente: elaboración propia.}
+  \label{fig:gmm}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tests de bimodalidad en celdas seleccionadas}
+  \label{tab:bimodalidad}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    Horizonte & Tasa & PF & dip $p$ & Holm & $\Delta$BIC & Componentes (pesos) \\
+    \midrule
+    50k & 0,015 & 1 & 0,040 & 0,279 & $+103$ & 0,839/0,998 (44/56) \\
+    50k & 0,015 & 5 & 0,865 & 1,000 & $+26$ & 0,269/0,471 (97/3) \\
+    50k & 0,020 & 5 & 0,932 & 1,000 & $-3,2$ & 0,427/0,738 (65/35) \\
+    50k & 0,025 & 5 & 0,0001 & 0,0009 & $+141$ & 0,867/0,998 (17/83) \\
+    100k & 0,020 & 5 & $7\times10^{-5}$ & 0,0006 & $+178$ & 0,758/0,999 (20/80) \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} $\Delta\mathrm{BIC}=\mathrm{BIC}(1)-\mathrm{BIC}(2)$; positivo favorece dos componentes. Holm se aplica a las celdas de baja cobertura ($m=10$ por horizonte). Las componentes se ordenan de menor a mayor; los pesos se expresan en porcentaje. La tabla completa está en el Apéndice~\ref{app:bimod-50k} y el Apéndice~\ref{app:bimod-100k}. Fuente: elaboración propia.
+\end{table}
+
+Tres resultados negativos acotan la interpretación. Primero, PF5 0,020 a 50.000 ticks no es bimodal: el GMM de una componente tiene mejor BIC ($\Delta\mathrm{BIC}=-3,2$) y el dip no rechaza ($p=0,93$). La distribución es un continuo de 0,258 a 0,986, con tres valores altos aislados. Segundo, PF1 0,015 a 50.000 ticks tiene un GMM fuerte (0,839/0,998; $\Delta\mathrm{BIC}=+103$), pero el dip es borderline ($p=0,040$) y no sobrevive Holm ($p=0,279$). La evidencia es sugestiva, no concluyente. Tercero, los rechazos del dip en celdas de techo son artefactos de micro-gaps o de un outlier: por ejemplo, PF1 0,030 tiene un rango de 0,995--0,999 y un $\Delta\mathrm{BIC}$ negativo. El dip es sensible a distribuciones discretizadas en el techo y no debe leerse como bimodalidad sustantiva.
+
+En conjunto, no hay evidencia de coexistencia estable entre una trampa baja y un techo. Las mezclas consistentes son mezclas de tiempos de escape: una parte de las corridas ya llegó al techo y otra todavía está en camino. La trampa baja de PF5 0,015 es unimodal, con un escape raro (1 de 30 corridas a 0,951 en 100.000 ticks). Esa distinción es central para la interpretación: el sistema no elige entre dos cuencas; se queda, se suelta o satura. Este resultado se reporta como observación exploratoria (H3), no como prueba confirmatoria: con $N=30$ no se puede distinguir una mezcla sutil de una cola de escape, y no se puede descartar una componente minoritaria. La evidencia más fuerte contra una biestabilidad estable es la persistencia del patrón a 100.000 ticks, no el dip test.
+
+\section{Colapso}
+\label{sec:res-colapso}
+
+La Figura~\ref{fig:colapso} y la Tabla~\ref{tab:colapso} muestran el colapso con la definición operativa de PIR inferior a 0,15 durante 2.000 ticks. Solo una celda colapsa: estratégica PF1 con cobertura 0,005. A 50.000 ticks colapsan 24 de 30 corridas (80\,\%), con mediana de 23.150 ticks y mediana de Kaplan--Meier de 23.800. A 100.000 ticks colapsan 29 de 30 (96,7\,\%), con mediana de 21.900 y Kaplan--Meier de 22.000. Ninguna otra celda estratégica colapsa con esa definición.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{Figures/fig_colapso.png}
+  \caption{Colapso bajo la definición operativa PIR $<$ 0,15 durante 2.000 ticks. (a) Fracción de corridas que colapsan por celda; (b) supervivencia de Kaplan--Meier para estratégica PF1 con cobertura 0,005. Los tiempos de colapso se reportan en la Tabla~\ref{tab:colapso}. Fuente: elaboración propia.}
+  \label{fig:colapso}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Colapso por horizonte y celda}
+  \label{tab:colapso}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    Horizonte & Tasa & PF & Eventos/$n$ & Fracción & Mediana (ticks) & Kaplan--Meier \\
+    \midrule
+    50k & 0,005 & 1 & 24/30 & 0,800 & 23.150 & 23.800 \\
+    100k & 0,005 & 1 & 29/30 & 0,967 & 21.900 & 22.000 \\
+    Todas las demás & --- & 1/5 & 0/30 & 0,000 & --- & --- \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} Colapso = primer tick con PIR $<$ 0,15 en 21 muestras consecutivas (2.000 ticks), sobre la grilla de 100 ticks. Las corridas que no colapsan se censuran al horizonte. Fuente: elaboración propia.
+\end{table}
+
+El umbral de 0,15 no captura la trampa de PF5. En 0,005--0,015, la estrategia estratégica con memoria larga queda en 0,16--0,28, por encima del umbral, aunque esté lejos de un cumplimiento aceptable. La fracción con PIR inferior a 0,35 muestra esa baja conformidad: PF5 0,015 tiene 96,7\,\% de las corridas bajo 0,35 a 50.000 ticks y 90\,\% a 100.000; PF1 0,010 tiene 76,7\,\% a 50.000 y 10\,\% a 100.000. Reportar solo el colapso subestimaría el fracaso de la memoria larga. Por esa razón se reportan ambos indicadores: el colapso como definición primaria y la baja conformidad como complemento descriptivo.
+
+\section{Horizonte temporal}
+\label{sec:res-horizonte}
+
+La Figura~\ref{fig:horizonte} compara 50.000 y 100.000 ticks. La Tabla~\ref{tab:horizonte} resume las celdas críticas. El resultado principal es que 50.000 ticks no es un estado estacionario en las celdas de transición. PF1 0,010 pasa de 0,304 a 0,576; las 30 corridas se mueven más de 0,05 entre 50.000 y 100.000. PF5 0,020 pasa de 0,537 a 0,950; 25 de 30 corridas se mueven más de 0,05 y 18 pasan de un estado medio al techo. PF5 0,015 permanece atrapado: 0,276 a 0,267, con 27 de 30 corridas todavía bajo 0,35.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{Figures/fig_horizonte.png}
+  \caption{Comparación entre 50.000 y 100.000 ticks para la estrategia estratégica. (a) Trayectoria pareada de las corridas de 100.000 ticks; (b) cambio en la segunda mitad; (c) distribución acumulada de PIR a 50.000 y 100.000; (d) movimiento absoluto medio. Fuente: elaboración propia.}
+  \label{fig:horizonte}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{PIR a 50.000 y 100.000 ticks en celdas seleccionadas}
+  \label{tab:horizonte}
+  \small
+  \begin{tabular}{rccccc}
+    \toprule
+    Tasa & PF & PIR 50k & PIR 100k & Techo 50k & Techo 100k \\
+    \midrule
+    0,005 & 1 & 0,135 & 0,110 & 0,000 & 0,000 \\
+    0,010 & 1 & 0,304 & 0,576 & 0,000 & 0,000 \\
+    0,015 & 1 & 0,929 & 0,992 & 0,733 & 0,967 \\
+    0,015 & 5 & 0,276 & 0,267 & 0,000 & 0,033 \\
+    0,020 & 5 & 0,537 & 0,950 & 0,100 & 0,900 \\
+    0,025 & 5 & 0,976 & 0,999 & 0,933 & 1,000 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} Las corridas de 50.000 y 100.000 son independientes. ``Techo'' = PIR $>$ 0,90. Las transiciones dentro de las corridas de 100.000 se describen en el texto. Fuente: elaboración propia.
+\end{table}
+
+Las transiciones dentro de las corridas de 100.000 confirman la lectura (bajo: PIR $<$ 0,35; medio: 0,35--0,90; techo: PIR $>$ 0,90). PF1 0,010 pasa de bajo a medio en 16 corridas, permanece bajo en 3 y permanece en medio en 11; PF1 0,015 pasa de medio a techo en 8, permanece en medio en 1 y ya estaba en techo en 21; PF5 0,020 pasa de medio a techo en 18, ya estaba en techo en 9 y pasa de bajo a medio en 3; PF5 0,015 permanece bajo en 27, pasa a medio en 2 y escapa al techo en 1. La interpretación es directa: el valor final a 50.000 ticks es un horizonte, no un equilibrio. En PF1 0,015, la bimodalidad sugerida a 50.000 se resuelve hacia el techo a 100.000: 29 de 30 corridas superan 0,99. En PF5 0,025, el techo se consolida. La única celda que no cambia es la trampa de PF5 0,015, y aun así tiene un escape raro. Esa heterogeneidad de tiempos es la que produce la apariencia de bimodalidad en algunos cortes.
+
+\section{Varianza, supuestos y contrastes}
+\label{sec:res-anova}
+
+La Tabla~\ref{tab:anova} presenta el ANOVA de dos vías sobre el PIR final de la estrategia estratégica. A 50.000 ticks, la tasa de auditoría explica el 81,4\,\% de la varianza ($\eta^2=0,814$), la memoria social el 4,1\,\% y la interacción el 11,5\,\%. La interacción es casi tres veces el efecto principal de PF. A 100.000 ticks, la tasa explica el 73,2\,\%, PF el 8,0\,\% y la interacción el 14,4\,\%. El patrón se mantiene: el efecto de la memoria depende de la cobertura, y el modelado aditivo sería inadecuado.
+
+\begin{table}[htbp]
+  \centering
+  \caption{ANOVA de dos vías sobre el PIR final (estrategia estratégica)}
+  \label{tab:anova}
+  \small
+  \begin{tabular}{lccccccc}
+    \toprule
+    Horizonte & Efecto & gl & SS & $F$ & $p$ & $\eta^2$ & $\eta^2$ parcial \\
+    \midrule
+    50k & Tasa & 7 & 50,550 & 1.862,8 & $\approx 0$ & 0,814 & 0,966 \\
+    50k & PF & 1 & 2,550 & 657,8 & $5,4\times10^{-91}$ & 0,041 & 0,586 \\
+    50k & Tasa $\times$ PF & 7 & 7,167 & 264,1 & $2,0\times10^{-157}$ & 0,115 & 0,799 \\
+    100k & Tasa & 4 & 33,477 & 1.201,7 & $\approx 0$ & 0,732 & 0,943 \\
+    100k & PF & 1 & 3,673 & 527,4 & $\approx 0$ & 0,080 & 0,645 \\
+    100k & Tasa $\times$ PF & 4 & 6,579 & 236,2 & $\approx 0$ & 0,144 & 0,765 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} SS tipo I, que coincide con tipo III por ortogonalidad del diseño balanceado. Los $F$ y $p$ se reportan como descriptores de señal; los supuestos de normalidad y homocedasticidad no se cumplen (Tabla~\ref{tab:diagnosticos}). Fuente: elaboración propia.
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Diagnósticos de los supuestos del ANOVA}
+  \label{tab:diagnosticos}
+  \small
+  \begin{tabular}{lccccc}
+    \toprule
+    Horizonte & Shapiro $W$ & $p$ & Curtosis & Levene $p$ & DE máx/mín \\
+    \midrule
+    50k & 0,588 & $3,7\times10^{-32}$ & 19,96 & $2,75\times10^{-40}$ & 128 \\
+    100k & 0,626 & $<10^{-31}$ & 23,96 & $\approx 0$ & 124 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} Shapiro--Wilk contrasta normalidad; Levene contrasta igualdad de varianzas. La curtosis reportada es la curtosis de exceso (normal = 0). Fuente: elaboración propia.
+\end{table}
+
+La Figura~\ref{fig:supuestos} muestra el diagnóstico gráfico. Los residuos se apartan de la normalidad en las colas y la dispersión cambia con el ajuste. Con curtosis cercana a 20, Shapiro--Wilk con $p<10^{-31}$, Levene con $p=2,75\times10^{-40}$ y una razón de desviaciones estándar de 128, los $F$ y $p$ del ANOVA no son inferencia válida. Se reportan porque describen el tamaño de la señal, pero la evidencia principal son los tamaños de efecto y los contrastes por celda.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{Figures/fig_supuestos.png}
+  \caption{Diagnóstico de los residuos del ANOVA a 50.000 ticks. (a) Gráfico Q--Q: las colas se apartan de la normalidad; (b) residuos frente al ajuste: la dispersión aumenta con el nivel. Fuente: elaboración propia.}
+  \label{fig:supuestos}
+\end{figure}
+
+La robustez no paramétrica confirma el patrón. Kruskal--Wallis para la tasa de auditoría da $H=346,1$ ($p=8,6\times10^{-71}$) a 50.000 y $H=236,0$ ($p=6,8\times10^{-50}$) a 100.000. La comparación marginal PF1 frente a PF5, sin bloquear por tasa, da $p=0,137$ a 50.000 y $p=0,049$ a 100.000. Es decir, la distribución marginal de PF1 y PF5 es parecida porque sus perfiles por tasa se compensan; el efecto de PF aparece al condicionar por tasa o en la interacción. Ese es exactamente el mensaje del ANOVA: el fenómeno es la interacción, no el efecto principal.
+
+\section{Correlaciones y endogeneidad}
+\label{sec:res-correlaciones}
+
+La Tabla~\ref{tab:correlaciones} y la Figura~\ref{fig:correlaciones} muestran las correlaciones de Spearman con el PIR final. La correlación global entre PIR y tasa de detección es $+0,726$: parece que detectar más se asocia con cumplir más. Sin embargo, al controlar por tasa de auditoría, la correlación parcial es $-0,186$, y es negativa en casi todas las tasas altas. La lectura correcta es que la detección es endógena: más evasión produce más fraudes que detectar. La cobertura de auditoría es la variable que mueve ambas cosas.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Correlaciones de Spearman con el PIR final (estratégica, 50.000 ticks)}
+  \label{tab:correlaciones}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    Variable & Global & Parcial por tasa & PF1 & PF5 \\
+    \midrule
+    Cobertura de señales & $+0,204$ & $+0,242$ & $-0,570$ & $+0,880$ \\
+    PRA final & $+0,610$ & $+0,431$ & $-0,088$ & $+0,969$ \\
+    Tasa de detección & $+0,726$ & $-0,186$ & $+0,758$ & $+0,807$ \\
+    PIR a 10.000 ticks & $+0,839$ & $+0,324$ & $+0,811$ & $+0,927$ \\
+    Puntaje de riesgo fiscal & $-0,913$ & $-0,812$ & $-0,940$ & $-0,932$ \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} ``Parcial por tasa'' = Spearman de rangos controlando la tasa de auditoría. Las correlaciones son descriptivas y no identifican efectos causales. Fuente: elaboración propia.
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{Figures/fig_correlaciones.png}
+  \caption{Correlaciones globales, parciales y por memoria social. (a) Matriz de correlaciones globales, parciales por tasa y por PF; (b) correlación intra-tasa de señales, PRA y detección. Fuente: elaboración propia.}
+  \label{fig:correlaciones}
+\end{figure}
+
+La cobertura de señales muestra el signo opuesto según la memoria: $-0,570$ en PF1 y $+0,880$ en PF5. En PF1, las corridas con más cobertura de señales son las de menor PIR, porque la evasión detectada es más alta; en PF5, las corridas con mayor PIR tienen más cobertura porque el sistema salió de la trampa. La asociación global $+0,204$ mezcla ambos regímenes. Algo similar ocurre con el PIR a 10.000 ticks: la correlación global es $+0,839$, pero la parcial es $+0,324$. El ``lock-in'' temprano existe, pero es mucho más débil de lo que sugiere el agregado, y en las celdas de transición no predice el destino.
+
+El puntaje de riesgo fiscal tiene una correlación global de $-0,913$ y parcial de $-0,812$. Es un indicador endógeno de presión y prioridad, no una variable exógena; se reporta como exploratorio. La lección metodológica es que las correlaciones globales pueden invertirse al condicionar por tasa o por memoria. Cualquier conclusión mecanística basada solo en el agregado sería incorrecta.
+
+\section{Síntesis y evaluación de hipótesis}
+\label{sec:res-sintesis}
+
+La Tabla~\ref{tab:hipotesis} evalúa las hipótesis y la observación exploratoria. H1 se apoya: el efecto de la estrategia depende de la cobertura y de la memoria, y el ranking se invierte. H2 se apoya: hay una región de transición y su ubicación depende de PF; con memoria larga, el umbral de cobertura es mayor. H3 se reporta como observación exploratoria: no hay evidencia de coexistencia estable entre trampa baja y techo; las mezclas consistentes son de escape lento, pero con $N=30$ no se puede descartar una componente minoritaria. H4 se apoya parcialmente: el colapso profundo se concentra en PF1 0,005; con memoria larga, la respuesta es una trampa de baja conformidad, no un colapso bajo 0,15. H5 se apoya: 50.000 ticks no es estacionario en las celdas de transición. H6 se apoya: los supuestos del ANOVA fallan y los tamaños de efecto son la evidencia principal.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Evaluación de las hipótesis y de la observación exploratoria}
+  \label{tab:hipotesis}
+  \small
+  \begin{tabular}{p{0.06\linewidth}p{0.58\linewidth}p{0.26\linewidth}}
+    \toprule
+    & Resultado & Veredicto \\
+    \midrule
+    H1 & El ranking estratégica/aleatoria se invierte entre PF1 y PF5 en cobertura baja; la separación es total (Cliff $\pm 1$). & Apoyada \\
+    H2 & La transición de PF5 está en 0,015--0,020; la de PF1 en 0,010--0,015. El umbral depende de PF. & Apoyada \\
+    H3 & Las mezclas consistentes son 0,867/0,998 (PF5 0,025, 50k) y 0,758/0,999 (PF5 0,020, 100k); la componente baja es conformidad parcial, no trampa. Con $N=30$ no se puede descartar una componente minoritaria. & Observación exploratoria \\
+    H4 & Solo PF1 0,005 colapsa bajo 0,15; PF5 0,005--0,015 queda en 0,16--0,28. & Apoyada parcialmente \\
+    H5 & PF1 0,010 pasa de 0,304 a 0,576; PF5 0,020 de 0,537 a 0,950; PF5 0,015 permanece en 0,27. & Apoyada \\
+    H6 & Shapiro $p<10^{-31}$, Levene $p=2,75\times10^{-40}$, curtosis 19,96; los $F/p$ son descriptivos. & Apoyada \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} ``Apoyada'' indica que la evidencia es consistente con la hipótesis; ``apoyada parcialmente'' indica que la dirección se cumple pero el umbral o la magnitud no. ``Observación exploratoria'' indica un patrón descriptivo que no se usa como prueba confirmatoria. Fuente: elaboración propia.
+\end{table}
+
+La síntesis sustantiva es que el experimento no respalda una biestabilidad estable entre trampa baja y techo. Respalda una trampa baja (PF5 $\leq 0,015$; PF1 0,005--0,010), una transición con escapes heterogéneos (PF5 0,020; PF1 0,015) y un techo (PF5 $\geq 0,025$; PF1 $\geq 0,020$), con una reversión del ranking de estrategias según PF y cobertura. La ``biestabilidad'' observada a un horizonte dado es, en estos datos, una mezcla transitoria entre conformidad parcial y total, o entre escape lento y techo.

@@ -1,0 +1,89 @@
+\chapter{Definición del problema u oportunidad}
+\label{sec:problema}
+
+\section{Contexto fiscal y evasión}
+\label{sec:contexto-fiscal}
+
+La evasión tributaria es un fenómeno persistente y costoso. Su magnitud depende de la estructura del sistema tributario, de la información que la administración posee sobre los contribuyentes y de la probabilidad percibida de ser auditado y sancionado. La teoría clásica de la evasión la trata como una decisión individual bajo incertidumbre: el contribuyente compara el beneficio de subdeclarar con la sanción esperada, ponderada por la probabilidad de detección y por su aversión al riesgo \parencite{allingham1972, yitzhaki1974}. Esa representación es útil como punto de partida, pero resulta incompleta para explicar patrones agregados persistentes. La evidencia muestra que la evasión se concentra en ingresos de difícil verificación, que la información de terceros reduce el espacio para evadir y que las auditorías pueden tener efectos disuasivos duraderos, aunque heterogéneos \parencite{kleven2011, pomeranz2015, debacker2018, beer2020}.
+
+En Chile, la presión fiscal y la informalidad laboral refuerzan la importancia del control tributario. El Instituto Nacional de Estadísticas estima que la tasa de ocupación informal alcanzó 26,5\,\% en el trimestre enero--marzo de 2026, con más de 2,4 millones de trabajadores fuera del esquema formal de retención y protección \parencite{ine2026ene}. La informalidad no equivale a evasión, pero reduce la base sobre la cual operan los mecanismos de retención y de información de terceros. En ese contexto, la capacidad de la administración para seleccionar dónde auditar se vuelve un margen de política especialmente relevante.
+
+El Servicio de Impuestos Internos (SII) ha adoptado explícitamente una lógica de focalización por riesgo. El Plan de Gestión de Cumplimiento Tributario 2026 señala que la estrategia de control descarta las auditorías puramente aleatorias y concentra los esfuerzos en contribuyentes de alto riesgo y alto impacto en la recaudación, como los grupos empresariales y los altos patrimonios \parencite{sii2026pgct}. La Tabla~\ref{tab:cobertura-sii} resume la escala de esa operación. La cobertura es baja en términos horizontales, pero está fuertemente concentrada en los segmentos de mayor tamaño.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cobertura y concentración de la fiscalización del SII, 2025}
+  \label{tab:cobertura-sii}
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    Indicador & Valor & Cobertura anual \\
+    \midrule
+    Contribuyentes vigentes & 6.048.466 & --- \\
+    Auditorías realizadas & 5.891 & 0,097\,\% \\
+    Revisiones de cumplimiento & 14.491 & 0,240\,\% \\
+    Auditorías + revisiones de cumplimiento & 20.382 & 0,337\,\% \\
+    Acciones de control en Renta o IVA & 340.546 & 5,630\,\% \\
+    Horas de fiscalización en oficinas & 722.579 & --- \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} Cobertura calculada sobre 6.048.466 contribuyentes vigentes. Las acciones de control amplias incluyen controles masivos, preventivos y autocorrecciones, por lo que no son comparables con una auditoría del modelo. El 67\,\% de las horas de fiscalización en oficinas se concentra en el 2,8\,\% de los contribuyentes (grandes y medianas empresas y altos patrimonios), que explican el 81\,\% de la recaudación. Fuente: elaboración propia a partir de \textcite{sii2026pgct}.
+\end{table}
+
+La lectura de la tabla es directa: la administración chilena fiscaliza a una fracción muy pequeña del universo, pero lo hace de forma selectiva. Esa combinación ---cobertura baja y focalización alta--- es precisamente el objeto de esta tesis. La pregunta no es si el SII debe seleccionar por riesgo, sino en qué condiciones esa selección rinde y cuándo deja de hacerlo.
+
+\section{La tensión entre cobertura y focalización}
+\label{sec:tension-cobertura}
+
+Toda administración tributaria enfrenta una restricción presupuestaria. Cada auditoría consume horas profesionales, información y coordinación; el número de casos que puede revisar es necesariamente menor que el universo de contribuyentes. Bajo esa restricción, la asignación de auditorías es un problema de optimización: se busca maximizar la recaudación esperada, la disuasión o alguna combinación de ambas, sujeto a un costo por caso.
+
+La focalización por riesgo parece la respuesta natural. Si la probabilidad de evasión es heterogénea y existen señales observables, concentrar las auditorías en los casos de mayor riesgo debería elevar el rendimiento por auditoría. La literatura de selección predictiva respalda esa intuición bajo ciertas condiciones: predictores informativos, buena calidad de datos y una cobertura suficiente para que la señal llegue a una parte relevante de la población \parencite{hashimzade2016}. Sin embargo, la focalización también tiene un costo: deja fuera a los contribuyentes que no son seleccionados. Si la cobertura es muy baja, la mayor parte de la población no recibe ninguna señal de fiscalización y la disuasión agregada puede debilitarse, incluso si cada auditoría individual es acertada.
+
+La evidencia de campo es mixta. \textcite{bachas2025} comparan, en Senegal, auditorías seleccionadas por inspectores expertos con auditorías seleccionadas por un algoritmo de riesgo simple y transparente. Las auditorías del algoritmo se ejecutan menos, detectan menos evasión y son menos costo-efectivas; además, un algoritmo de aprendizaje automático entrenado con datos históricos solo habría mejorado moderadamente el desempeño. Los autores interpretan el resultado como evidencia de que la experticia del inspector y la complejidad de la tarea importan, especialmente cuando los datos son pobres. Ese hallazgo no refuta la focalización; delimita sus condiciones de aplicabilidad.
+
+En el modelo que se estudia en esta tesis, la focalización se implementa mediante un score de riesgo estilizado. El score combina la brecha de declaración, el ingreso y la aversión al riesgo. La pregunta es qué ocurre cuando ese score se aplica con una cobertura muy baja y cuando los contribuyentes recuerdan las señales de fiscalización durante varios períodos. La intuición es que la focalización puede concentrar el miedo en un subconjunto pequeño y dejar sin señal al resto; la auditoría aleatoria, en cambio, reparte la misma cobertura de manera uniforme. Cuál de las dos domina es una cuestión empírica que depende de la memoria social y del nivel de cobertura.
+
+\section{La evasión como fenómeno social}
+\label{sec:evasion-social}
+
+La decisión de declarar no se toma en aislamiento. Los contribuyentes observan el comportamiento de sus pares, comentan las auditorías y las sanciones, y ajustan su percepción de riesgo en función de esa información. La evidencia experimental muestra que la información sobre el cumplimiento o la fiscalización de los vecinos puede aumentar o reducir la disposición a declarar, según el contenido de la señal \parencite{alm2017}. Los modelos basados en agentes han incorporado ese canal de distintas maneras: imitación del éxito, aprendizaje por refuerzo, comparación social o actualización de la probabilidad subjetiva de auditoría \parencite{hokamp2010, noguera2014, andrei2014, garcia2019}.
+
+En esta tesis, la memoria social se define como el número de períodos recientes durante los cuales un contribuyente retiene las señales de detección de fraude observadas en su vecindad. El parámetro \textit{period-frauds} (PF) del modelo base fija esa ventana. Con PF igual a 1, el contribuyente reacciona esencialmente a la señal del período corriente; con PF igual a 5, acumula información durante cinco períodos. La memoria social no es, por tanto, un supuesto accesorio: determina cuánto tiempo persiste el efecto disuasivo de una auditoría y cuán rápido se olvida.
+
+La distinción es importante porque la focalización y la auditoría aleatoria distribuyen las señales de manera distinta. La focalización concentra las auditorías en pocos contribuyentes; si esos contribuyentes son reincidentes, la señal se refuerza en un núcleo pequeño. La auditoría aleatoria distribuye las auditorías sobre todo el universo; la señal es menos intensa por contribuyente, pero llega a más personas. Con memoria corta, la intensidad reciente puede ser más importante que la cobertura; con memoria larga, la acumulación y la persistencia pueden cambiar el resultado. Esa interacción es el núcleo de la tesis.
+
+\section{Modelos basados en agentes como herramienta}
+\label{sec:abm-breve}
+
+Los modelos basados en agentes (ABM) permiten representar sistemas compuestos por entidades heterogéneas que interactúan localmente y cuyas reglas individuales generan patrones agregados. Su valor no reside en predecir un dato puntual, sino en explicar mecanismos: mostrar cómo una configuración de reglas produce un régimen observado y bajo qué condiciones ese régimen cambia \parencite{epstein2006, railsback2019}. Esa propiedad es especialmente útil para el problema de esta tesis, porque la cobertura, la selección y la memoria social no pueden manipularse fácilmente en el mundo real.
+
+Un ABM de cumplimiento tributario permite variar la cobertura y la estrategia de selección manteniendo constantes las reglas conductuales, y observar el efecto sobre la distribución de cumplimiento, la persistencia de las trayectorias y la eventual aparición de estados múltiples. También permite separar el efecto de la selección del efecto de la cobertura: dos experimentos con la misma cobertura pero distinta estrategia aíslan el valor de la focalización; dos experimentos con la misma estrategia pero distinta cobertura aíslan el efecto de la escala.
+
+El modelo utilizado en esta tesis extiende el ABM de \textcite{canessa2025}. Ese modelo representa contribuyentes heterogéneos que aprenden por refuerzo en una vecindad de Moore y un fiscalizador que selecciona auditorías según tres estrategias. La extensión de esta tesis no agrega una nueva facultad institucional: fija la memoria institucional en su valor base y se concentra en la cobertura, la selección y la memoria social. Esa decisión de alcance permite aislar la interacción que interesa y evita confundirla con otros mecanismos.
+
+\section{Estrategias de fiscalización}
+\label{sec:estrategias-fiscalizacion}
+
+La literatura comparada distingue tres familias de estrategias de selección. La auditoría aleatoria asigna a cada contribuyente la misma probabilidad de ser auditado, independientemente de su perfil. La focalización por nivel de ingreso concentra la fiscalización en los tramos de ingreso declarado que se consideran más propensos a la subdeclaración. La focalización estratégica o por riesgo prioriza a los contribuyentes con mayor puntaje de riesgo, calculado a partir de su historial y de sus características observables.
+
+Las tres estrategias tienen lógicas distintas. La aleatoria maximiza la cobertura horizontal y la imprevisibilidad; la de nivel de ingreso explota un correlato simple entre renta y evasión, pero puede ser fácilmente anticipada; la estratégica concentra el esfuerzo donde la probabilidad de detectar fraude es mayor, pero depende de la calidad del score y de la cobertura. En el modelo de \textcite{canessa2025}, la estrategia estratégica supera a la aleatoria cuando la memoria social es corta, mientras que con memoria larga la ventaja se atenúa. Esa interacción es el punto de partida de esta tesis, que agrega la dimensión de cobertura.
+
+\section{Memoria social}
+\label{sec:memoria-social}
+
+La memoria social es el horizonte temporal durante el cual las señales de fiscalización pasadas influyen en la decisión presente. Su parametrización en el modelo es una ventana deslizante: cada contribuyente mantiene un historial de detecciones de fraude en su vecindad y lo actualiza cada período. La ventana PF determina cuántos períodos permanecen esas señales en el historial. Cuanto mayor es PF, más tiempo tarda una señal en desaparecer y más se acumulan las experiencias pasadas.
+
+La memoria social importa por dos razones. Primero, porque la disuasión no es instantánea: una auditoría puede afectar la percepción de riesgo durante varios períodos, y ese efecto puede ser más importante que la auditoría misma. Segundo, porque la memoria interactúa con la estrategia de selección: si la focalización concentra las auditorías en un grupo pequeño, la memoria larga puede reforzar la disuasión dentro de ese grupo, pero también puede fosilizar la exclusión de los demás. La auditoría aleatoria, al distribuir las señales, puede aprovechar mejor la memoria larga, aunque su intensidad por contribuyente sea menor.
+
+\section{Problemática de la tesis}
+\label{sec:problematica}
+
+El problema que aborda esta tesis es la ausencia de una caracterización sistemática de la interacción entre cobertura de fiscalización, estrategia de selección y memoria social. La literatura ha estudiado la focalización y la memoria social por separado, y ha comparado estrategias bajo distintos supuestos de aprendizaje, pero no ha mapeado de forma conjunta qué ocurre cuando la cobertura es baja ---como en Chile--- y la memoria social varía. Esa omisión es relevante porque la focalización puede ser beneficiosa en un régimen de cobertura alta y perjudicial en uno de cobertura baja, y porque la memoria social puede amplificar o atenuar ese efecto.
+
+La pregunta de investigación es la siguiente: \emph{¿cómo interactúan la cobertura de fiscalización, la estrategia de selección de auditorías y la memoria social de los contribuyentes para producir regímenes de cumplimiento tributario en un modelo basado en agentes, y en qué condiciones la focalización por riesgo supera o es superada por la auditoría aleatoria?}
+
+Responder esa pregunta exige tres pasos. Primero, construir un diseño experimental que varíe la cobertura, la estrategia y la memoria social de forma sistemática, manteniendo constantes los demás parámetros. Segundo, medir no solo el nivel medio de cumplimiento, sino también la forma de la distribución, la persistencia de las trayectorias y la eventual coexistencia de estados. Tercero, interpretar los resultados a la luz de la teoría y de la evidencia de campo, distinguiendo lo que el modelo permite afirmar de lo que no permite afirmar.
+
+La oportunidad de investigación es doble. Desde el punto de vista teórico, el experimento permite distinguir entre una transición gradual y una biestabilidad genuina, y mostrar que la ``biestabilidad'' observada en un corte transversal puede ser una mezcla transitoria. Desde el punto de vista de política, permite identificar un piso de cobertura por debajo del cual la focalización pierde sentido y evaluar si una regla híbrida ---una base aleatoria con un refuerzo por riesgo--- puede dominar a las estrategias puras. Esa distinción es relevante para el SII y para otras administraciones que operan con cobertura baja y alta concentración de esfuerzo.

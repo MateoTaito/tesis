@@ -1,0 +1,5 @@
+horizonte,test,estadistico,p,detalle
+50k,Kruskal-Wallis rate,346.062051282051,8.582183451428231e-71,8 grupos
+50k,Mann-Whitney PF1 vs PF5,31059.0,0.13718127431162852,global
+100k,Kruskal-Wallis rate,235.99279291251378,6.766279670674668e-50,8 grupos
+100k,Mann-Whitney PF1 vs PF5,12727.0,0.04936868397687431,global

@@ -1,0 +1,127 @@
+\chapter{Hipótesis y objetivos}
+\label{sec:Hipotesis}
+
+\section{Pregunta de investigación}
+\label{sec:pregunta}
+
+La literatura revisada muestra que la focalización por riesgo puede mejorar el rendimiento de la fiscalización, pero también que su eficacia depende de la cobertura y de la calidad de la señal. Muestra, además, que la memoria social modula la persistencia de la disuasión y que la respuesta de los contribuyentes a las auditorías de sus pares no es uniforme. Lo que no está resuelto es cómo interactúan esos tres elementos cuando la cobertura es baja, como en Chile. La pregunta central de esta tesis es:
+
+\begin{quote}
+\emph{¿Cómo interactúan la cobertura de fiscalización, la estrategia de selección de auditorías y la memoria social de los contribuyentes para producir regímenes de cumplimiento tributario en un modelo basado en agentes, y en qué condiciones la focalización por riesgo supera o es superada por la auditoría aleatoria?}
+\end{quote}
+
+La pregunta tiene dos partes. La primera es descriptiva: identificar los regímenes que emergen de la interacción y su forma (trampa, transición, techo). La segunda es comparativa: establecer en qué región del espacio de parámetros cada estrategia rinde más. La respuesta no se busca en un único estadístico, sino en un mapa de niveles, distribuciones y trayectorias.
+
+\section{Hipótesis}
+\label{sec:hipotesis}
+
+Las hipótesis se derivan de la teoría y de la evidencia revisada. El diseño experimental y las reglas de decisión se fijaron antes del análisis definitivo; el análisis reporta tanto los resultados que las apoyan como los que las refutan. Las hipótesis H1, H2, H4, H5 y H6 se evalúan como confirmatorias; H3 se reporta como observación exploratoria.
+
+\subsection{Hipótesis principal}
+\label{sec:h1}
+
+\textbf{H1.} El efecto de la estrategia de selección sobre el cumplimiento depende de la cobertura y de la memoria social. En particular, la focalización estratégica supera a la auditoría aleatoria cuando la cobertura es alta o la memoria social es corta, pero pierde ventaja ---y puede ser superada--- cuando la cobertura es baja y la memoria social es larga.
+
+La hipótesis se apoya en dos mecanismos. Primero, la focalización concentra las auditorías en los contribuyentes de mayor riesgo, lo que eleva el rendimiento por auditoría si el score es informativo. Segundo, la focalización deja fuera a una parte de la población; con cobertura baja, esa exclusión puede reducir la disuasión agregada. La memoria social modula el segundo mecanismo: con memoria larga, la señal se acumula y la exclusión pesa más.
+
+\subsection{Hipótesis secundarias}
+\label{sec:h2-secundarias}
+
+\textbf{H2.} Existe una región de cobertura en la que el sistema pasa de una trampa de baja conformidad a un techo de cumplimiento alto. La ubicación de esa región depende de la memoria social: con memoria larga, el umbral de cobertura necesario para alcanzar el techo es mayor que con memoria corta.
+
+\textbf{H4.} El colapso profundo (PIR inferior a 0,15 durante 2.000 ticks) se concentra en la cobertura mínima y en la memoria corta. Con memoria larga, la respuesta a la cobertura mínima es una trampa de baja conformidad, no un colapso por debajo de ese umbral.
+
+\textbf{H5.} El horizonte de 50.000 ticks no es un estado estacionario en las celdas de transición. Al extender el horizonte a 100.000 ticks, las celdas transicionales se desplazan hacia el techo o consolidan su trampa; el valor final a 50.000 ticks sobreestima la trampa de la memoria larga y subestima la recuperación de la memoria corta.
+
+\subsection{Hipótesis metodológica}
+\label{sec:h6}
+
+\textbf{H6.} Los supuestos del ANOVA clásico ---normalidad y homocedasticidad--- no se cumplen en este experimento. Por tanto, los valores $F$ y $p$ deben reportarse como descripciones del tamaño de la señal, no como inferencia poblacional; la evidencia principal debe basarse en tamaños de efecto y contrastes por celda.
+
+\subsection{Observación exploratoria (H3)}
+\label{sec:h3-exploratoria}
+
+\textbf{H3 (exploratoria).} La bimodalidad que aparece en algunos cortes transversales no parece corresponder a una coexistencia estable de trampa baja y techo. Cuando aparece, la componente ``baja'' de la mezcla se ubica en niveles de conformidad parcial, no en la trampa baja, o desaparece al extender el horizonte. Esta observación es exploratoria: con $N=30$ y los horizontes disponibles no se puede distinguir una mezcla sutil de una cola de escape, de modo que no se usa como prueba confirmatoria de biestabilidad y se deja como línea futura.
+
+\section{Objetivos}
+\label{sec:objetivos}
+
+\subsection{Objetivo general}
+\label{sec:obj-general}
+
+Caracterizar la interacción entre cobertura de fiscalización, estrategia de selección de auditorías y memoria social en un modelo basado en agentes de cumplimiento tributario, e identificar las condiciones bajo las cuales la focalización por riesgo supera o es superada por la auditoría aleatoria.
+
+\subsection{Objetivos específicos}
+\label{sec:obj-especificos}
+
+\begin{enumerate}
+  \item Implementar y documentar el modelo de \textcite{canessa2025} en su versión con libros vivos, fijando la memoria institucional en su valor base para aislar la interacción entre cobertura, selección y memoria social.
+  \item Ejecutar un diseño factorial que combine ocho niveles de cobertura, tres estrategias de selección y dos horizontes de memoria social, con réplicas suficientes para estimar la variabilidad entre corridas.
+  \item Analizar las salidas en términos de nivel, distribución, persistencia y colapso, distinguiendo entre trampa, transición y techo, y entre biestabilidad estable y mezcla transitoria.
+  \item Evaluar las hipótesis y derivar implicancias de política, declarando los límites de validez del modelo y las condiciones bajo las cuales sus conclusiones podrían extenderse.
+\end{enumerate}
+
+\section{Variables y operacionalización}
+\label{sec:variables}
+
+\subsection{Variables independientes}
+\label{sec:vi}
+
+El diseño manipula tres variables independientes:
+
+\begin{itemize}
+  \item \textbf{Cobertura de fiscalización} (\textit{audit-rate}): fracción de contribuyentes auditados por tick. Se usan ocho niveles: 0,005; 0,010; 0,015; 0,020; 0,025; 0,030; 0,035 y 0,040. El rango cubre desde una cobertura muy baja, cercana a la chilena estilizada, hasta una cobertura alta en la que el sistema satura.
+  \item \textbf{Estrategia de selección}: aleatoria, por nivel de ingreso y estratégica por riesgo. La primera sortea contribuyentes; la segunda prioriza a quienes declaran por encima de la mediana y completa aleatoriamente; la tercera prioriza el mayor puntaje de riesgo.
+  \item \textbf{Memoria social} (\textit{period-frauds}, PF): número de períodos durante los cuales el contribuyente retiene señales de detección de fraude en su vecindad. Se usan PF igual a 1 (memoria corta) y PF igual a 5 (memoria larga).
+\end{itemize}
+
+\subsection{Variables dependientes}
+\label{sec:vd}
+
+La variable dependiente principal es el porcentaje medio de ingreso reportado (PIR, \textit{percent of income reported}), calculado como el promedio de \textit{pct-income-report} sobre los 500 contribuyentes. PIR igual a 1 indica cumplimiento total; PIR igual a 0, evasión total. Se usan dos medidas: el valor final en el último tick y la media de la ventana 30.000--50.000 (o 80.000--100.000) ticks.
+
+Como variables secundarias se registran:
+\begin{itemize}
+  \item \textbf{Colapso}: primer tick con PIR inferior a 0,15 durante 21 muestras consecutivas (2.000 ticks). Si no ocurre, la corrida se censura al horizonte.
+  \item \textbf{Bimodalidad}: ajuste de mezclas gaussianas de una y dos componentes, comparado con el criterio de información bayesiano, y prueba de unimodalidad de Hartigan.
+  \item \textbf{Cobertura de señales}: fracción de contribuyentes que alguna vez fueron detectados con fraude.
+  \item \textbf{Aversión al riesgo} (PRA): media de \textit{risk-aversion} al final de la corrida.
+  \item \textbf{Detección}: fraudes detectados por cada 1.000 contribuyentes-tick.
+\end{itemize}
+
+\subsection{Dominio experimental y controles}
+\label{sec:dominio}
+
+La Tabla~\ref{tab:variables} resume la operacionalización. Los parámetros del modelo se mantienen fijos en los valores del modelo base: 500 contribuyentes, 20 auditores, tasa impositiva de 27\,\%, penalidad de 1,5, tasa de aprendizaje de 0,05, aversión al riesgo inicial de 0,5 y umbral de influencia del ingreso de 1,65. La memoria institucional se fija en 1 y el ruido de auditoría en 0, de modo que el fiscalizador opera sobre el período corriente. Esa decisión aísla la interacción de interés y deja la retroauditoría como línea futura.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Variables, niveles y operacionalización}
+  \label{tab:variables}
+  \small
+  \begin{tabular}{p{0.25\linewidth}p{0.35\linewidth}p{0.30\linewidth}}
+    \toprule
+    Variable & Niveles o definición & Rol \\
+    \midrule
+    Cobertura (\textit{audit-rate}) & 0,005--0,040 en ocho niveles & Independiente \\
+    Estrategia & aleatoria, nivel de ingreso, estratégica & Independiente \\
+    Memoria social (PF) & 1 (corta), 5 (larga) & Independiente \\
+    PIR final & media de \textit{pct-income-report} en el último tick & Dependiente \\
+    PIR ventana & media entre 30k--50k o 80k--100k & Dependiente \\
+    Colapso & PIR $<$ 0,15 durante 2.000 ticks & Dependiente \\
+    Bimodalidad & GMM 1 vs.\ 2 componentes; dip test & Dependiente \\
+    Cobertura de señales & fracción alguna vez detectada & Secundaria \\
+    Aversión al riesgo & media de \textit{risk-aversion} & Secundaria \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} El diseño es una grilla fija de parámetros, no una muestra aleatoria de una población. Las réplicas corresponden a semillas distintas de la misma configuración.
+\end{table}
+
+\section{Alcance y supuestos}
+\label{sec:alcance}
+
+Esta tesis estudia un mecanismo, no un país. El modelo no predice la recaudación chilena ni estima la elasticidad de la evasión a la cobertura; muestra bajo qué condiciones una configuración de reglas produce un régimen de cumplimiento. La conexión con Chile se argumenta por calibración de los parámetros observables y por triangulación con evidencia de campo, no por los valores $p$ del ANOVA.
+
+El alcance tiene cuatro límites explícitos. Primero, la memoria institucional no se estudia: se fija en 1 y el ruido en 0, y se reconoce como línea futura. Segundo, el modelo no incorpora imitación de evasión; el canal social transmite señales de detección y sanción, no la estrategia de evadir. Tercero, el PIR es un promedio agregado de 500 agentes y no describe heterogeneidad individual. Cuarto, la grilla de cobertura es finita: el umbral se localiza con una precisión de 0,005 y no se extrapola fuera del rango estudiado.

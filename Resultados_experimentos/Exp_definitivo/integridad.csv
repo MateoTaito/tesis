@@ -1,0 +1,45 @@
+chequeo,ok,detalle
+strategic_50k: N por celda,True,"min=30, max=30, esperado=30, celdas=16"
+"strategic_50k: duplicados (run_key, step)",True,duplicados=0
+strategic_50k: filas por run,True,"min=501, max=501, esperado=501"
+strategic_50k: NaN en métricas clave,True,NaN=0
+"strategic_50k: PIR en [0,1]",True,"min=0.110091, max=0.999951"
+strategic_50k: grilla de steps,True,"min=0, max=50000, pasos únicos=501–501"
+strategic_50k: step final presente,True,finales únicos=[np.int64(50000)]
+strategic_50k: parámetros fijos,True,n_taxpayers=[500]; n_auditors=[20]; tax_rate=[0.27]; penalty_rate=[1.5]; learning_rate=[0.05]; initial_ra=[0.5]; threshold=[1.65]; inst_memory=[1]; audit_noise=[0]; max_steps=[50000]
+conflictivos_100k: N por celda,True,"min=30, max=30, esperado=30, celdas=10"
+"conflictivos_100k: duplicados (run_key, step)",True,duplicados=0
+conflictivos_100k: filas por run,True,"min=1001, max=1001, esperado=1001"
+conflictivos_100k: NaN en métricas clave,True,NaN=0
+"conflictivos_100k: PIR en [0,1]",True,"min=0.045724, max=0.999945"
+conflictivos_100k: grilla de steps,True,"min=0, max=100000, pasos únicos=1001–1001"
+conflictivos_100k: step final presente,True,finales únicos=[np.int64(100000)]
+conflictivos_100k: parámetros fijos,True,n_taxpayers=[500]; n_auditors=[20]; tax_rate=[0.27]; penalty_rate=[1.5]; learning_rate=[0.05]; initial_ra=[0.5]; threshold=[1.65]; inst_memory=[1]; audit_noise=[0]; max_steps=[100000]
+controles_50k: N por celda,True,"min=5, max=5, esperado=5, celdas=32"
+"controles_50k: duplicados (run_key, step)",True,duplicados=0
+controles_50k: filas por run,True,"min=501, max=501, esperado=501"
+controles_50k: NaN en métricas clave,True,NaN=0
+"controles_50k: PIR en [0,1]",True,"min=0.053679, max=0.999784"
+controles_50k: grilla de steps,True,"min=0, max=50000, pasos únicos=501–501"
+controles_50k: step final presente,True,finales únicos=[np.int64(50000)]
+controles_50k: parámetros fijos,True,n_taxpayers=[500]; n_auditors=[20]; tax_rate=[0.27]; penalty_rate=[1.5]; learning_rate=[0.05]; initial_ra=[0.5]; threshold=[1.65]; inst_memory=[1]; audit_noise=[0]; max_steps=[50000]
+random_50k: N por celda,True,"min=30, max=30, esperado=30, celdas=16"
+"random_50k: duplicados (run_key, step)",True,duplicados=0
+random_50k: filas por run,True,"min=1, max=1, esperado=1"
+random_50k: NaN en métricas clave,True,NaN=0
+"random_50k: PIR en [0,1]",True,"min=0.070573, max=0.999698"
+random_50k: grilla de steps,True,"min=50000, max=50000, pasos únicos=1–1"
+random_50k: step final presente,True,finales únicos=[np.int64(50000)]
+random_50k: parámetros fijos,True,n_taxpayers=[500]; n_auditors=[20]; tax_rate=[0.27]; penalty_rate=[1.5]; learning_rate=[0.05]; initial_ra=[0.5]; threshold=[1.65]; inst_memory=[1]; audit_noise=[0]; max_steps=[50000]
+income_50k: N por celda,True,"min=15, max=15, esperado=15, celdas=16"
+"income_50k: duplicados (run_key, step)",True,duplicados=0
+income_50k: filas por run,True,"min=1, max=1, esperado=1"
+income_50k: NaN en métricas clave,True,NaN=0
+"income_50k: PIR en [0,1]",True,"min=0.054251, max=0.792535"
+income_50k: grilla de steps,True,"min=50000, max=50000, pasos únicos=1–1"
+income_50k: step final presente,True,finales únicos=[np.int64(50000)]
+income_50k: parámetros fijos,True,n_taxpayers=[500]; n_auditors=[20]; tax_rate=[0.27]; penalty_rate=[1.5]; learning_rate=[0.05]; initial_ra=[0.5]; threshold=[1.65]; inst_memory=[1]; audit_noise=[0]; max_steps=[50000]
+PIAR_10000 rezagado una fila,True,step=10000 todo cero=True; step=10100 = PIR(10000)=True
+50k vs 100k: corridas independientes,True,"PIR(t=0) en común=0 (n50=480, n100=300)"
+Controles N=5 vs final N=30/15,True,máxima diferencia de medias=0.0102
+SS_PIAR no usado,True,rango=0–22361; no es PIR ni se usa como detector
