@@ -1,5 +1,9 @@
 horizonte,test,estadistico,p,detalle
 50k,Kruskal-Wallis rate,346.062051282051,8.582183451428231e-71,8 grupos
-50k,Mann-Whitney PF1 vs PF5,31059.0,0.13718127431162852,global
-100k,Kruskal-Wallis rate,235.99279291251378,6.766279670674668e-50,8 grupos
-100k,Mann-Whitney PF1 vs PF5,12727.0,0.04936868397687431,global
+50k,Welch ANOVA rate,7651.619611542979,8.283295132072669e-235,"df1=7, df2=195.6"
+50k,Brown-Forsythe rate,295.98659285697863,2.6499814377944005e-73,"df1=7, df2=121.9"
+50k,Mann-Whitney PF1 vs PF5,31059.0,0.13718127431162852,marginal; cancela la interacción
+100k,Kruskal-Wallis rate,235.99279291251378,6.766279670674668e-50,5 grupos
+100k,Welch ANOVA rate,8444.959847990402,3.8891645184857954e-144,"df1=4, df2=118.1"
+100k,Brown-Forsythe rate,201.17899322004746,3.5469580301333226e-49,"df1=4, df2=108.3"
+100k,Mann-Whitney PF1 vs PF5,12727.0,0.04936868397687431,marginal; cancela la interacción

@@ -568,6 +568,56 @@ def build_contrasts(data: dict[str, pd.DataFrame]):
     return c
 
 
+def welch_anova_oneway(df: pd.DataFrame, groupcol: str, ycol: str = "pir"):
+    """ANOVA de Welch: igualdad de medias con varianzas desiguales.
+
+    Devuelve (F, df1, df2, p). Si algún grupo tiene varianza nula, el
+    estadístico no está definido y se devuelve NaN.
+    """
+    groups = [g[ycol].values for _, g in df.groupby(groupcol)]
+    k = len(groups)
+    n = np.array([len(g) for g in groups], dtype=float)
+    means = np.array([g.mean() for g in groups])
+    variances = np.array([g.var(ddof=1) for g in groups])
+    if np.any(variances <= 0):
+        return np.nan, np.nan, np.nan, np.nan
+    w = n / variances
+    W = w.sum()
+    grand = (w * means).sum() / W
+    num = (w * (means - grand) ** 2).sum() / (k - 1)
+    den = 1 + (2 * (k - 2) / (k ** 2 - 1)) * (
+        ((1 - w / W) ** 2) / (n - 1)).sum()
+    df1 = k - 1
+    df2 = (k ** 2 - 1) / (
+        3 * (((1 - w / W) ** 2) / (n - 1)).sum())
+    F = num / den
+    return F, df1, df2, stats.f.sf(F, df1, df2)
+
+
+def brown_forsythe_oneway(df: pd.DataFrame, groupcol: str, ycol: str = "pir"):
+    """ANOVA de Brown-Forsythe: igualdad de medias robusta a varianzas desiguales.
+
+    Devuelve (F, df1, df2, p). Reemplaza el MSE pooled por una combinación
+    de las varianzas grupales, con gl de Satterthwaite.
+    """
+    groups = [g[ycol].values for _, g in df.groupby(groupcol)]
+    k = len(groups)
+    n = np.array([len(g) for g in groups], dtype=float)
+    N = n.sum()
+    means = np.array([g.mean() for g in groups])
+    variances = np.array([g.var(ddof=1) for g in groups])
+    grand = df[ycol].mean()
+    ssb = (n * (means - grand) ** 2).sum()
+    terms = (1 - n / N) * variances
+    den = terms.sum()
+    if den <= 0:
+        return np.nan, np.nan, np.nan, np.nan
+    df1 = k - 1
+    df2 = den ** 2 / ((terms ** 2) / (n - 1)).sum()
+    F = ssb / den
+    return F, df1, df2, stats.f.sf(F, df1, df2)
+
+
 def two_way_anova(df: pd.DataFrame, ycol: str = "pir"):
     y = df[ycol].values
     A = df["rate"]
@@ -637,21 +687,33 @@ def build_anova(data: dict[str, pd.DataFrame]):
         out_tables.append(tab)
         diag["horizonte"] = horizon
         diags.append(diag)
-        # Robustez no paramétrica y permutación de la interacción.
+        # Robustez no paramétrica y paramétrica con varianzas desiguales.
+        # El Mann-Whitney de PF se deja solo como demostración de que un
+        # contraste marginal cancela la interacción rate x PF; no es evidencia.
         kw = stats.kruskal(*[g["pir"].values for _, g in df.groupby("rate")])
+        fw, df1w, df2w, pw = welch_anova_oneway(df, "rate")
+        fbf, df1bf, df2bf, pbf = brown_forsythe_oneway(df, "rate")
         mw = stats.mannwhitneyu(df.loc[df["pf"] == 1, "pir"],
                                 df.loc[df["pf"] == 5, "pir"], alternative="two-sided")
         robust.append({"horizonte": horizon, "test": "Kruskal-Wallis rate",
-                       "estadistico": kw.statistic, "p": kw.pvalue, "detalle": "8 grupos"})
+                       "estadistico": kw.statistic, "p": kw.pvalue,
+                       "detalle": f"{len(df['rate'].unique())} grupos"})
+        robust.append({"horizonte": horizon, "test": "Welch ANOVA rate",
+                       "estadistico": fw, "p": pw,
+                       "detalle": f"df1={df1w:.0f}, df2={df2w:.1f}"})
+        robust.append({"horizonte": horizon, "test": "Brown-Forsythe rate",
+                       "estadistico": fbf, "p": pbf,
+                       "detalle": f"df1={df1bf:.0f}, df2={df2bf:.1f}"})
         robust.append({"horizonte": horizon, "test": "Mann-Whitney PF1 vs PF5",
-                       "estadistico": mw.statistic, "p": mw.pvalue, "detalle": "global"})
+                       "estadistico": mw.statistic, "p": mw.pvalue,
+                       "detalle": "marginal; cancela la interacción"})
     anova = pd.concat(out_tables, ignore_index=True)
     diag = pd.DataFrame(diags)
     robust = pd.DataFrame(robust)
     anova.to_csv(OUT / "anova.csv", index=False)
     diag.to_csv(OUT / "anova_diagnosticos.csv", index=False)
     robust.to_csv(OUT / "anova_robustez.csv", index=False)
-    return anova, diag
+    return anova, diag, robust
 
 
 # -----------------------------------------------------------------------------
@@ -1309,7 +1371,7 @@ def main():
     print("Contrastes...")
     contrasts = build_contrasts(data)
     print("ANOVA...")
-    anova, anova_diag = build_anova(data)
+    anova, anova_diag, anova_robust = build_anova(data)
     print("Correlaciones...")
     corr = build_correlations(data)
     print("50k vs 100k...")
@@ -1328,6 +1390,7 @@ def main():
                                        "delta_bic", "mu_low", "mu_high", "w_low"]]
                                  .to_dict(orient="records"),
         "anova": anova.to_dict(orient="records"),
+        "anova_robustez": anova_robust.to_dict(orient="records"),
     }
     (OUT / "hallazgos_clave.json").write_text(
         json.dumps(key, indent=2, ensure_ascii=False), encoding="utf-8")

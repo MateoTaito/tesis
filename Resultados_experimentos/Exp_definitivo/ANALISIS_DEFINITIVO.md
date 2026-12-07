@@ -4,7 +4,7 @@
 **Rama:** `personal_pc_def_exp_results`.
 **Datos:** `server_runs/data/slim/` (submuestreo cada 100 ticks; finales para random/income).
 **Script reproducible:** `Resultados_experimentos/Exp_definitivo/analizar_definitivo.py`.
-**Fecha del análisis:** 30 de noviembre de 2026.
+**Fecha del análisis:** 30 de noviembre de 2026; actualización metodológica: 5 de diciembre de 2026.
 
 > Este informe respeta el análisis pre-registrado. Las decisiones ambiguas se resolvieron de la forma más conservadora y se documentan en la sección de métodos y caveats. No se re-ejecutó NetLogo ni se modificó ningún `.nlogo`, XML o dato.
 
@@ -22,7 +22,7 @@
 
 5. **Random es determinista en todas las celdas** (DE ≤ 0.015; en la mayoría ≤ 0.01), y su ranking también depende de PF: con PF5 y cobertura baja es mucho mejor que la estratégica; con PF1 es peor que la estratégica. Income-level queda intermedio en PF5 y es el peor en cobertura alta (0.780 en 0.040, frente a 0.998 de strategic/random).
 
-6. **La heterocedasticidad y la bimodalidad invalidan la inferencia clásica.** El ANOVA de dos vías da η² = 0.814 (rate), 0.041 (PF) y 0.115 (interacción) a 50k, pero los residuos tienen curtosis 19.96, Shapiro p < 1e-31 y Levene p = 2.7e-40 (razón de DE máxima/mínima = 128). Los F/p son descriptivos; los tamaños de efecto y los contrastes por celda son la evidencia principal. La interacción es más grande que el efecto principal de PF.
+6. **La heterocedasticidad y la bimodalidad no calibran la inferencia clásica.** El ANOVA de dos vías da η² = 0.814 (rate), 0.041 (PF) y 0.115 (interacción) a 50k, pero los residuos tienen curtosis 19.96, Shapiro p < 1e-31 y Levene p = 2.7e-40 (razón de DE máxima/mínima = 128). El estadístico F se conserva como descriptor de señal; sus p no se interpretan como probabilidades calibradas. La conclusión cualitativa sobre `rate` es robusta: Kruskal–Wallis, Welch ANOVA y Brown–Forsythe coinciden en un efecto fuerte de `rate` en ambos horizontes. La interacción es más grande que el efecto principal de PF; los contrastes por celda y Cliff's δ son la evidencia principal.
 
 7. **Las correlaciones globales son engañosas (paradoja de Simpson).** PIR vs. tasa de detección: ρ = +0.726 global, pero −0.186 controlando tasa y negativa en casi todas las tasas altas. PIR vs. cobertura de señales: ρ = +0.204 global, pero −0.570 en PF1 y +0.880 en PF5. PIR(10k) vs. PIR final: ρ = +0.839 global, +0.324 controlando tasa; el “lock-in temprano” es fuerte solo en celdas ya comprometidas, no en la transición.
 
@@ -77,9 +77,11 @@ Todos los chequeos de `integridad.csv` pasaron (`ok=True`):
 - **Bimodalidad:** dip test de Hartigan (`diptest`) y GMM 1 vs 2 componentes (`sklearn`, covarianza full, 50 inicializaciones, BIC). Holm se aplica **solo a las celdas de baja cobertura** (rate ≤ 0.025; m = 10 por horizonte). ΔBIC = BIC(1) − BIC(2); positivo favorece 2 componentes.
 - **Artefactos de techo:** se marca `flag_techo` si mediana > 0.95 y rango < 0.03 (toda la distribución en 3 puntos porcentuales); `flag_outlier` si la componente minoritaria del GMM pesa < 10%; `flag_outlier_techo` si la mediana > 0.90, el rango < 0.10 y la componente minoritaria < 10%. Estas banderas no reemplazan el test: identifican casos donde el dip rechaza por micro-gaps o por un valor aislado.
 - **Contrastes:** Welch y Mann–Whitney (dos colas) por celda strategic vs. random; Cohen's d pooled y Cliff's δ = 2U/(n₁n₂) − 1. BH sobre 16 celdas. Con varianzas casi nulas (random), d explota; Cliff's δ y la diferencia de medias son las medidas interpretables.
-- **ANOVA:** dos vías rate × PF, celdas balanceadas (N=30), SS tipo I = tipo III por ortogonalidad. Diagnóstico: Shapiro–Wilk, skew, curtosis, Levene (median), razón de DE máxima/mínima. Se agregan Kruskal–Wallis (rate) y Mann–Whitney (PF) como robustez descriptiva.
+- **ANOVA:** dos vías rate × PF, celdas balanceadas (N=30), SS tipo I = tipo III por ortogonalidad. Se reporta como **descomposición descriptiva** de varianza (η², ω²); sus p no se interpretan como calibrados porque fallan normalidad y homocedasticidad. Diagnóstico: Shapiro–Wilk, skew, curtosis, Levene (median), razón de DE máxima/mínima. Robustez: Kruskal–Wallis y ANOVA de Welch/Brown–Forsythe de una vía para `rate`; Mann–Whitney por celda para strategic vs. random. El Mann–Whitney marginal PF1 vs PF5 se reporta solo para mostrar que un contraste marginal cancela la interacción.
 - **Correlaciones:** Pearson y Spearman globales; Spearman parcial controlando rate (residuos de rangos); Spearman por PF, por tasa y por celda. No se aplicó corrección de múltiples comparaciones a las correlaciones (exploratorias).
 - **Software:** Python 3.14, pandas 3.0.6, numpy 2.5.4, scipy 1.18.1, scikit-learn 1.9.1, diptest, matplotlib/seaborn. Figuras a 250 dpi.
+
+> **Regla de lectura de los tests.** La F de Fisher (ANOVA) se conserva como descomposición descriptiva de varianza y tamaño de efecto; sus p no se interpretan como calibrados. Wilcoxon rank-sum (Mann–Whitney) es el análogo no paramétrico del t de dos grupos, **no** del ANOVA factorial: se usa por celda como robustez de dominancia estocástica, junto a Cliff's δ, y no como reemplazo del test de interacción. El F de Fisher de igualdad de varianzas no se usa; Levene (median) es la alternativa. Welch y Brown–Forsythe se agregaron como robustez **post hoc** para `rate`; no modifican la regla de decisión pre-registrada. La evidencia principal son los contrastes condicionales por celda y el análisis de regímenes (dip, GMM, colapso), porque la media de una distribución bimodal no es el estimando de interés.
 
 ---
 
@@ -307,9 +309,28 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 
 **Diagnóstico (50k):** Shapiro–Wilk W = 0.588 (p = 3.7e−32); skew = 1.02; curtosis = 19.96; Levene entre 16 celdas W = 19.39 (p = 2.75e−40); DE mínima 0.0015, máxima 0.197 (razón 128). **100k:** W = 0.626, skew = 0.56, curtosis = 23.96, Levene p ≈ 0, razón de DE 124.
 
-**Robustez descriptiva:** Kruskal–Wallis para rate: H = 346.1 (p = 8.6e−71) a 50k; H = 236.0 (p = 6.8e−50) a 100k. Mann–Whitney PF1 vs PF5 **sin bloquear por rate**: p = 0.137 (50k) y p = 0.049 (100k). Es decir, la distribución marginal de PF1 y PF5 es parecida porque sus perfiles por tasa se compensan; el efecto de PF solo aparece al condicionar por rate (o en la interacción).
+**Robustez de `rate`:** Kruskal–Wallis H = 346.1 (p = 8.6e−71) a 50k; H = 236.0 (p = 6.8e−50) a 100k. ANOVA de Welch (de una vía, varianzas desiguales) F = 7651.6 (df1 = 7, df2 = 195.6; p = 8.3e−235) a 50k y F = 8445.0 (df1 = 4, df2 = 118.1; p = 3.9e−144) a 100k. ANOVA de Brown–Forsythe (1974), aquí más conservadora, F = 296.0 (df1 = 7, df2 = 121.9; p = 2.6e−73) y F = 201.2 (df1 = 4, df2 = 108.3; p = 3.5e−49). Las tres pruebas coinciden en rechazar la igualdad entre tasas: el efecto de `rate` no es un artefacto de la normalidad ni de la homocedasticidad. Los F no son comparables entre sí: Welch pondera por inversa de la varianza, de modo que las celdas de varianza pequeña dominan el estadístico; Brown–Forsythe usa un denominador basado en las varianzas grupales. **Mann–Whitney PF1 vs PF5 marginal** (sin bloquear por rate): p = 0.137 (50k) y p = 0.049 (100k). La distribución marginal es parecida porque los perfiles por tasa se compensan; el efecto de PF solo aparece al condicionar por rate (o en la interacción). Por eso este test marginal se reporta como **demostración de un contraste mal especificado**, no como evidencia sobre PF.
 
-**Advertencia.** El diseño es una grilla fija de parámetros, no una muestra aleatoria de una población; los F/p suponen normalidad y homocedasticidad, que fallan severamente. Los F/p se reportan como descripción del tamaño de señal, no como inferencia. La interacción η² = 0.115 (50k) es casi tres veces el efecto principal de PF (0.041); el modelado aditivo sería inadecuado. La curtosis 20 y la razón de DE 128 implican que los intervalos de confianza clásicos y los p-valores no son confiables; por eso el análisis principal es por celda con contrastes no paramétricos y tamaños de efecto.
+**Advertencia.** El diseño es una grilla fija de parámetros, no una muestra aleatoria de una población empírica; la “población” inferencial es el espacio de semillas del modelo. Los F/p suponen normalidad y homocedasticidad, que fallan severamente. El estadístico F se reporta como descripción del tamaño de señal; sus p **no están calibrados** y no se usan como evidencia confirmatoria. La interacción η² = 0.115 (50k) es casi tres veces el efecto principal de PF (0.041); el modelado aditivo sería inadecuado. La curtosis 20 y la razón de DE 128 implican que los intervalos de confianza clásicos y los p-valores no son confiables; por eso el análisis principal es por celda con contrastes no paramétricos y tamaños de efecto. La conclusión sobre `rate` es robusta a este problema (Welch y Brown–Forsythe); la conclusión sobre PF es condicional a `rate` y se basa en la interacción y en los Cliff's δ por celda, no en su efecto principal.
+
+**Tabla 10.2. Qué prueba responde qué pregunta y cómo se usa aquí.**
+
+| Prueba | Pregunta que responde | Supuesto crítico | Uso en este informe |
+|---|---|---|---|
+| F ANOVA dos vías | ¿Difieren las medias por rate, PF o su interacción? | Normalidad y homocedasticidad | Descriptivo (η², ω²); p no calibrados |
+| F de Fisher de varianzas | ¿σ₁² = σ₂²? | Normalidad estricta | **No se usa**; Levene es la alternativa |
+| Welch ANOVA | ¿Difieren las medias de rate con varianzas desiguales? | Independencia; varianzas > 0 | Robustez de rate (de una vía) |
+| Brown–Forsythe | Ídem, con denominador robusto | Independencia | Robustez de rate; aquí más conservadora |
+| Kruskal–Wallis | ¿Hay dominancia estocástica entre tasas? | Independencia; formas similares para leer medianas | Robustez de rate |
+| Mann–Whitney por celda | ¿Strategic domina a random en esa celda? | Independencia; formas similares para leer medianas | Contraste principal + Cliff's δ |
+| Mann–Whitney marginal PF | ¿PF1 vs PF5 sin condicionar? | Ignora rate; mismo shape | **No es evidencia**: cancela la interacción |
+| Wilcoxon signed-rank | ¿Difieren pares? | Datos pareados | **No aplica**: runs independientes |
+| Levene (median) | ¿Difieren las dispersiones? | Independencia | Diagnóstico de heterocedasticidad |
+| Dip / GMM | ¿Bimodalidad? | N suficiente; GMM puede ajustar outliers | Análisis de regímenes |
+
+**Veredicto.** La F de Fisher (ANOVA) se integra como descriptivo de señal; el F de Fisher de igualdad de varianzas se rechaza; Wilcoxon rank-sum se integra por celda como robustez de dominancia; Wilcoxon signed-rank no aplica; el Mann–Whitney marginal de PF no es evidencia. La F no se reemplaza por Wilcoxon: se complementan porque responden preguntas distintas.
+
+No se implementó ART ANOVA ni una prueba de permutación para la interacción: con varianzas tan desiguales, la intercambiabilidad bajo la hipótesis nula es dudosa y el patrón por celda con Cliff's δ ya identifica la interacción. Queda como extensión metodológica, no como resultado pendiente.
 
 ---
 
@@ -374,7 +395,7 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 3. **Mecanismo correlacional: la cobertura de señales se angosta en strategic PF5.** En las celdas de trampa, la fracción de contribuyentes alguna vez señalados es ~0.68–0.74, frente a ~0.97–0.98 en random PF5 y ~0.98–0.99 en strategic PF1. El fiscal-risk-score medio es 1.31 y 1.16 en 0.005–0.010 y 0.85 en 0.015, frente a ~0.0–0.3 en las demás. Consistente con un targeting que se concentra en un subconjunto y deja fuera a una fracción grande; es descriptivo, no causal.
 4. **Horizonte: 50k no es estado estacionario en las celdas de transición.** PF1 0.010 sigue subiendo a 100k (0.304→0.576; 30/30 se mueven >0.05); PF5 0.020 sube 0.537→0.950 (25/30 se mueven >0.05). Reportar solo 50k sobreestima la trampa de PF5 0.020 y subestima el avance de PF1 0.010.
 5. **El colapso <0.15 no captura la trampa de PF5.** PF5 0.005–0.015 está en 0.16–0.28, por encima del umbral; la definición de colapso solo detecta PF1 0.005. Se recomienda reportar en paralelo la fracción <0.35 y las componentes GMM.
-6. **La inferencia clásica es engañosa:** la interacción η² = 0.115 supera al efecto principal de PF (0.041); el Mann–Whitney marginal PF1 vs PF5 no es significativo (p = 0.137) mientras la interacción es enorme; la heterocedasticidad (razón de DE 128) y la curtosis 20 invalidan F/p. Los contrastes por celda y Cliff's δ son la evidencia robusta.
+6. **La inferencia clásica no está calibrada:** la interacción η² = 0.115 supera al efecto principal de PF (0.041); el Mann–Whitney marginal PF1 vs PF5 no es significativo (p = 0.137) mientras la interacción es enorme; la heterocedasticidad (razón de DE 128) y la curtosis 20 hacen que los p del F no sean confiables. El efecto de `rate` sobrevive a Welch y Brown–Forsythe; el de PF es condicional y se lee en la interacción. Los contrastes por celda y Cliff's δ son la evidencia robusta.
 7. **Paradoja de Simpson en las correlaciones:** detección +0.726 global vs −0.186 parcial; señales +0.204 global vs −0.570 (PF1)/+0.880 (PF5). Cualquier conclusión mecanística basada en correlaciones globales sería incorrecta.
 
 ---
@@ -389,7 +410,7 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 6. **PIR es una media agregada de 500 agentes.** No se analiza heterogeneidad individual (distribución de `pct-income-report`, quiénes quedan fuera de la cobertura). La conclusión sobre “cobertura de señales” es agregada.
 7. **`fiscal-risk-score`, PRA y cobertura de señales son endógenos.** Sus correlaciones describen el estado del sistema, no efectos causales.
 8. **La grilla de parámetros es finita.** No se puede localizar el umbral con precisión mayor que el espaciado (0.005); el cruce PF5 está entre 0.015 y 0.020 a 100k, y entre 0.020 y 0.025 a 50k.
-9. **No se aplicó corrección de múltiples comparaciones a las correlaciones** (exploratorias). Los contrastes strategic vs random usan BH; los dip usan Holm. Los p del ANOVA son descriptivos.
+9. **No se aplicó corrección de múltiples comparaciones a las correlaciones** (exploratorias). Los contrastes strategic vs random usan BH; los dip usan Holm. Los p del ANOVA se reportan como descriptivos, no calibrados. No se usó el F de Fisher de igualdad de varianzas: asume normalidad y es muy sensible a colas/outliers; se prefiere Levene (median). Welch ANOVA y Brown–Forsythe se agregan solo para `rate`; no testean la interacción.
 10. **No se testea formalmente “no biestabilidad”.** Se concluye “no hay evidencia de biestabilidad estable” a partir de dip/GMM/transiciones, no “se demuestra ausencia”.
 11. **`SS_PIAR` no es confiable** y no se usó; cualquier análisis previo que lo haya usado como detector de estado estacionario debe revisarse.
 12. **Los datos de 50k strategic tienen un mínimo de PIR 0.110**, por lo que el colapso <0.15 es poco frecuente; no debe confundirse “no colapsa” con “cumple”.
@@ -410,7 +431,7 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 | `contrastes.csv` | Welch, Mann–Whitney, Cohen d, Cliff δ, Levene y BH por celda strategic vs random. |
 | `anova.csv` | ANOVA rate × PF por horizonte. |
 | `anova_diagnosticos.csv` | Shapiro, skew, curtosis, Levene, razón de DE, MSE. |
-| `anova_robustez.csv` | Kruskal–Wallis (rate) y Mann–Whitney (PF). |
+| `anova_robustez.csv` | Kruskal–Wallis, Welch ANOVA y Brown–Forsythe (rate); Mann–Whitney marginal (PF). |
 | `correlaciones.csv` | Pearson/Spearman global, parcial rate, por PF, por tasa y por celda. |
 | `comparacion_50_100.csv` | Comparación independiente 50k vs 100k por celda. |
 | `pares_50k_100k.csv` | PIR a 50k y 100k de las mismas corridas de 100k, con estado y Δ. |
