@@ -25,3 +25,6 @@ Entregas taller/Escrito_final/**/*.bcf-SAVE-ERROR
 
 # configuración local del editor
 .zed/
+
+# logs crudos de cada sesión de revisión (evidencia, no fuente)
+revision/logs/
