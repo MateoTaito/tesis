@@ -4,7 +4,7 @@
 \section{Pregunta de investigación}
 \label{sec:pregunta}
 
-La literatura revisada muestra que la focalización por riesgo puede mejorar el rendimiento de la fiscalización, pero también que su eficacia depende de la cobertura y de la calidad de la señal. Muestra, además, que la memoria social modula la persistencia de la disuasión y que la respuesta de los contribuyentes a las auditorías de sus pares no es uniforme. Lo que no está resuelto es cómo interactúan esos tres elementos cuando la cobertura es baja, como en Chile. La pregunta central de esta tesis es:
+La literatura revisada muestra que la focalización por riesgo puede mejorar el rendimiento de la fiscalización, pero también que su eficacia depende de la calidad de la señal y del contexto. Muestra, además, que la memoria social modula la persistencia de la disuasión y que la respuesta de los contribuyentes a las auditorías de sus pares no es uniforme. Lo que no está resuelto es cómo interactúan esos tres elementos cuando la cobertura es baja, como en Chile. La pregunta central de esta tesis es:
 
 \begin{quote}
 \emph{¿Cómo interactúan la cobertura de fiscalización, la estrategia de selección de auditorías y la memoria social de los contribuyentes para producir regímenes de cumplimiento tributario en un modelo basado en agentes, y en qué condiciones la focalización por riesgo supera o es superada por la auditoría aleatoria?}
@@ -20,18 +20,18 @@ Las hipótesis se derivan de la teoría y de la evidencia revisada. El diseño e
 \subsection{Hipótesis principal}
 \label{sec:h1}
 
-\textbf{H1.} El efecto de la estrategia de selección sobre el cumplimiento depende de la cobertura y de la memoria social. En particular, la focalización estratégica supera a la auditoría aleatoria cuando la cobertura es alta o la memoria social es corta, pero pierde ventaja ---y puede ser superada--- cuando la cobertura es baja y la memoria social es larga.
+\textbf{H1.} El efecto de la estrategia de selección sobre el cumplimiento depende de la cobertura y de la memoria social. En particular, la focalización por riesgo supera a la auditoría aleatoria cuando la cobertura es relativamente alta o la memoria social es corta, pero pierde ventaja ---y puede ser superada--- cuando la cobertura es baja y la memoria social es larga.
 
-La hipótesis se apoya en dos mecanismos. Primero, la focalización concentra las auditorías en los contribuyentes de mayor riesgo, lo que eleva el rendimiento por auditoría si el score es informativo. Segundo, la focalización deja fuera a una parte de la población; con cobertura baja, esa exclusión puede reducir la disuasión agregada. La memoria social modula el segundo mecanismo: con memoria larga, la señal se acumula y la exclusión pesa más.
+La hipótesis se apoya en dos mecanismos. Primero, la focalización concentra las auditorías en los contribuyentes de mayor riesgo, lo que eleva el rendimiento por auditoría si el puntaje es informativo. Segundo, la focalización deja fuera a una parte de la población; con cobertura baja, esa exclusión puede reducir la disuasión agregada. La memoria social modula el segundo mecanismo: con memoria larga, la señal se acumula y la exclusión pesa más.
 
 \subsection{Hipótesis secundarias}
 \label{sec:h2-secundarias}
 
-\textbf{H2.} Existe una región de cobertura en la que el sistema pasa de una trampa de baja conformidad a un techo de cumplimiento alto. La ubicación de esa región depende de la memoria social: con memoria larga, el umbral de cobertura necesario para alcanzar el techo es mayor que con memoria corta.
+\textbf{H2.} En el horizonte de 50.000 ticks, existe una región de cobertura en la que el sistema pasa de una trampa de baja conformidad a un techo de cumplimiento alto. La ubicación de esa región depende de la memoria social: con memoria larga, el umbral de cobertura necesario para alcanzar el techo es mayor que con memoria corta.
 
-\textbf{H4.} El colapso profundo (PIR inferior a 0,15 durante 2.000 ticks) se concentra en la cobertura mínima y en la memoria corta. Con memoria larga, la respuesta a la cobertura mínima es una trampa de baja conformidad, no un colapso por debajo de ese umbral.
+\textbf{H4.} En las celdas estratégicas, el colapso profundo (PIR inferior a 0,15 durante 2.000 ticks) se concentra en la cobertura mínima y en la memoria corta. Con memoria larga, la respuesta a la cobertura mínima es una trampa de baja conformidad, no un colapso por debajo de ese umbral.
 
-\textbf{H5.} El horizonte de 50.000 ticks no es un estado estacionario en las celdas de transición. Al extender el horizonte a 100.000 ticks, las celdas transicionales se desplazan hacia el techo o consolidan su trampa; el valor final a 50.000 ticks sobreestima la trampa de la memoria larga y subestima la recuperación de la memoria corta.
+\textbf{H5.} El horizonte de 50.000 ticks no es un estado estacionario en las celdas de transición. Al extender el horizonte a 100.000 ticks, las celdas transicionales se desplazan hacia arriba o consolidan su trampa; el valor final a 50.000 ticks sobreestima la trampa de la memoria larga y subestima la recuperación de la memoria corta.
 
 \subsection{Hipótesis metodológica}
 \label{sec:h6}
@@ -70,23 +70,23 @@ Caracterizar la interacción entre cobertura de fiscalización, estrategia de se
 El diseño manipula tres variables independientes:
 
 \begin{itemize}
-  \item \textbf{Cobertura de fiscalización} (\textit{audit-rate}): fracción de contribuyentes auditados por tick. Se usan ocho niveles: 0,005; 0,010; 0,015; 0,020; 0,025; 0,030; 0,035 y 0,040. El rango cubre desde una cobertura muy baja, cercana a la chilena estilizada, hasta una cobertura alta en la que el sistema satura.
-  \item \textbf{Estrategia de selección}: aleatoria, por nivel de ingreso y estratégica por riesgo. La primera sortea contribuyentes; la segunda prioriza a quienes declaran por encima de la mediana y completa aleatoriamente; la tercera prioriza el mayor puntaje de riesgo.
-  \item \textbf{Memoria social} (\textit{period-frauds}, PF): número de períodos durante los cuales el contribuyente retiene señales de detección de fraude en su vecindad. Se usan PF igual a 1 (memoria corta) y PF igual a 5 (memoria larga).
+  \item \textbf{Cobertura de fiscalización} (\textit{audit-rate}): fracción de contribuyentes auditados por tick. Se usan ocho niveles: 0,005; 0,010; 0,015; 0,020; 0,025; 0,030; 0,035 y 0,040. El rango va desde una cobertura varias veces mayor que la chilena de auditorías puras hasta una cobertura en la que el sistema satura en la mayoría de las celdas.
+  \item \textbf{Estrategia de selección}: aleatoria, por nivel de ingreso y por riesgo. La primera sortea contribuyentes; la segunda prioriza a quienes declaran por encima de la mediana y completa aleatoriamente; la tercera prioriza el mayor puntaje de riesgo. El puntaje usa el ingreso verdadero y la aversión al riesgo verdadera, por lo que es un oráculo estilizado y no el algoritmo del SII.
+  \item \textbf{Memoria social} (\textit{period-frauds}, PF): número de resultados de auditoría que el contribuyente conserva y que sus vecinos pueden observar. Se usan PF igual a 1 (memoria corta: solo la última auditoría) y PF igual a 5 (memoria larga: las últimas cinco auditorías).
 \end{itemize}
 
 \subsection{Variables dependientes}
 \label{sec:vd}
 
-La variable dependiente principal es el porcentaje medio de ingreso reportado (PIR, \textit{percent of income reported}), calculado como el promedio de \textit{pct-income-report} sobre los 500 contribuyentes. PIR igual a 1 indica cumplimiento total; PIR igual a 0, evasión total. Se usan dos medidas: el valor final en el último tick y la media de la ventana 30.000--50.000 (o 80.000--100.000) ticks.
+La variable dependiente principal es el porcentaje medio de ingreso reportado (PIR, \textit{percent of income reported}), calculado como el promedio simple de \textit{pct-income-report} sobre los 500 contribuyentes, sin ponderar por ingreso. PIR igual a 1 indica que todos los agentes declaran todo su ingreso; PIR igual a 0, que ninguno declara nada. No es una medida de recaudación ni de cumplimiento ponderado por tamaño. Se usan dos medidas: el valor final en el último tick y la media de la ventana 30.000--50.000 (o 80.000--100.000) ticks.
 
 Como variables secundarias se registran:
 \begin{itemize}
   \item \textbf{Colapso}: primer tick con PIR inferior a 0,15 durante 21 muestras consecutivas (2.000 ticks). Si no ocurre, la corrida se censura al horizonte.
   \item \textbf{Bimodalidad}: ajuste de mezclas gaussianas de una y dos componentes, comparado con el criterio de información bayesiano, y prueba de unimodalidad de Hartigan.
-  \item \textbf{Cobertura de señales}: fracción de contribuyentes que alguna vez fueron detectados con fraude.
+  \item \textbf{Prevalencia de señales}: fracción de contribuyentes con al menos una detección de fraude en su historial vigente. No es la fracción de contribuyentes auditados alguna vez.
   \item \textbf{Aversión al riesgo} (PRA): media de \textit{risk-aversion} al final de la corrida.
-  \item \textbf{Detección}: fraudes detectados por cada 1.000 contribuyentes-tick.
+  \item \textbf{Detección}: detecciones acumuladas desde el tick 25.000, normalizadas por 500 contribuyentes y por el horizonte en miles de ticks. Es un índice comparativo, no una tasa anual de detección.
 \end{itemize}
 
 \subsection{Dominio experimental y controles}
@@ -104,13 +104,13 @@ La Tabla~\ref{tab:variables} resume la operacionalización. Los parámetros del 
     Variable & Niveles o definición & Rol \\
     \midrule
     Cobertura (\textit{audit-rate}) & 0,005--0,040 en ocho niveles & Independiente \\
-    Estrategia & aleatoria, nivel de ingreso, estratégica & Independiente \\
+    Estrategia & aleatoria, nivel de ingreso, riesgo & Independiente \\
     Memoria social (PF) & 1 (corta), 5 (larga) & Independiente \\
     PIR final & media de \textit{pct-income-report} en el último tick & Dependiente \\
     PIR ventana & media entre 30k--50k o 80k--100k & Dependiente \\
     Colapso & PIR $<$ 0,15 durante 2.000 ticks & Dependiente \\
-    Bimodalidad & GMM 1 vs.\ 2 componentes; dip test & Dependiente \\
-    Cobertura de señales & fracción alguna vez detectada & Secundaria \\
+    Bimodalidad & GMM 1 vs.\ 2 componentes; prueba de dip & Dependiente \\
+    Prevalencia de señales & fracción con detección vigente & Secundaria \\
     Aversión al riesgo & media de \textit{risk-aversion} & Secundaria \\
     \bottomrule
   \end{tabular}
@@ -122,6 +122,6 @@ La Tabla~\ref{tab:variables} resume la operacionalización. Los parámetros del 
 \section{Alcance y supuestos}
 \label{sec:alcance}
 
-Esta tesis estudia un mecanismo, no un país. El modelo no predice la recaudación chilena ni estima la elasticidad de la evasión a la cobertura; muestra bajo qué condiciones una configuración de reglas produce un régimen de cumplimiento. La conexión con Chile se argumenta por calibración de los parámetros observables y por triangulación con evidencia de campo, no por los valores $p$ del ANOVA.
+Esta tesis estudia un mecanismo, no un país. El modelo no predice la recaudación chilena ni estima la elasticidad de la evasión a la cobertura; muestra bajo qué condiciones una configuración de reglas produce un régimen de cumplimiento. La conexión con Chile se argumenta por la estructura del problema y por la triangulación con evidencia de campo, no por los valores $p$ del ANOVA.
 
-El alcance tiene cuatro límites explícitos. Primero, la memoria institucional no se estudia: se fija en 1 y el ruido en 0, y se reconoce como línea futura. Segundo, el modelo no incorpora imitación de evasión; el canal social transmite señales de detección y sanción, no la estrategia de evadir. Tercero, el PIR es un promedio agregado de 500 agentes y no describe heterogeneidad individual. Cuarto, la grilla de cobertura es finita: el umbral se localiza con una precisión de 0,005 y no se extrapola fuera del rango estudiado.
+El alcance tiene cuatro límites explícitos. Primero, la memoria institucional no se estudia: se fija en 1 y el ruido en 0, y se reconoce como línea futura. Segundo, el modelo no incorpora imitación de evasión; el canal social transmite señales de auditoría y sanción, no la estrategia de evadir. Tercero, el PIR es un promedio agregado de 500 agentes, no ponderado por ingreso, y no describe heterogeneidad individual. Cuarto, la grilla de cobertura es finita: el umbral se localiza con una precisión de 0,005 y no se extrapola fuera del rango estudiado.

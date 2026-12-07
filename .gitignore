@@ -4,3 +4,24 @@ templateLatex.zip
 
 # CSVs pesados generados por corridas headless (no versionar; regenerables)
 Resultados_experimentos/Exp_trajectories/trajectory_50k.csv
+
+# cache del índice de PDFs para el ledger (regenerable)
+revision/.pdfindex.json
+revision/__pycache__/
+
+# artefactos de compilación LaTeX del escrito final (regenerables)
+Entregas taller/Escrito_final/**/*.aux
+Entregas taller/Escrito_final/**/*.bbl
+Entregas taller/Escrito_final/**/*.bcf
+Entregas taller/Escrito_final/**/*.blg
+Entregas taller/Escrito_final/**/*.fdb_latexmk
+Entregas taller/Escrito_final/**/*.fls
+Entregas taller/Escrito_final/**/*.log
+Entregas taller/Escrito_final/**/*.out
+Entregas taller/Escrito_final/**/*.run.xml
+Entregas taller/Escrito_final/**/*.synctex.gz
+Entregas taller/Escrito_final/**/*.toc
+Entregas taller/Escrito_final/**/*.bcf-SAVE-ERROR
+
+# configuración local del editor
+.zed/

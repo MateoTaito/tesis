@@ -1,0 +1,61 @@
+\chapter{Documentación ODD condensada}
+\label{app:odd}
+
+Este apéndice resume el modelo siguiendo el protocolo ODD \parencite{grimm2020}. La especificación completa, con el detalle de cada procedimiento y los archivos de NetLogo, está en el repositorio del proyecto.
+
+\section{Propósito}
+\label{app:odd-proposito}
+
+El propósito es explicar cómo la cobertura de auditoría, la regla de selección y la memoria social producen regímenes de cumplimiento en una población de contribuyentes heterogéneos. El modelo no se calibró para predecir la recaudación chilena ni para estimar elasticidades; se usa como laboratorio de mecanismos.
+
+\section{Entidades, variables de estado y escalas}
+\label{app:odd-entidades}
+
+\begin{itemize}
+  \item \textbf{Contribuyentes} (500): ingreso $y_{i,t}$ (log-normal, mediana 7, media 16), proporción declarada $r_{i,t}\in[0,1]$, aversión al riesgo $a_{i,t}\in[0,1]$, ingreso reportado $y^{r}_{i,t}=r_{i,t}y_{i,t}$, ingreso después de impuestos, historial de resultados de auditoría de longitud PF y marca de auditoría del tick.
+  \item \textbf{Auditores} (20): eficiencia $e_j\in[0.5,1)$, cartera de contribuyentes del tick, contadores de auditorías y de auditorías exitosas.
+  \item \textbf{Entorno}: grilla de $30\times30$ parches; cada contribuyente ocupa un parche distinto; vecindad de Moore. Un tick representa un período fiscal estilizado, no un año calendario.
+\end{itemize}
+
+\section{Panorama del proceso y programación}
+\label{app:odd-proceso}
+
+En cada tick se ejecuta la siguiente secuencia: (1) se registran el PIR y la PRA; (2) se captura el par ingreso--ingreso reportado en el historial; (3) se seleccionan los contribuyentes y se asignan a los auditores; (4) se ejecuta la detección y se actualizan el ingreso después de impuestos, el historial de resultados y las métricas acumuladas; (5) se actualiza la aversión al riesgo por influencia vecinal; (6) se actualiza la proporción declarada y el ingreso reportado; (7) se redibuja el ingreso para el tick siguiente. La captura del historial ocurre antes de la auditoría para que el período corriente esté disponible. El ingreso se redibuja al final del tick, después de actualizar el ingreso reportado; esa secuencia genera un desfase de un tick que se declara en la sección~\ref{sec:met-validacion}.
+
+\section{Conceptos de diseño}
+\label{app:odd-diseno}
+
+\begin{itemize}
+  \item \textbf{Emergencia}: el PIR agregado surge de decisiones individuales y de la interacción local; no se impone un equilibrio agregado.
+  \item \textbf{Adaptación}: la proporción declarada y la aversión al riesgo se actualizan con reglas multiplicativas y de aprendizaje incremental.
+  \item \textbf{Interacción}: los contribuyentes observan los resultados de auditoría de sus vecinos y actualizan su aversión al riesgo; no observan la estrategia de evasión.
+  \item \textbf{Heterogeneidad}: ingresos, proporciones declaradas, aversiones al riesgo y eficiencias de los auditores.
+  \item \textbf{Estocasticidad}: ingresos, eficiencias, selección aleatoria y observación de señales.
+  \item \textbf{Observación}: PIR, PRA, prevalencia de señales, detecciones acumuladas, colapso y bimodalidad.
+  \item \textbf{Colectivos}: no se modelan grupos ni instituciones; la única estructura social es la vecindad de Moore.
+\end{itemize}
+
+\section{Inicialización}
+\label{app:odd-inicializacion}
+
+Los contribuyentes se ubican en parches aleatorios, con $r_{i,0}\sim U[0,1)$, $y_{i,0}$ log-normal (mediana 7, media 16) y $a_{i,0}=0.5$. Los auditores tienen $e_j\sim U[0.5,1)$. Los historiales de auditoría comienzan vacíos. No hay datos de entrada externos; los parámetros se fijan en los valores del modelo base y en la grilla experimental.
+
+\section{Submodelos}
+\label{app:odd-submodelos}
+
+\textbf{Selección.} La cobertura fija $n_t=\mathrm{round}(\rho N)$. La regla aleatoria elige $n_t$ contribuyentes sin reemplazo; la regla por nivel de ingreso prioriza a quienes declaran por encima de la mediana y completa al azar; la regla por riesgo ordena por $s_{i,t}=(1-r_{i,t})y_{i,t}(1-a_{i,t})$ y elige los $n_t$ mayores. El puntaje usa ingreso y aversión al riesgo verdaderos; es un oráculo estilizado.
+
+\textbf{Auditoría y detección.} Con memoria institucional 1, el auditor revisa el período corriente. La detección ocurre si $e_j>U(0,1)$. Si hay detección, la penalidad es $p_{i,t}=(y_{i,t}-y^{r}_{i,t})\pi$, con $\pi=1.5$; el ingreso después de impuestos es $\max\{0,(1-\tau)y_{i,t}-p_{i,t}\}$, con $\tau=0.27$. Si no hay detección, es $y_{i,t}-\tau y^{r}_{i,t}$. Un contribuyente seleccionado cuya auditoría no supera el sorteo de eficiencia se trata como ``seleccionado y no detectado'' en la actualización conductual.
+
+\textbf{Aversión al riesgo.} Para cada vecino $k$, se calcula $\tilde{y}_{k,t}=y_{k,t}+\varepsilon_{k,t}$, con $\varepsilon\sim N(0,2^2)$ truncado en cero. Si $\tilde{y}_{k,t}/y_{i,t}\ge 1.65$, se suma un peso de ingreso. Si el vecino tiene $k$ detecciones en su historial, se suma un peso de sanción con probabilidad $1-0.3^{k}$, con un máximo de un peso por vecino y tick. La influencia es $I_{i,t}=(w^{y}_{i,t}+w^{s}_{i,t})/n_i$, y $a_{i,t+1}=\mathrm{clip}\{a_{i,t}+0.05(I_{i,t}-a_{i,t}),0,1\}$.
+
+\textbf{Declaración.} $r_{i,t+1}=r_{i,t}(1.005)^{a_{i,t}}$ si fue seleccionado y detectado; $r_{i,t}(0.998)^{1-a_{i,t}}$ si fue seleccionado y no detectado; $r_{i,t}(0.999)^{1-a_{i,t}}$ si no fue seleccionado. Se trunca en 1 y se recalcula $y^{r}_{i,t+1}$.
+
+\textbf{Memoria social.} Cada contribuyente conserva los últimos PF resultados de auditorías ejecutadas (1 si hubo detección, 0 si no). Los vecinos leen ese historial; PF=1 expone solo la última auditoría y PF=5 hasta cinco, que pueden abarcar muchos ticks.
+
+\section{Validación y límites}
+\label{app:odd-validacion}
+
+La versión sin libros vivos reproduce el modelo original con memoria institucional 1 y ruido 0 en las semillas 42, 7 y 100 durante 1.000 ticks (Apéndice~\ref{app:validacion}). Esa réplica verifica la implementación de las reglas base, no la validez empírica del modelo. La versión con libros vivos no es bit a bit equivalente, porque el ingreso reportado sigue a la decisión conductual y eso cambia la dinámica.
+
+El modelo tiene dos límites de implementación que condicionan la interpretación. Primero, el ingreso se redibuja al final del tick, después de actualizar el ingreso reportado; el par que se audita al tick siguiente combina el ingreso nuevo con el ingreso reportado calculado sobre el ingreso anterior. Segundo, un contribuyente seleccionado cuya auditoría no supera el sorteo de eficiencia se trata como ``seleccionado y no detectado''. Ambos límites se discuten en la sección~\ref{sec:met-validacion}. El modelo tampoco distingue ingreso auto-reportado de ingreso de terceros, no incorpora imitación de evasión y no estudia la retroauditoría.

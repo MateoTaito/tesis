@@ -1,7 +1,7 @@
 \chapter{Tablas complementarias}
 \label{app:tablas}
 
-Este apéndice reúne las tablas completas que respaldan las figuras y los resúmenes del Capítulo~\ref{sec:resultados}. Se reportan medias y desviaciones estándar entre corridas; no son intervalos de confianza poblacionales.
+Este apéndice reúne las tablas complementarias que respaldan las figuras y los resúmenes del Capítulo~\ref{sec:resultados}. Se reportan medias y desviaciones estándar entre corridas; no son intervalos de confianza poblacionales.
 
 \section{PIR final a 50.000 ticks}
 \label{app:pir-50k}
@@ -14,7 +14,7 @@ Este apéndice reúne las tablas completas que respaldan las figuras y los resú
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{rcccccc}
     \toprule
-    Tasa & \multicolumn{2}{c}{Estratégica} & \multicolumn{2}{c}{Aleatoria} & \multicolumn{2}{c}{Nivel de ingreso} \\
+    Tasa & \multicolumn{2}{c}{Riesgo} & \multicolumn{2}{c}{Aleatoria} & \multicolumn{2}{c}{Nivel de ingreso} \\
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
      & PF1 & PF5 & PF1 & PF5 & PF1 & PF5 \\
     \midrule
@@ -30,7 +30,7 @@ Este apéndice reúne las tablas completas que respaldan las figuras y los resú
   \end{tabular}
   \par\smallskip
   \footnotesize
-  \textit{Nota.} $N=30$ para estratégica y aleatoria; $N=15$ para nivel de ingreso. Fuente: elaboración propia con datos del experimento definitivo.
+  \textit{Nota.} $N=30$ para riesgo y aleatoria; $N=15$ para nivel de ingreso. Fuente: elaboración propia con datos del experimento definitivo.
 \end{table}
 
 \section{PIR final a 100.000 ticks}
@@ -38,7 +38,7 @@ Este apéndice reúne las tablas completas que respaldan las figuras y los resú
 
 \begin{table}[H]
   \centering
-  \caption{PIR final a 100.000 ticks: estrategia estratégica}
+  \caption{PIR final a 100.000 ticks: estrategia de riesgo}
   \label{tab:app-pir-100k}
   \small
   \begin{tabular}{rcc}
@@ -55,6 +55,78 @@ Este apéndice reúne las tablas completas que respaldan las figuras y los resú
   \par\smallskip
   \footnotesize
   \textit{Nota.} $N=30$ por celda. Las corridas de 50.000 y 100.000 son independientes. Fuente: elaboración propia.
+\end{table}
+
+\section{Contrastes completos riesgo frente a aleatoria}
+\label{app:contrastes}
+
+\begin{table}[H]
+  \centering
+  \caption{Contrastes riesgo frente a aleatoria en las 16 celdas de 50.000 ticks}
+  \label{tab:app-contrastes}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{rcccccc}
+    \toprule
+    Tasa & PF & Media riesgo & Media aleatoria & Diferencia & Cliff $\delta$ & Welch $p$ (BH) \\
+    \midrule
+    0,005 & 1 & 0,135 & 0,073 & $+0,061$ & $+1,00$ & $2,0\times10^{-18}$ \\
+    0,010 & 1 & 0,304 & 0,108 & $+0,196$ & $+1,00$ & $1,4\times10^{-15}$ \\
+    0,015 & 1 & 0,929 & 0,170 & $+0,759$ & $+1,00$ & $9,3\times10^{-27}$ \\
+    0,020 & 1 & 0,995 & 0,218 & $+0,777$ & $+1,00$ & $1,9\times10^{-93}$ \\
+    0,025 & 1 & 0,998 & 0,288 & $+0,710$ & $+1,00$ & $3,2\times10^{-58}$ \\
+    0,030 & 1 & 0,998 & 0,328 & $+0,670$ & $+1,00$ & $7,5\times10^{-60}$ \\
+    0,035 & 1 & 0,998 & 0,381 & $+0,617$ & $+1,00$ & $3,3\times10^{-61}$ \\
+    0,040 & 1 & 0,998 & 0,417 & $+0,581$ & $+1,00$ & $1,1\times10^{-57}$ \\
+    0,005 & 5 & 0,189 & 0,718 & $-0,529$ & $-1,00$ & $6,5\times10^{-65}$ \\
+    0,010 & 5 & 0,216 & 0,861 & $-0,645$ & $-1,00$ & $8,2\times10^{-70}$ \\
+    0,015 & 5 & 0,276 & 0,958 & $-0,682$ & $-1,00$ & $5,4\times10^{-37}$ \\
+    0,020 & 5 & 0,537 & 0,981 & $-0,444$ & $-0,94$ & $6,0\times10^{-13}$ \\
+    0,025 & 5 & 0,976 & 0,992 & $-0,017$ & $+0,61$ & $0,235$ \\
+    0,030 & 5 & 0,998 & 0,997 & $+0,001$ & $+0,44$ & $0,005$ \\
+    0,035 & 5 & 0,999 & 0,997 & $+0,001$ & $+0,46$ & $0,040$ \\
+    0,040 & 5 & 0,998 & 0,998 & $+0,000$ & $+0,29$ & $0,312$ \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} Diferencia = riesgo $-$ aleatoria. Cliff $\delta=2U/(n_1n_2)-1$, con empates contados como 0,5. Los $p$ de Welch se corrigen con Benjamini--Hochberg sobre 16 celdas. Fuente: elaboración propia.
+\end{table}
+
+\section{Colapso por celda}
+\label{app:colapso}
+
+\begin{table}[H]
+  \centering
+  \caption{Colapso por celda y horizonte (estrategia de riesgo)}
+  \label{tab:app-colapso}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{rcccccc}
+    \toprule
+    Tasa & PF & Eventos 50k & Fracción 50k & Eventos 100k & Fracción 100k & Mediana 50k \\
+    \midrule
+    0,005 & 1 & 24/30 & 0,800 & 29/30 & 0,967 & 23.150 \\
+    0,010 & 1 & 0/30 & 0,000 & 0/30 & 0,000 & --- \\
+    0,015 & 1 & 0/30 & 0,000 & 0/30 & 0,000 & --- \\
+    0,020 & 1 & 0/30 & 0,000 & 0/30 & 0,000 & --- \\
+    0,025 & 1 & 0/30 & 0,000 & 0/30 & 0,000 & --- \\
+    0,030 & 1 & 0/30 & 0,000 & --- & --- & --- \\
+    0,035 & 1 & 0/30 & 0,000 & --- & --- & --- \\
+    0,040 & 1 & 0/30 & 0,000 & --- & --- & --- \\
+    0,005 & 5 & 0/30 & 0,000 & 0/30 & 0,000 & --- \\
+    0,010 & 5 & 0/30 & 0,000 & 0/30 & 0,000 & --- \\
+    0,015 & 5 & 0/30 & 0,000 & 0/30 & 0,000 & --- \\
+    0,020 & 5 & 0/30 & 0,000 & 0/30 & 0,000 & --- \\
+    0,025 & 5 & 0/30 & 0,000 & 0/30 & 0,000 & --- \\
+    0,030 & 5 & 0/30 & 0,000 & --- & --- & --- \\
+    0,035 & 5 & 0/30 & 0,000 & --- & --- & --- \\
+    0,040 & 5 & 0/30 & 0,000 & --- & --- & --- \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} Colapso = primer tick de una racha de 21 muestras consecutivas (2.000 ticks) con PIR $<$ 0,15, sobre la grilla de 100 ticks. Las celdas sin datos a 100k no se corrieron. Fuente: elaboración propia.
 \end{table}
 
 \section{Bimodalidad a 50.000 ticks}
@@ -106,4 +178,26 @@ Este apéndice reúne las tablas completas que respaldan las figuras y los resú
   \par\smallskip
   \footnotesize
   \textit{Nota.} Misma lectura que la tabla anterior. Las celdas de techo con $\Delta\mathrm{BIC}$ negativo se marcan como artefactos de micro-gaps. Fuente: elaboración propia.
+\end{table}
+
+\section{Validación de la réplica}
+\label{app:validacion}
+
+\begin{table}[H]
+  \centering
+  \caption{Réplica bit a bit de \texttt{ABM\_Original} con \texttt{ABM\_TESIS\_CHANGES} (memoria institucional 1, ruido 0, 1.000 ticks)}
+  \label{tab:app-validacion}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Semilla & Aleatoria & Nivel de ingreso & Riesgo \\
+    \midrule
+    42 & idéntico & idéntico & idéntico \\
+    7 & idéntico & idéntico & idéntico \\
+    100 & idéntico & idéntico & idéntico \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize
+  \textit{Nota.} ``Idéntico'' significa que el PIR y la PRA finales coinciden en todos los decimales reportados. Para la semilla 42, los valores de PIR fueron 0,5978588931629338 (aleatoria), 0,37792733687601177 (nivel de ingreso) y 0,7515042258717759 (riesgo). La réplica se verificó en la versión sin libros vivos; \texttt{ABM\_TESIS\_FIXBOOKS} no es bit a bit equivalente porque los libros vivos cambian la dinámica. Fuente: elaboración propia a partir de \texttt{Resultados\_experimentos/Comparacion\_ABM\_vs\_TaxEvation/ANALISIS\_COMPARATIVO.md}.
 \end{table}

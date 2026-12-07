@@ -66,12 +66,12 @@ table
 	bottom=1.5cm,
 }
 
-\thesistitle{Cobertura, focalización y memoria social: Exploración del rendimiento de la focalización a bajos niveles de cobertura mediante modelación basada en agentes}
-\thesistitleEnglish{Coverage, Targeting, and Social Memory: Exploring preformance of Targeting at Low Coverage Levels through an Agent-Based Model}
+\thesistitle{Focalización de auditorías, bajas cobertura y memoria social: Análisis del cumplimiento tributario bajo distintos régimenes en un modelo basado en agentes}
+\thesistitleEnglish{Audit Targeting, Low Coverage and social memory: Analizying the tax compliance in an Agent-Based Model}
 \supervisor{Danilo Bórquez\\Enrique Canessa\\Richard Peña\\Ariel Quezada}
 \examiner{}
-\degree{Magíster en Ciencias de la Ingeniería, mención tecnologías de la información}
-\degreeEnglish{Master of Science in Engineering, concentration Information Technologies}
+\degree{Magíster en Ciencias de la Ingeniería, mención Tecnologías de la Información}
+\degreeEnglish{Master of Science in Engineering, concentration in Information Technologies}
 \author{Mateo Taito Stambuk}
 \addresses{}
 \subject{Cumplimiento tributario, focalización de auditorías y memoria social}
@@ -88,6 +88,8 @@ table
 }
 
 \begin{document}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\listtablename}{Índice de tablas}
 
 \frontmatter
 \pagestyle{plain}
@@ -115,7 +117,7 @@ table
 \end{minipage}\\[2.5cm]
 
 \vfill
-\large \textit{Tesis realizada acorde a los requerimientos para el grado de\\ \degreename}\\[0.3cm]
+\large \textit{Tesis presentada para optar al grado de\\ \degreename}\\[0.3cm]
 \textit{de la}\\[0.4cm]
 \facname\\[0.8cm]
 \vfill
@@ -129,13 +131,11 @@ table
 \begin{resumen}[\null]
 \addchaptertocentry{\abstractname}
 
-La evasión fiscal excede el cálculo de riesgo aislado; es un fenómeno social complejo cuyas regularidades macroscópicas emergen de la interacción continua a nivel micro. Bajo el paradigma de la ciencia social generativa, el modelado basado en agentes (ABM) proporciona el entorno natural para mapear estas dinámicas "de abajo hacia arriba", desvinculando la toma de decisiones de los supuestos neoclásicos de racionalidad perfecta y equilibrio estático. Al interpretar la sociedad como un sistema computacional distribuido, el ABM permite modelar el cumplimiento tributario como un resultado emergente de contribuyentes heterogéneos que adaptan su comportamiento en función de la memoria, el aprendizaje social y el entorno institucional. Esta investigación se sitúa en dicha intersección, utilizando simulaciones computacionales para analizar cómo la interacción entre las estrategias de fiscalización y la red social de los contribuyentes determina la efectividad sistémica de la auditoría
+Cuando solo es posible auditar a unos pocos contribuyentes, elegir los casos de mayor riesgo puede favorecer la detección sin aumentar necesariamente el cumplimiento del conjunto. Esta tesis estudia en qué condiciones la selección por riesgo produce una proporción media de ingreso declarado mayor que la selección aleatoria y qué papel desempeñan las señales de fiscalización que observan los vecinos.
 
-Esta tesis estudia cómo interactúan la cobertura de fiscalización, la estrategia de selección de auditorías y la memoria social de los contribuyentes con el objetivo de analizar el comporamiento cualitativo del sistema bajo distintas combinaciones. La necesidad de profundización surge de una tensión observable en Chile: el Servicio de Impuestos Internos focaliza sus esfuerzos en contribuyentes de alto riesgo, pero opera con una cobertura anual inferior al 1\,\% en auditorías puras. La literatura ha estudiado la focalización y la memoria social por separado; no ha mapeado de forma conjunta qué ocurre con distintas estrategias de focalización cuando la cobertura es escasa y la memoria varía.
+Se adaptó el modelo basado en agentes de Canessa, Peña y Quezada (2025). A 50.000 pasos de simulación se compararon ocho tasas nominales de auditoría (0,5--4\,\%), tres reglas de selección (aleatoria, por ingreso declarado y por riesgo) y dos capacidades de memoria social: el último resultado de auditoría efectiva de cada contribuyente o los últimos cinco. De las 1.660 corridas, 300 se dedicaron a observar la selección por riesgo hasta 100.000 pasos en las cinco tasas más bajas. La medida principal fue la fracción de ingreso que cada agente decide declarar, promediada sin ponderar por ingreso.
 
-Sobre el modelo basado en agentes de Canessa, Peña y Quezada para la exploración del cumplimiento fiscal (2025) se realiza una combinación de diseños experimentales que en total comprenden: ocho tasas de auditoría (0,5--4\,\%), tres estrategias (aleatoria, nivel de ingreso y estratégica), dos horizontes de memoria social (PF 1 y 5) y dos horizontes temporales (50.000 y 100.000 ticks). Se analizan el nivel, la distribución, la persistencia y el colapso del porcentaje de ingreso reportado promedio de los agentes, junto con la proyección y la lógica tras los efectos.
-
-El resultado central es una reversión cualitativa del ranking. Con memoria corta (PF 1), la focalización estratégica tiene un porcentaje de ingresos reportados promedio mayor en todo el rango de tasas de auditoría; con memoria larga (PF 5) y cobertura baja (menor a 2\%), es la peor alternativa entre los otros metodos de selección de auditorías. El sistema muestra una alta variabilidad en casos donde se está transicionando entre un estancamiento en bajos niveles de proporción de ingresos reportada promedio y el máximo nivel posible de cumplimiento. El colapso profundo se concentra solo cuando la cobertura es mínima y la memoria es corta corta. Estos hallazgos indican que la focalización necesita un piso de cobertura mínimo dependiendo del nivel de memoria social; la sofisticación del targeting no sustituye la cobertura. El modelo es condicional y explicativo, no un pronóstico para Chile.
+Con memoria corta, la selección por riesgo obtuvo la mayor media en las ocho tasas a 50.000 pasos. Con memoria larga, obtuvo la menor entre el 0,5\,\% y el 2\,\%, inclusive. Al 1,5\,\%, por ejemplo, las medias de la selección por riesgo y la aleatoria pasaron de 0,929 y 0,170 con memoria corta a 0,276 y 0,958 con memoria larga. Algunas trayectorias siguieron cambiando después de 50.000 pasos; su dispersión no basta para afirmar que coexistan dos equilibrios. La ventaja de focalizar depende, en este modelo, de la cobertura y la memoria. El experimento no estima una tasa óptima de auditoría para Chile.
 
 \textbf{Palabras clave:} cumplimiento tributario, evasión fiscal, modelos basados en agentes, focalización de auditorías, cobertura de fiscalización, memoria social.
 \end{resumen}
@@ -144,13 +144,11 @@ El resultado central es una reversión cualitativa del ranking. Con memoria cort
 \begin{abstract}[\null]
 \addchaptertocentry{\abstractname}
 
-Tax evasion exceeds the calculation of isolated risk; it is a complex social phenomenon whose macroscopic regularities emerge from continuous interaction at the micro level. Under the paradigm of generative social science, agent-based modeling (ABM) provides the natural environment for mapping these dynamics ``from the bottom up,'' decoupling decision-making from the neoclassical assumptions of perfect rationality and static equilibrium. By interpreting society as a distributed computational system, ABM makes it possible to model tax compliance as an emergent outcome of heterogeneous taxpayers who adapt their behavior according to memory, social learning, and the institutional environment. This research is situated at that intersection, using computational simulations to analyze how the interaction between audit strategies and taxpayers' social network determines the systemic effectiveness of auditing.
+When only a few taxpayers can be audited, selecting the highest-risk cases may improve detection without increasing compliance across the population. This thesis asks when risk-based selection yields a higher mean reported income share than random selection and how that comparison depends on the audit information available to neighbors.
 
-This thesis studies how audit coverage, audit selection strategy, and taxpayers' social memory interact, with the aim of analyzing the qualitative behavior of the system under different combinations. The need for further analysis arises from a tension observable in Chile: the Chilean tax administration (SII) focuses its efforts on high-risk taxpayers but operates with an annual coverage below 1\,\% in pure audits. The literature has studied targeting and social memory separately; it has not jointly mapped what happens with different targeting strategies when coverage is scarce and memory varies.
+An adaptation of the agent-based model developed by Canessa, Peña, and Quezada (2025) was used to compare eight nominal audit rates (0.5--4\%), three selection rules (random, reported-income-based, and risk-based), and two social-memory capacities at 50,000 simulation steps. Each taxpayer retained the outcome of their last completed audit or their last five completed audits. Of the 1,660 runs, 300 followed risk-based selection for 100,000 steps at the five lowest rates. The primary outcome was the share of income each agent chose to report, averaged across agents without income weighting.
 
-Building on the agent-based model of Canessa, Peña, and Quezada (2025) for the exploration of tax compliance, I combine experimental designs that altogether comprise eight audit rates (0.5--4\,\%), three strategies (random, income-level, and strategic), two social-memory horizons (PF 1 and 5), and two time horizons (50,000 and 100,000 ticks). I analyze the level, distribution, persistence, and collapse of the agents' average reported-income percentage, together with the projection and the logic behind the effects.
-
-The central result is a qualitative reversal of the ranking. With short memory (PF 1), strategic targeting has a higher average reported-income percentage across the entire range of audit rates; with long memory (PF 5) and low coverage (below 2\,\%), it is the worst alternative among the other audit selection methods. The system shows high variability in cases where it is transitioning between stagnation at low average reported-income levels and the maximum possible level of compliance. Deep collapse is concentrated only when coverage is minimal and memory is short. These findings indicate that targeting needs a minimum coverage floor depending on the level of social memory; sophisticated targeting does not substitute for coverage. The model is conditional and explanatory, not a forecast for Chile.
+With short memory, risk-based selection produced the highest mean at all eight rates after 50,000 steps. With long memory, it produced the lowest mean at rates from 0.5\% through 2\%. At 1.5\% coverage, for example, the means for risk-based and random selection were 0.929 and 0.170 with short memory, compared with 0.276 and 0.958 with long memory. Some trajectories continued to change after 50,000 steps; their dispersion does not establish that two equilibria coexist. In this model, the advantage of targeting depends on both coverage and memory. The experiment does not estimate an optimal audit rate for Chile.
 
 \textbf{Keywords:} tax compliance, tax evasion, agent-based models, audit targeting, audit coverage, social memory.
 \end{abstract}
@@ -159,7 +157,8 @@ The central result is a qualitative reversal of the ranking. With short memory (
 
 \begin{abbreviations}{ll}
 \textbf{ABM} & Modelo basado en agentes \\
-\textbf{APA} & American Psychological Association \\
+\textbf{ANOVA} & Análisis de varianza \\
+\textbf{BH} & Benjamini--Hochberg (corrección de comparaciones múltiples) \\
 \textbf{BIC} & Criterio de información bayesiano \\
 \textbf{DE} & Desviación estándar \\
 \textbf{GMM} & Modelo de mezclas gaussianas \\
@@ -167,8 +166,8 @@ The central result is a qualitative reversal of the ranking. With short memory (
 \textbf{INE} & Instituto Nacional de Estadísticas \\
 \textbf{ODD} & Overview, Design concepts, and Details \\
 \textbf{PGCT} & Plan de Gestión de Cumplimiento Tributario \\
-\textbf{PIR} & Porcentaje de ingreso reportado \\
-\textbf{PF} & Períodos de fraude recordados (memoria social) \\
+\textbf{PIR} & Proporción media de ingreso que se decide declarar \\
+\textbf{PF} & Número de resultados de auditoría conservados por agente \\
 \textbf{PRA} & Aversión al riesgo media \\
 \textbf{SII} & Servicio de Impuestos Internos \\
 \end{abbreviations}
@@ -186,6 +185,7 @@ The central result is a qualitative reversal of the ranking. With short memory (
 
 \appendix
 \include{Appendices/AppendixTemplate}
+\include{Appendices/ODD}
 
 \printbibliography[heading=bibintoc]
 
