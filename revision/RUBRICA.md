@@ -152,4 +152,10 @@ argumento (los estilísticos pueden quedar abiertos).
 
 ## Enmiendas
 
-_(vacío — registrar aquí cualquier cambio de criterio, con fecha y motivo)_
+**2026-12-07 — Alcance de C3 entre capítulos.** El autor asume la alineación
+terminológica de la «cobertura» del SII en `Problema`, `EstadoArte`,
+`Metodologia`, `Conclusiones` e `Hipotesis`. Cada sección se evalúa por su
+consistencia interna y por el uso explícito de la nomenclatura; si el revisor
+detecta una discrepancia con otro capítulo, la registra en «Para decisión del
+autor» y **no** la usa para bloquear la sección. Razón: las secciones se revisan
+por separado y la armonización se hará en una pasada final a cargo del autor.
