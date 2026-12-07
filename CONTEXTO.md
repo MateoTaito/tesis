@@ -121,8 +121,8 @@ bash server_runs/supervisor.sh
 3. **100k** solo en celdas conflictivas (regla pre-registrada: no convergencia o
    fracción en techo entre 0.10 y 0.90).
 4. **Justificación de sensibilidades** de parámetros (ampliar PGCT 2026).
-5. **Análisis estadístico** (ANOVA F + Wilcoxon + dip/GMM) — debe entenderse para
-   la defensa.
+5. **Análisis estadístico** (ANOVA F descriptiva + Welch/Brown–Forsythe + Wilcoxon
+   por celda + dip/GMM) — debe entenderse para la defensa.
 6. **Tesis completa**: reescribir Problema/Estado del Arte/Hipótesis; escribir
    Metodología, Resultados, Conclusiones.
 7. **Paper** (formato Canessa), después de la tesis.

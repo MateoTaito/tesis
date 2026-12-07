@@ -44,8 +44,8 @@ cada cita.
   frase no se puede explicar en la defensa, no debe quedar.
 - [ ] **Verificar cada número** contra `Resultados_experimentos/Exp_definitivo/`:
   `resumen_fase.csv`, `contrastes.csv`, `anova.csv`, `anova_diagnosticos.csv`,
-  `bimodalidad.csv`, `colapso_resumen.csv`, `comparacion_50_100.csv`,
-  `transiciones_50_100.csv`.
+  `anova_robustez.csv`, `bimodalidad.csv`, `colapso_resumen.csv`,
+  `comparacion_50_100.csv`, `transiciones_50_100.csv`.
 - [ ] **Verificar cada cita** contra el PDF o DOI. Las claves existen, pero eso no
   garantiza que la afirmación atribuida sea correcta. Revisar con lupa:
   - `alm2017`: ¿realmente sostiene lo que se le atribuye sobre información de
