@@ -129,57 +129,6 @@ Este apéndice reúne las tablas complementarias que respaldan las figuras y los
   \textit{Nota.} Colapso = primer tick de una racha de 21 muestras consecutivas (2.000 ticks) con PIR $<$ 0,15, sobre la grilla de 100 ticks. Las celdas sin datos a 100k no se corrieron. Fuente: elaboración propia.
 \end{table}
 
-\section{Bimodalidad a 50.000 ticks}
-\label{app:bimod-50k}
-
-\begin{table}[H]
-  \centering
-  \caption{Diagnóstico de bimodalidad a 50.000 ticks}
-  \label{tab:app-bimod-50k}
-  \small
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{lccccccc}
-    \toprule
-    Tasa & PF & Media (DE) & dip $p$ & Holm & $\Delta$BIC & Componentes & Pesos \\
-    \midrule
-    0,015 & 1 & 0,929 (0,104) & 0,040 & 0,279 & $+103$ & 0,839/0,998 & 44/56 \\
-    0,015 & 5 & 0,276 (0,043) & 0,865 & 1,000 & $+26$ & 0,269/0,471 & 97/3 \\
-    0,020 & 5 & 0,537 (0,197) & 0,932 & 1,000 & $-3,2$ & 0,427/0,738 & 65/35 \\
-    0,025 & 5 & 0,976 (0,073) & 0,0001 & 0,0009 & $+141$ & 0,867/0,998 & 17/83 \\
-    0,020 & 1 & 0,995 (0,010) & $1,4\times10^{-5}$ & 0,0001 & $+87$ & 0,945/0,997 & 3/97 \\
-    0,025 & 1 & 0,998 (0,002) & $1,2\times10^{-5}$ & 0,0001 & $-8,9$ & 0,996/0,998 & 26/74 \\
-    \bottomrule
-  \end{tabular}
-  \par\smallskip
-  \footnotesize
-  \textit{Nota.} $\Delta\mathrm{BIC}=\mathrm{BIC}(1)-\mathrm{BIC}(2)$; positivo favorece dos componentes. Holm se aplica a las celdas de baja cobertura ($m=10$). Las componentes se ordenan de menor a mayor; los pesos se expresan en porcentaje. Fuente: elaboración propia.
-\end{table}
-
-\section{Bimodalidad a 100.000 ticks}
-\label{app:bimod-100k}
-
-\begin{table}[H]
-  \centering
-  \caption{Diagnóstico de bimodalidad a 100.000 ticks}
-  \label{tab:app-bimod-100k}
-  \small
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{lccccccc}
-    \toprule
-    Tasa & PF & Media (DE) & dip $p$ & Holm & $\Delta$BIC & Componentes & Pesos \\
-    \midrule
-    0,010 & 1 & 0,576 (0,175) & 0,264 & 1,000 & $+3,6$ & 0,397/0,711 & 43/57 \\
-    0,015 & 1 & 0,992 (0,026) & 0,0003 & 0,0019 & $+128$ & 0,851/0,997 & 3/97 \\
-    0,015 & 5 & 0,267 (0,138) & 0,399 & 1,000 & $+52$ & 0,243/0,951 & 97/3 \\
-    0,020 & 5 & 0,950 (0,135) & $7\times10^{-5}$ & 0,0006 & $+178$ & 0,758/0,999 & 20/80 \\
-    0,025 & 5 & 0,999 (0,002) & $8\times10^{-5}$ & 0,0006 & $-9,5$ & 0,998/0,999 & 22/78 \\
-    \bottomrule
-  \end{tabular}
-  \par\smallskip
-  \footnotesize
-  \textit{Nota.} Misma lectura que la tabla anterior. Las celdas de techo con $\Delta\mathrm{BIC}$ negativo se marcan como artefactos de micro-gaps. Fuente: elaboración propia.
-\end{table}
-
 \section{Validación de la réplica}
 \label{app:validacion}
 

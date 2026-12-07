@@ -100,7 +100,7 @@ La Figura~\ref{fig:distribuciones} muestra la distribución por corrida al final
   \label{fig:distribuciones}
 \end{figure}
 
-La Tabla~\ref{tab:regimenes} resume los tres regímenes de PF5. En 0,015, la media es 0,276 y el 96,7\,\% de las corridas queda por debajo de 0,35: es una trampa de baja conformidad. En 0,020, la media es 0,537 y el rango es 0,258--0,986: es una transición, no una bimodalidad limpia. En 0,025, la media es 0,976 y el 93,3\,\% supera 0,90: es un techo. Con PF1, el patrón aparece desplazado: baja conformidad en 0,005--0,010, transición en 0,015 y techo desde 0,020. La celda PF1 0,010 es un caso límite: a 50.000 ticks su media es 0,304 y el 76,7\,\% está bajo 0,35, pero a 100.000 sube a 0,576, de modo que no es una trampa estable.
+La Tabla~\ref{tab:regimenes} resume los tres regímenes de PF5. En 0,015, la media es 0,276 y el 96,7\,\% de las corridas queda por debajo de 0,35: es una trampa de baja conformidad. En 0,020, la media es 0,537 y el rango es 0,258--0,986: las corridas atraviesan la transición a ritmos distintos. En 0,025, la media es 0,976 y el 93,3\,\% supera 0,90: es un techo. Con PF1, el patrón aparece desplazado: baja conformidad en 0,005--0,010, transición en 0,015 y techo desde 0,020. La celda PF1 0,010 es un caso límite: a 50.000 ticks su media es 0,304 y el 76,7\,\% está bajo 0,35, pero a 100.000 la media sube a 0,576.
 
 \begin{table}[htbp]
   \centering
@@ -121,44 +121,6 @@ La Tabla~\ref{tab:regimenes} resume los tres regímenes de PF5. En 0,015, la med
   \footnotesize
   \textit{Nota.} La primera fila de cada memoria indica el rango de tasas; la segunda, el PIR medio. ``Baja conformidad'' = media bajo 0,35 o mayoría de las corridas bajo ese umbral; ``transición'' = corridas que aún se mueven al horizonte; ``techo'' = saturación cerca de 1. Los límites son descriptivos y se derivan de la distribución, no de un corte fijo. Fuente: elaboración propia.
 \end{table}
-
-\section{Bimodalidad (exploratoria)}
-\label{sec:res-bimodalidad}
-
-La Figura~\ref{fig:gmm} presenta las funciones de distribución acumulada y los ajustes de mezclas gaussianas en cuatro celdas críticas de 50.000 ticks. La Tabla~\ref{tab:bimodalidad} resume los tests. La bimodalidad estadísticamente consistente aparece solo en dos celdas: PF5 0,025 a 50.000 ticks (componentes 0,867 y 0,998; pesos 17/83; $\Delta\mathrm{BIC}=+141$; Holm $=0,0009$) y PF5 0,020 a 100.000 ticks (0,758 y 0,999; 20/80; $\Delta\mathrm{BIC}=+178$; Holm $=0,0006$). En ambos casos la componente ``baja'' es conformidad parcial, no la trampa de 0,25. Son mezclas de tiempos de escape, no dos cuencas estables.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\linewidth]{Figures/fig_gmm.png}
-  \caption{Distribuciones acumuladas y mezclas gaussianas en celdas críticas de 50.000 ticks. La línea verde es la ECDF observada; la punteada, el ajuste de una componente; la discontinua, el de dos componentes. Las líneas verticales grises marcan las medias estimadas de las componentes. Fuente: elaboración propia.}
-  \label{fig:gmm}
-\end{figure}
-
-\begin{table}[htbp]
-  \centering
-  \caption{Tests de bimodalidad en celdas seleccionadas}
-  \label{tab:bimodalidad}
-  \small
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{lcccccc}
-    \toprule
-    Horizonte & Tasa & PF & dip $p$ & Holm & $\Delta$BIC & Componentes (pesos) \\
-    \midrule
-    50k & 0,015 & 1 & 0,040 & 0,279 & $+103$ & 0,839/0,998 (44/56) \\
-    50k & 0,015 & 5 & 0,865 & 1,000 & $+26$ & 0,269/0,471 (97/3) \\
-    50k & 0,020 & 5 & 0,932 & 1,000 & $-3,2$ & 0,427/0,738 (65/35) \\
-    50k & 0,025 & 5 & 0,0001 & 0,0009 & $+141$ & 0,867/0,998 (17/83) \\
-    100k & 0,020 & 5 & $7\times10^{-5}$ & 0,0006 & $+178$ & 0,758/0,999 (20/80) \\
-    \bottomrule
-  \end{tabular}
-  \par\smallskip
-  \footnotesize
-  \textit{Nota.} $\Delta\mathrm{BIC}=\mathrm{BIC}(1)-\mathrm{BIC}(2)$; positivo favorece dos componentes. Holm se aplica a las celdas de baja cobertura ($m=10$ por horizonte). Las componentes se ordenan de menor a mayor; los pesos se expresan en porcentaje. La tabla completa está en el Apéndice~\ref{app:bimod-50k} y el Apéndice~\ref{app:bimod-100k}. Fuente: elaboración propia.
-\end{table}
-
-Tres resultados negativos acotan la interpretación. Primero, PF5 0,020 a 50.000 ticks no es bimodal: el GMM de una componente tiene mejor BIC ($\Delta\mathrm{BIC}=-3,2$) y el dip no rechaza ($p=0,93$). La distribución es un continuo de 0,258 a 0,986, con tres valores altos aislados. Segundo, PF1 0,015 a 50.000 ticks tiene un GMM fuerte (0,839/0,998; $\Delta\mathrm{BIC}=+103$), pero el dip es limítrofe ($p=0,040$) y no sobrevive Holm ($p=0,279$). La evidencia es sugestiva, no concluyente. Tercero, los rechazos del dip en celdas de techo son artefactos de microhuecos o de un valor atípico: por ejemplo, PF1 0,030 tiene un rango de 0,995--0,999 y un $\Delta\mathrm{BIC}$ negativo. El dip es sensible a distribuciones discretizadas en el techo y no debe leerse como bimodalidad sustantiva.
-
-En conjunto, no hay evidencia de coexistencia estable entre una trampa baja y un techo. Las mezclas consistentes son mezclas de tiempos de escape: una parte de las corridas ya llegó al techo y otra todavía está en camino. La trampa baja de PF5 0,015 es unimodal, con un escape raro (1 de 30 corridas a 0,951 en 100.000 ticks). Esa distinción es central para la interpretación: el sistema no elige entre dos cuencas; se queda, se suelta o satura. Este resultado se reporta como observación exploratoria (H3), no como prueba confirmatoria: con $N=30$ no se puede distinguir una mezcla sutil de una cola de escape, y no se puede descartar una componente minoritaria. La evidencia más fuerte contra una biestabilidad estable es la persistencia del patrón a 100.000 ticks, no la prueba de dip.
 
 \section{Colapso}
 \label{sec:res-colapso}
@@ -228,7 +190,7 @@ La Figura~\ref{fig:horizonte} compara 50.000 y 100.000 ticks. La Tabla~\ref{tab:
   \textit{Nota.} Las corridas de 50.000 y 100.000 son independientes. ``Techo'' = PIR $>$ 0,90. Las transiciones dentro de las corridas de 100.000 se describen en el texto. Fuente: elaboración propia.
 \end{table}
 
-Las transiciones dentro de las corridas de 100.000 confirman la lectura (bajo: PIR $<$ 0,35; medio: 0,35--0,90; techo: PIR $>$ 0,90). PF1 0,010 pasa de bajo a medio en 16 corridas, permanece bajo en 3 y permanece en medio en 11; PF1 0,015 pasa de medio a techo en 8, permanece en medio en 1 y ya estaba en techo en 21; PF5 0,020 pasa de medio a techo en 18, ya estaba en techo en 9 y pasa de bajo a medio en 3; PF5 0,015 permanece bajo en 27, pasa a medio en 2 y escapa al techo en 1. La interpretación es directa: el valor final a 50.000 ticks es un horizonte, no un equilibrio. En PF1 0,015, la bimodalidad sugerida a 50.000 se resuelve hacia el techo a 100.000: 29 de 30 corridas superan 0,99. En PF5 0,025, el techo se consolida. La única celda que no cambia es la trampa de PF5 0,015, y aun así tiene un escape raro. Esa heterogeneidad de tiempos es la que produce la apariencia de bimodalidad en algunos cortes.
+Las transiciones dentro de las corridas de 100.000 confirman la lectura (bajo: PIR $<$ 0,35; medio: 0,35--0,90; techo: PIR $>$ 0,90). PF1 0,010 pasa de bajo a medio en 16 corridas, permanece bajo en 3 y permanece en medio en 11; PF1 0,015 pasa de medio a techo en 8, permanece en medio en 1 y ya estaba en techo en 21; PF5 0,020 pasa de medio a techo en 18, ya estaba en techo en 9 y pasa de bajo a medio en 3; PF5 0,015 permanece bajo en 27, pasa a medio en 2 y alcanza el techo en 1. El PIR al paso 50.000 puede cambiar sustancialmente al extender la observación. Por ejemplo, en PF1 0,015, 29 de 30 corridas superan 0,99 al paso 100.000. En PF5 0,025 también se consolida el techo, mientras que en PF5 0,015 predomina el bajo cumplimiento durante el horizonte observado.
 
 El horizonte también modifica la lectura de H2. A 50.000 ticks, el techo de PF1 empieza en 0,020 y el de PF5 en 0,025; a 100.000, PF5 0,020 alcanza 0,950 (90\,\% de las corridas sobre 0,90), de modo que el umbral de PF5 se desplaza a 0,020 y la diferencia con PF1 se reduce. La hipótesis de un umbral mayor para la memoria larga se sostiene en el horizonte de 50.000, pero no en el de 100.000.
 
@@ -328,11 +290,11 @@ El puntaje de riesgo fiscal tiene una correlación global de $-0,913$ y parcial 
 \section{Síntesis y evaluación de hipótesis}
 \label{sec:res-sintesis}
 
-La Tabla~\ref{tab:hipotesis} evalúa las hipótesis y la observación exploratoria. H1 se apoya: el efecto de la estrategia depende de la cobertura y de la memoria, y el ranking se invierte. H2 se apoya a 50.000 ticks, pero no se sostiene a 100.000: PF5 0,020 alcanza 0,950 y el umbral se desplaza. H3 se reporta como observación exploratoria: no hay evidencia de coexistencia estable entre trampa baja y techo; las mezclas consistentes son de escape lento, pero con $N=30$ no se puede descartar una componente minoritaria. H4 se apoya: el colapso profundo se concentra en PF1 0,005 y, con memoria larga, la respuesta es una trampa de baja conformidad, no un colapso bajo 0,15. H5 se apoya: 50.000 ticks no es estacionario en las celdas de transición. H6 se apoya: los supuestos del ANOVA fallan y los tamaños de efecto son la evidencia principal.
+La Tabla~\ref{tab:hipotesis} evalúa las hipótesis. H1 se apoya: el efecto de la estrategia depende de la cobertura y de la memoria, y el ranking se invierte. H2 se apoya a 50.000 ticks, pero no se sostiene a 100.000: PF5 0,020 alcanza 0,950 y el umbral se desplaza. H4 se apoya: el colapso profundo se concentra en PF1 0,005 y, con memoria larga, la respuesta es una trampa de baja conformidad, no un colapso bajo 0,15. H5 se apoya: las trayectorias de las celdas de transición siguen cambiando después de 50.000 ticks. H6 se apoya: los supuestos del ANOVA fallan y los tamaños de efecto son la evidencia principal.
 
 \begin{table}[htbp]
   \centering
-  \caption{Evaluación de las hipótesis y de la observación exploratoria}
+  \caption{Evaluación de las hipótesis}
   \label{tab:hipotesis}
   \small
   \begin{tabular}{p{0.06\linewidth}p{0.58\linewidth}p{0.26\linewidth}}
@@ -341,7 +303,6 @@ La Tabla~\ref{tab:hipotesis} evalúa las hipótesis y la observación explorator
     \midrule
     H1 & El ranking riesgo/aleatoria se invierte entre PF1 y PF5 en cobertura baja; la separación es total en 0,005--0,015 y casi total en 0,020 (Cliff $-0,94$). & Apoyada \\
     H2 & La transición de PF5 está en 0,015--0,020 y la de PF1 en 0,010--0,015 a 50k. A 100k, PF5 0,020 alcanza 0,950 y el umbral se reduce. & Apoyada a 50k \\
-    H3 & Las mezclas consistentes son 0,867/0,998 (PF5 0,025, 50k) y 0,758/0,999 (PF5 0,020, 100k); la componente baja es conformidad parcial, no trampa. Con $N=30$ no se puede descartar una componente minoritaria. & Observación exploratoria \\
     H4 & Solo PF1 0,005 colapsa bajo 0,15; PF5 0,005--0,015 queda en 0,16--0,28. & Apoyada \\
     H5 & PF1 0,010 pasa de 0,304 a 0,576; PF5 0,020 de 0,537 a 0,950; PF5 0,015 permanece en 0,27. & Apoyada \\
     H6 & Shapiro $p=3,7\times10^{-32}$, Levene $p=2,75\times10^{-40}$, curtosis 19,96; los $F/p$ son descriptivos. & Apoyada \\
@@ -349,7 +310,7 @@ La Tabla~\ref{tab:hipotesis} evalúa las hipótesis y la observación explorator
   \end{tabular}
   \par\smallskip
   \footnotesize
-  \textit{Nota.} ``Apoyada'' indica que la evidencia es consistente con la hipótesis; ``apoyada a 50k'' indica que la dirección se cumple en ese horizonte pero no se sostiene al extenderlo. ``Observación exploratoria'' indica un patrón descriptivo que no se usa como prueba confirmatoria. Fuente: elaboración propia.
+  \textit{Nota.} ``Apoyada'' indica que la evidencia es consistente con la hipótesis; ``apoyada a 50k'' indica que la dirección se cumple en ese horizonte pero no se sostiene al extenderlo. Fuente: elaboración propia.
 \end{table}
 
-La síntesis sustantiva es que el experimento no respalda una biestabilidad estable entre trampa baja y techo. Respalda una trampa baja (PF5 $\leq 0,015$; PF1 0,005), una baja conformidad que todavía se mueve (PF1 0,010), una transición con escapes heterogéneos (PF5 0,020; PF1 0,015) y un techo (PF5 $\geq 0,025$; PF1 $\geq 0,020$), con una reversión del ranking de estrategias según PF y cobertura. La ``biestabilidad'' observada a un horizonte dado es, en estos datos, una mezcla transitoria entre conformidad parcial y total, o entre escape lento y techo. Estos resultados corresponden a la implementación descrita en la sección~\ref{sec:met-validacion}; los niveles absolutos deben leerse con las cautelas allí señaladas.
+En conjunto, la cobertura y la memoria social condicionan la reversión del ranking de estrategias. Para la selección por riesgo, a 50.000 ticks se observa bajo cumplimiento persistente (PF5 $\leq 0,015$; PF1 0,005), bajo cumplimiento que todavía cambia (PF1 0,010), transición a ritmos distintos entre corridas (PF5 0,020; PF1 0,015) y saturación cerca del techo (PF5 $\geq 0,025$; PF1 $\geq 0,020$). Estos resultados corresponden a la implementación descrita en la sección~\ref{sec:met-validacion}; los niveles absolutos deben leerse con las cautelas allí señaladas.

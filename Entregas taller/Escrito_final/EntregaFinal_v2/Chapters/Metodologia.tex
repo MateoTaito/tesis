@@ -196,16 +196,6 @@ La métrica principal es el PIR. Se reportan dos medidas: el valor final en el �
 
 El colapso se define como el primer tick de una racha de 21 muestras consecutivas (2.000 ticks) con PIR inferior a 0,15, sobre la grilla de 100 ticks. Si no ocurre, la corrida se censura al horizonte. La definición es conservadora: exige que el PIR se mantenga bajo durante 2.000 ticks y no reacciona a un bajón transitorio. Se reporta la fracción de corridas que colapsan, la mediana del tiempo de colapso y la mediana de Kaplan--Meier, que incorpora las corridas censuradas \parencite{kaplan1958}. Como el umbral de 0,15 deja fuera las trampas de PF5 (0,16--0,28), se reporta en paralelo la fracción con PIR inferior a 0,35 como medida descriptiva de baja conformidad. El umbral de 0,35 se eligió porque separa la trampa observada de la transición; no reemplaza la definición primaria.
 
-\subsection{Bimodalidad}
-\label{sec:met-bimodalidad}
-
-La bimodalidad se evalúa con dos herramientas. La prueba de dip de \textcite{hartigan1985} contrasta la hipótesis de unimodalidad; un valor $p$ pequeño indica que una sola moda no describe bien la distribución. El ajuste de mezclas gaussianas compara una y dos componentes con el criterio de información bayesiano \parencite{mclachlan2000, schwarz1978}:
-\begin{equation}
-  \mathrm{BIC} = -2\ln L + k\ln n,
-  \label{eq:bic}
-\end{equation}
-donde $k$ es el número de parámetros y $n$ el número de observaciones. Se reporta $\Delta\mathrm{BIC}=\mathrm{BIC}(1)-\mathrm{BIC}(2)$; un valor positivo favorece dos componentes. Siguiendo a \textcite{kass1995}, la magnitud se interpreta como evidencia descriptiva, no como una prueba formal. Los $p$ del dip se corrigen con Holm en las celdas de baja cobertura \parencite{holm1979}. Se marcan como artefactos las celdas con mediana superior a 0,95 y rango menor a 0,03, y las celdas con mediana superior a 0,90, rango menor a 0,10 y una componente minoritaria inferior al 10\,\%. Este análisis se trata como exploratorio: con $N=30$ no se puede distinguir una mezcla sutil de una cola de escape, de modo que no se usa como prueba confirmatoria de biestabilidad.
-
 \subsection{Contrastes y tamaños de efecto}
 \label{sec:met-contrastes}
 
@@ -214,7 +204,7 @@ Para comparar estrategias se reporta la diferencia de medias, el estadístico de
   \delta = \frac{2U}{n_1 n_2}-1,
   \label{eq:cliff}
 \end{equation}
-donde $U$ es el número de pares en los que una corrida de un grupo supera a una del otro, con empates contados como 0,5 \parencite{cliff1993}. $\delta=+1$ indica separación total a favor del primer grupo; $\delta=-1$, separación total en contra. Se acompañan los contrastes de Welch y Mann--Whitney como descripciones, no como inferencia poblacional, porque las varianzas son desiguales y las distribuciones pueden ser bimodales. Se privilegian los tamaños de efecto y los intervalos sobre los valores $p$, en línea con la crítica a la inferencia basada solo en significancia \parencite{cumming2014}. Los $p$ de los contrastes por celda se corrigen con Benjamini--Hochberg \parencite{benjamini1995}.
+donde $U$ es el número de pares en los que una corrida de un grupo supera a una del otro, con empates contados como 0,5 \parencite{cliff1993}. $\delta=+1$ indica separación total a favor del primer grupo; $\delta=-1$, separación total en contra. Los contrastes de Welch y Mann--Whitney se reportan como descripciones de las diferencias entre corridas de una grilla experimental fija. Dadas las diferencias de dispersión y de forma entre las distribuciones, se privilegian los tamaños de efecto y los intervalos sobre los valores $p$, en línea con la crítica a la inferencia basada solo en significancia \parencite{cumming2014}. Los $p$ de los contrastes por celda se corrigen con Benjamini--Hochberg \parencite{benjamini1995}.
 
 \subsection{ANOVA descriptiva}
 \label{sec:met-anova}
@@ -229,9 +219,9 @@ Se calculan correlaciones de Spearman globales, parciales controlando la tasa de
 \section{Protocolo de análisis}
 \label{sec:met-protocolo}
 
-El análisis se organizó en seis pasos. Primero, verificación de integridad: número de corridas por celda, duplicados, valores faltantes, rango del PIR y constancia de los parámetros fijos. Segundo, estimación de la curva de fase con el valor final y la ventana. Tercero, detección de colapso y análisis de supervivencia. Cuarto, evaluación exploratoria de bimodalidad con dip y GMM. Quinto, contrastes por celda y ANOVA descriptiva. Sexto, correlaciones y diagnóstico de endogeneidad.
+El análisis que se presenta se organiza en cinco pasos. Primero, verificación de integridad: número de corridas por celda, duplicados, valores faltantes, rango del PIR y constancia de los parámetros fijos. Segundo, estimación de la curva de fase con el valor final y la ventana. Tercero, detección de colapso y análisis de supervivencia. Cuarto, contrastes por celda y ANOVA descriptiva. Quinto, correlaciones y diagnóstico de endogeneidad.
 
-El protocolo distingue entre resultados confirmatorios y exploratorios. Las reglas de colapso y la extensión a 100.000 ticks se fijaron en el diseño del experimento, antes del análisis definitivo. La bimodalidad (H3) se reporta como observación exploratoria, no como prueba confirmatoria. Los 44 chequeos de integridad (número de corridas por celda, duplicados, valores faltantes, rango del PIR y constancia de los parámetros fijos) pasaron sin fallos. Los controles N=5 con series cada 100 ticks se usaron para verificar que el valor final de aleatoria y nivel de ingreso es representativo de la ventana; la diferencia máxima de medias fue 0,0102. Las comparaciones por celda y los tamaños de efecto se reportan en el Apéndice~\ref{app:tablas}, incluidas las celdas nulas o incómodas. No se extiende el número de réplicas después de ver los resultados sin declararlo. Los $p$ se acompañan siempre de tamaños de efecto y de la distribución completa.
+Las reglas de colapso y la extensión a 100.000 ticks se fijaron en el diseño del experimento, antes del análisis definitivo. Los 44 chequeos de integridad (número de corridas por celda, duplicados, valores faltantes, rango del PIR y constancia de los parámetros fijos) pasaron sin fallos. Los controles N=5 con series cada 100 ticks se usaron para verificar que el valor final de aleatoria y nivel de ingreso es representativo de la ventana; la diferencia máxima de medias fue 0,0102. Las comparaciones por celda y los tamaños de efecto se reportan en el Apéndice~\ref{app:tablas}, incluidas las celdas nulas o incómodas. No se extiende el número de réplicas después de ver los resultados sin declararlo. Los $p$ se acompañan siempre de tamaños de efecto y de la distribución completa.
 
 \section{Calibración a Chile}
 \label{sec:met-calibracion}

@@ -15,7 +15,7 @@ La pregunta tiene dos partes. La primera es descriptiva: identificar los regíme
 \section{Hipótesis}
 \label{sec:hipotesis}
 
-Las hipótesis se derivan de la teoría y de la evidencia revisada. El diseño experimental y las reglas de decisión se fijaron antes del análisis definitivo; el análisis reporta tanto los resultados que las apoyan como los que las refutan. Las hipótesis H1, H2, H4, H5 y H6 se evalúan como confirmatorias; H3 se reporta como observación exploratoria.
+Las hipótesis se derivan de la teoría y de la evidencia revisada. El diseño experimental y las reglas de decisión se fijaron antes del análisis definitivo; el análisis reporta tanto los resultados que las apoyan como los que las refutan. Se conserva la numeración previa de las cinco hipótesis evaluadas: H1, H2, H4, H5 y H6.
 
 \subsection{Hipótesis principal}
 \label{sec:h1}
@@ -38,11 +38,6 @@ La hipótesis se apoya en dos mecanismos. Primero, la focalización concentra la
 
 \textbf{H6.} Los supuestos del ANOVA clásico ---normalidad y homocedasticidad--- no se cumplen en este experimento. Por tanto, los valores $F$ y $p$ deben reportarse como descripciones del tamaño de la señal, no como inferencia poblacional; la evidencia principal debe basarse en tamaños de efecto y contrastes por celda.
 
-\subsection{Observación exploratoria (H3)}
-\label{sec:h3-exploratoria}
-
-\textbf{H3 (exploratoria).} La bimodalidad que aparece en algunos cortes transversales no parece corresponder a una coexistencia estable de trampa baja y techo. Cuando aparece, la componente ``baja'' de la mezcla se ubica en niveles de conformidad parcial, no en la trampa baja, o desaparece al extender el horizonte. Esta observación es exploratoria: con $N=30$ y los horizontes disponibles no se puede distinguir una mezcla sutil de una cola de escape, de modo que no se usa como prueba confirmatoria de biestabilidad y se deja como línea futura.
-
 \section{Objetivos}
 \label{sec:objetivos}
 
@@ -57,7 +52,7 @@ Caracterizar la interacción entre cobertura de fiscalización, estrategia de se
 \begin{enumerate}
   \item Implementar y documentar el modelo de \textcite{canessa2025} en su versión con libros vivos, fijando la memoria institucional en su valor base para aislar la interacción entre cobertura, selección y memoria social.
   \item Ejecutar un diseño factorial que combine ocho niveles de cobertura, tres estrategias de selección y dos horizontes de memoria social, con réplicas suficientes para estimar la variabilidad entre corridas.
-  \item Analizar las salidas en términos de nivel, distribución, persistencia y colapso, distinguiendo entre trampa, transición y techo, y entre biestabilidad estable y mezcla transitoria.
+  \item Caracterizar el nivel, la distribución, la persistencia y el colapso del cumplimiento en los horizontes simulados, distinguiendo entre bajo cumplimiento persistente, transición y saturación.
   \item Evaluar las hipótesis y derivar implicancias de política, declarando los límites de validez del modelo y las condiciones bajo las cuales sus conclusiones podrían extenderse.
 \end{enumerate}
 
@@ -83,7 +78,6 @@ La variable dependiente principal es el porcentaje medio de ingreso reportado (P
 Como variables secundarias se registran:
 \begin{itemize}
   \item \textbf{Colapso}: primer tick con PIR inferior a 0,15 durante 21 muestras consecutivas (2.000 ticks). Si no ocurre, la corrida se censura al horizonte.
-  \item \textbf{Bimodalidad}: ajuste de mezclas gaussianas de una y dos componentes, comparado con el criterio de información bayesiano, y prueba de unimodalidad de Hartigan.
   \item \textbf{Prevalencia de señales}: fracción de contribuyentes con al menos una detección de fraude en su historial vigente. No es la fracción de contribuyentes auditados alguna vez.
   \item \textbf{Aversión al riesgo} (PRA): media de \textit{risk-aversion} al final de la corrida.
   \item \textbf{Detección}: detecciones acumuladas desde el tick 25.000, normalizadas por 500 contribuyentes y por el horizonte en miles de ticks. Es un índice comparativo, no una tasa anual de detección.
@@ -109,7 +103,6 @@ La Tabla~\ref{tab:variables} resume la operacionalización. Los parámetros del 
     PIR final & media de \textit{pct-income-report} en el último tick & Dependiente \\
     PIR ventana & media entre 30k--50k o 80k--100k & Dependiente \\
     Colapso & PIR $<$ 0,15 durante 2.000 ticks & Dependiente \\
-    Bimodalidad & GMM 1 vs.\ 2 componentes; prueba de dip & Dependiente \\
     Prevalencia de señales & fracción con detección vigente & Secundaria \\
     Aversión al riesgo & media de \textit{risk-aversion} & Secundaria \\
     \bottomrule
