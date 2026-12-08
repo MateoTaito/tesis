@@ -40,6 +40,7 @@ La presentación prioriza la comparación de estrategias y los tres regímenes; 
 5. **Gráficos:** se eliminan las líneas de umbral 0,15/0,90, la línea horizontal 0,5 del KM y la vertical 30k en las trayectorias. No se dibujan corridas individuales, salvo la lámina explicativa de las 30 corridas de PF5 0.020. Las figuras del deck son variantes de las canónicas (sección 14.1): fase con líneas continuas, trayectorias media+IQR, trayectorias 100k, colapso 0,35, horizonte solo panel (b) y correlaciones recortadas con eje X completo.
 6. **Inferencia:** los F/p del ANOVA son descriptivos; la evidencia son tamaños de efecto, Cliff’s δ, contrastes por celda y transiciones. Las correlaciones son descriptivas, no causales. No se extrapola a Chile.
 7. **Lo que no se declara:** biestabilidad estable, bimodalidad robusta, causalidad de las correlaciones, generalización poblacional ni superioridad universal de strategic.
+8. **Hallazgos 5 y 6 (ANOVA y correlaciones/Simpson):** quedan en **work in progress** en el deck, detrás de una portada WIP. El contenido no se presenta hasta revisar los cambios pendientes; el análisis completo sigue en las secciones 10–11.
 
 ---
 
