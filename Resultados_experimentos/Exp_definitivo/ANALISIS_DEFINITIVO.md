@@ -5,6 +5,7 @@
 **Datos:** `server_runs/data/slim/` (submuestreo cada 100 ticks; finales para random/income).
 **Script reproducible:** `Resultados_experimentos/Exp_definitivo/analizar_definitivo.py`.
 **Fecha del análisis:** 30 de noviembre de 2026.
+**Actualizado:** 8 de diciembre de 2026 (decisiones de presentación del deck).
 
 > Este informe respeta el análisis pre-registrado. Las decisiones ambiguas se resolvieron de la forma más conservadora y se documentan en la sección de métodos y caveats. No se re-ejecutó NetLogo ni se modificó ningún `.nlogo`, XML o dato.
 
@@ -14,19 +15,31 @@
 
 1. **La interacción estrategia × memoria social es cualitativa, no un ajuste fino.** Con PF1 (memoria corta), la estrategia estratégica es la mejor en **todas** las tasas: a 0.015 pasa de 0.170 (aleatoria) a 0.929 (estratégica), y a 0.020 de 0.218 a 0.995 (50k). Con PF5 (memoria larga), la estratégica es **la peor** en cobertura baja: a 0.010 rinde 0.216 frente a 0.861 de la aleatoria (diferencia −0.645; Cliff's δ = −1.00); a 0.015, 0.276 frente a 0.958 (−0.682). La ventaja se invierte alrededor de 0.025–0.030.
 
-2. **La zona crítica de PF5 se confirma en 0.015–0.020, pero no como biestabilidad estable.** A 50k, PF5 en 0.015 está en una trampa baja (media 0.276; 96.7% de los runs con PIR < 0.35). En 0.020 la media es 0.537 y la distribución es un **continuo amplio** (0.258–0.986), no una bimodalidad limpia: el GMM de 1 componente tiene mejor BIC (ΔBIC = −3.2) y el dip test no rechaza (p = 0.93). A 100k, 0.020 sube a 0.950 y aparece una mezcla 20/80 entre una componente lenta (0.758) y el techo (0.999); es una mezcla de **tiempos de escape**, no de trampa baja vs. techo.
+2. **La zona crítica de PF5 se confirma en 0.015–0.020, pero no como biestabilidad estable.** A 50k, PF5 en 0.015 está en una trampa baja (media 0.276; 96.7% de los runs con PIR < 0.35). En 0.020 la media es 0.537 en el batch de 50k y la distribución es un **continuo amplio** (0.258–0.986), no una bimodalidad limpia: el GMM de 1 componente tiene mejor BIC (ΔBIC = −3.2) y el dip test no rechaza (p = 0.93). En el batch de 100k, la media pareada sube 0.685→0.950 y aparece una mezcla 20/80 entre una componente lenta (0.758) y el techo (0.999); es una mezcla de **tiempos de escape**, no de trampa baja vs. techo. El corte independiente de 50k daba 0.537.
 
-3. **PF1 está desplazado a coberturas más bajas y su bimodalidad también es transitoria.** A 50k, PF1 en 0.015 se separa en 0.839 (44%) y 0.998 (56%) (ΔBIC = +103), pero el dip test es borderline (p = 0.040) y no sobrevive Holm (p = 0.279). A 100k, 97% de los runs están en el techo. En 0.010, PF1 sigue subiendo de 0.304 (50k) a 0.576 (100k); los 30 runs se mueven más de 0.05 entre 50k y 100k.
+3. **PF1 está desplazado a coberturas más bajas y su mezcla también es transitoria.** A 50k, PF1 en 0.015 se separa en 0.839 (44%) y 0.998 (56%) (ΔBIC = +103), pero el dip test es borderline (p = 0.040) y no sobrevive Holm (p = 0.279). A 100k, 97% de los runs están en el techo. En 0.010, PF1 sigue subiendo: 0.324→0.576 en el batch pareado de 100k (el corte independiente de 50k daba 0.304); los 30 runs se mueven más de 0.05 entre 50k y 100k.
 
 4. **El colapso pre-registrado (PIR < 0.15 sostenido 2.000 ticks) solo identifica PF1 en 0.005.** Colapsan 24/30 runs a 50k (80%; mediana 23.150 ticks; KM 23.800) y 29/30 a 100k (96.7%; mediana 21.900; KM 22.000). Ninguna otra celda estratégica colapsa con esa definición. La trampa de PF5 en 0.005–0.015 queda en PIR 0.16–0.28, **por encima del umbral**, y debe reportarse como “baja conformidad”, no como colapso.
 
 5. **Random es determinista en todas las celdas** (DE ≤ 0.015; en la mayoría ≤ 0.01), y su ranking también depende de PF: con PF5 y cobertura baja es mucho mejor que la estratégica; con PF1 es peor que la estratégica. Income-level queda intermedio en PF5 y es el peor en cobertura alta (0.780 en 0.040, frente a 0.998 de strategic/random).
 
-6. **La heterocedasticidad y la bimodalidad invalidan la inferencia clásica.** El ANOVA de dos vías da η² = 0.814 (rate), 0.041 (PF) y 0.115 (interacción) a 50k, pero los residuos tienen curtosis 19.96, Shapiro p < 1e-31 y Levene p = 2.7e-40 (razón de DE máxima/mínima = 128). Los F/p son descriptivos; los tamaños de efecto y los contrastes por celda son la evidencia principal. La interacción es más grande que el efecto principal de PF.
+6. **La heterocedasticidad y la no normalidad invalidan la inferencia clásica.** El ANOVA de dos vías da η² = 0.814 (rate), 0.041 (PF) y 0.115 (interacción) a 50k, pero los residuos tienen curtosis 19.96, Shapiro p < 1e-31 y Levene p = 2.7e-40 (razón de DE máxima/mínima = 128). Los F/p son descriptivos; los tamaños de efecto y los contrastes por celda son la evidencia principal. La interacción es más grande que el efecto principal de PF.
 
 7. **Las correlaciones globales son engañosas (paradoja de Simpson).** PIR vs. tasa de detección: ρ = +0.726 global, pero −0.186 controlando tasa y negativa en casi todas las tasas altas. PIR vs. cobertura de señales: ρ = +0.204 global, pero −0.570 en PF1 y +0.880 en PF5. PIR(10k) vs. PIR final: ρ = +0.839 global, +0.324 controlando tasa; el “lock-in temprano” es fuerte solo en celdas ya comprometidas, no en la transición.
 
-8. **Conclusión sustantiva:** el experimento no respalda una biestabilidad estable entre trampa baja y techo. Respalda una **trampa baja** (PF5 ≤ 0.015; PF1 0.005–0.010), una **transición con escapes heterogéneos** (PF5 0.020; PF1 0.015) y un **techo** (PF5 ≥ 0.025; PF1 ≥ 0.020), con una reversión del ranking de estrategias según PF y cobertura. La “biestabilidad” observada a un horizonte dado es, en estos datos, una mezcla transitoria entre conformidad parcial y total, o entre escape lento y techo.
+8. **Conclusión sustantiva:** el experimento no respalda una biestabilidad estable entre trampa baja y techo. Respalda una **trampa baja** (PF5 ≤ 0.015; PF1 0.005–0.010), una **transición con escapes heterogéneos** (PF5 0.020; PF1 0.015) y un **techo** (PF5 ≥ 0.025; PF1 ≥ 0.020), con una reversión del ranking de estrategias según PF y cobertura. La aparente “biestabilidad” observada a un horizonte dado es, en estos datos, una mezcla transitoria entre conformidad parcial y total, o entre escape lento y techo. No se declara bimodalidad.
+
+### 1.1 Decisiones de presentación (deck)
+
+La presentación prioriza la comparación de estrategias y los tres regímenes; no todos los análisis del informe se presentan como hallazgos. Las decisiones son:
+
+1. **Hallazgo principal:** reversión cualitativa del ranking strategic vs. random según PF y cobertura. “Trampa”, “transición” y “techo” son una descripción de regímenes, no dos equilibrios estables.
+2. **Bimodalidad (H3):** se mantiene como **análisis exploratorio**, no como hallazgo. El deck conserva GMM/BIC como detalle exploratorio y **no muestra las láminas de dip/Holm**; no se declara bimodalidad. El análisis completo queda en la sección 7 y en la tesis. Razón: N=30, 10 comparaciones, 5 tasas a 100k; el diseño no tiene potencia para una conclusión de mezcla.
+3. **Colapso:** se mantiene **0,15** como colapso profundo pre-registrado. **0,35** se reporta como baja conformidad, no como colapso. El deck muestra una sensibilidad a 0,35: con ese umbral, una celda que termina en techo (PF1 0.015) “colapsa” por un dip temprano (8/30 a 50k; 11/30 a 100k; mediana ~5.000 ticks), así que el primer cruce no distingue trampa de dip. Si se usa 0,35, exigir estado final <0,35 o no recuperación.
+4. **Estadísticos de las tarjetas:** se priorizan mediana/IQR, composición de estados, P(techo) y persistencia; no se usan medias de celdas elegidas a mano como resumen del régimen. La comparación 50k→100k usa solo las corridas de 100k (pareadas); no se mezclan los batches independientes de 50k y 100k.
+5. **Gráficos:** se eliminan las líneas de umbral 0,15/0,90, la línea horizontal 0,5 del KM y la vertical 30k en las trayectorias. No se dibujan corridas individuales, salvo la lámina explicativa de las 30 corridas de PF5 0.020. Las figuras del deck son variantes de las canónicas (sección 14.1): fase con líneas continuas, trayectorias media+IQR, trayectorias 100k, colapso 0,35, horizonte solo panel (b) y correlaciones recortadas con eje X completo.
+6. **Inferencia:** los F/p del ANOVA son descriptivos; la evidencia son tamaños de efecto, Cliff’s δ, contrastes por celda y transiciones. Las correlaciones son descriptivas, no causales. No se extrapola a Chile.
+7. **Lo que no se declara:** biestabilidad estable, bimodalidad robusta, causalidad de las correlaciones, generalización poblacional ni superioridad universal de strategic.
 
 ---
 
@@ -119,7 +132,7 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 - **PF1:** la estratégica domina a la aleatoria en todo el rango. La brecha es máxima en 0.015–0.020 (+0.759 y +0.777) y se mantiene enorme hasta 0.040 (+0.581). Random PF1 no alcanza el techo ni siquiera en 0.040 (0.417); income-level PF1 es aún menor (0.447 en 0.040).
 - **PF5:** el orden se invierte. En 0.005–0.020, random > income > strategic; la estratégica está 0.44–0.68 por debajo de random. En 0.025 la diferencia se reduce a −0.017 (no sustantiva), y desde 0.030 strategic ≈ random > income.
 - **Cruce PF1/PF5 dentro de strategic:** en 0.005, PF5 (0.189) > PF1 (0.135); en 0.010 ya se cruzan (PF1 0.304 > PF5 0.216); en 0.015–0.020 PF1 está en techo y PF5 en trampa/transición. El mínimo de PF1 está en 0.005 (0.135); el de PF5 en 0.005–0.010 (0.189–0.216).
-- **Techo:** strategic PF5 lo alcanza en 0.025 (0.976; 93.3% de runs > 0.90), no en 0.020 (0.537; 10% > 0.90). Strategic PF1 lo alcanza en 0.020 (0.995; 100%), con 0.015 aún bimodal (73.3% > 0.90). Random PF5 lo alcanza en 0.020 (0.981), random PF1 no lo alcanza en el rango estudiado.
+- **Techo:** strategic PF5 lo alcanza en 0.025 (0.976; 93.3% de runs > 0.90), no en 0.020 (0.537; 10% > 0.90). Strategic PF1 lo alcanza en 0.020 (0.995; 100%), con 0.015 aún en transición (73.3% > 0.90; mezcla sugestiva, no confirmada). Random PF5 lo alcanza en 0.020 (0.981), random PF1 no lo alcanza en el rango estudiado.
 - **100k:** PF1 0.010 sube a 0.576 pero sigue lejos del techo; PF5 0.015 sigue en 0.267 (trampa); PF5 0.020 salta a 0.950 (90% > 0.90). El umbral efectivo de PF5 se angosta entre 0.015 y 0.020 al pasar de 50k a 100k.
 
 **Tabla 4.3. PIR a 10.000 vs 50.000 ticks (strategic, medias).** Muestra por qué el “umbral 0.04” a 10k era transitorio.
@@ -180,16 +193,57 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 
 - El colapso < 0.15 es un fenómeno de **PF1 con cobertura mínima (0.005)**. A 50k colapsan 24/30 (80%); a 100k 29/30 (96.7%). Los tiempos son relativamente tempranos: mediana ~22.000–23.000 ticks, con cola hasta 41.200 (50k) y 50.800 (100k).
 - **Ninguna celda PF5 colapsa con esta definición**, aunque varias están en evasión casi total. PF5 0.005 tiene PIR 0.166–0.189 y PF5 0.010 0.186–0.216; PF5 0.015 0.267–0.276. Son **trampas bajas**, no colapsos < 0.15. Reportar solo el colapso < 0.15 subestimaría el fracaso de PF5.
-- **Fracción de “baja conformidad” (PIR < 0.35)** a 50k: strategic PF1 0.005 = 1.00; PF5 0.005 = 1.00; PF5 0.010 = 1.00; PF5 0.015 = 0.967; PF1 0.010 = 0.767; PF5 0.020 = 0.133. A 100k: PF1 0.005 = 1.00; PF5 0.005/0.010 = 1.00; PF5 0.015 = 0.900; PF1 0.010 = 0.100. Esta métrica captura la trampa que el umbral 0.15 deja afuera.
-- La definición pre-registrada se mantiene como primaria; la fracción < 0.35 es **descriptiva** y no reemplaza el colapso.
+- **Fracción final de “baja conformidad” (PIR final < 0.35)** a 50k: strategic PF1 0.005 = 1.00; PF5 0.005 = 1.00; PF5 0.010 = 1.00; PF5 0.015 = 0.967; PF1 0.010 = 0.767; PF5 0.020 = 0.133. A 100k: PF1 0.005 = 1.00; PF5 0.005/0.010 = 1.00; PF5 0.015 = 0.900; PF1 0.010 = 0.100. Esta métrica captura la trampa que el umbral 0.15 deja afuera.
+- La definición pre-registrada se mantiene como primaria; la fracción final < 0.35 es **descriptiva** y no reemplaza el colapso. La sensibilidad al umbral 0.35 se documenta en 6.1–6.2.
+
+### 6.1 Qué cuenta como colapso y dónde poner el umbral
+
+El umbral no es una constante del modelo: es una decisión sustantiva. El 0,15 pre-registrado busca **colapso profundo** (casi evasión total) y solo identifica PF1 0.005. El 0,35 coincide con la frontera superior de la banda baja usada en las tablas de estados; si se aplica el mismo detector de primer cruce sostenido, etiqueta como “colapso” a celdas que después se recuperan.
+
+La diferencia clave es **primer cruce vs. estado final**. El detector busca el primer tick con 21 muestras consecutivas por debajo del umbral. Una celda puede cruzar 0,35 al inicio —el PIR arranca en 0,5 y puede caer— y luego subir al techo. Por eso “0,35 sostenido” no es equivalente a “baja conformidad final”.
+
+Recomendación:
+
+- **0,15:** colapso profundo; definición primaria pre-registrada.
+- **0,35:** baja conformidad; reportar como estado, no como colapso.
+- Si se usa 0,35 como umbral de fallo, exigir **PIR < 0,35 al final** (o no recuperación después del cruce), no solo el primer cruce.
+
+### 6.2 Sensibilidad: el mismo detector con umbral 0,35
+
+![Colapso con umbral 0.35](fig5_colapso_035.png)
+
+**Tabla 6.2. Colapso con umbral 0.35 (PIR < 0.35 sostenido 2.000 ticks; strategic, N=30).** Se muestran las celdas que ilustran la diferencia; el resto está en la figura.
+
+| Horizonte | Celda | Eventos | Fracción | Mediana (ticks) | Estado final (PIR) |
+|---|---:|---:|---:|---:|---|
+| 50k | PF1 0.015 | 8/30 | 0.267 | 5.300 | 0.929; 0/30 final <0.35 (techo) |
+| 50k | PF5 0.015 | 29/30 | 0.967 | 9.100 | 0.276; 96.7% final <0.35 (trampa) |
+| 50k | PF1 0.010 | 30/30 | 1.000 | 3.100 | 0.304; 76.7% final <0.35 (transición/bajo) |
+| 50k | PF5 0.020 | 10/30 | 0.333 | 17.350 | 0.537; 13.3% final <0.35 (transición) |
+| 100k | PF1 0.015 | 11/30 | 0.367 | 5.200 | 0.992; 0/30 final <0.35 (techo) |
+| 100k | PF5 0.015 | 30/30 | 1.000 | 8.650 | 0.267; 90% final <0.35 (trampa) |
+| 100k | PF1 0.010 | 30/30 | 1.000 | 2.900 | 0.576; 10% final <0.35 (transición) |
+| 100k | PF5 0.020 | 4/30 | 0.133 | 16.600 | 0.950; 3/30 en el medio, 27/30 >0.90 |
+
+**Lectura.**
+
+- Con 0,35, casi todas las celdas de baja cobertura cruzan en los **primeros 10.000 ticks** (medianas 2.900–17.350), mucho antes que el colapso profundo a 0,15 (medianas 21.900–23.200). El evento es un dip temprano, no una trampa.
+- **PF1 0.015** es el caso crítico: 8/30 a 50k y 11/30 a 100k “colapsan” a 0,35, con mediana ~5.000 ticks, pero **0/30 terminan bajo 0,35** y 29/30 terminan sobre 0,90 a 100k. Es un falso positivo del primer cruce.
+- **PF1 0.010** también cruza 30/30, con mediana ~3.000, pero a 100k solo 10% queda bajo 0,35: es una transición, no una trampa.
+- **PF5 0.015** sí es una trampa: 29/30 y 30/30 cruzan, y 96.7%/90% siguen bajo 0,35 al final.
+- **PF5 0.020** cruza 10/30 a 50k y 4/30 a 100k; es una transición con escapes, no un colapso.
+
+**Decisión de presentación:** el deck muestra esta sensibilidad como advertencia metodológica (láminas 15–16) y mantiene 0,15 como colapso primario; 0,35 se reporta como baja conformidad. La figura de sensibilidad (`fig5_colapso_035.png`) usa PF1 0.015 en los paneles (b)/(c) justamente porque es el falso positivo más claro.
 
 ---
 
 ## 7. Bimodalidad
 
+> **Estado en la presentación (deck):** la bimodalidad se trata como **análisis exploratorio (H3)**. El deck conserva GMM/BIC como detalle, omite las láminas de dip/Holm y **no declara bimodalidad**. Esta sección conserva el análisis completo para trazabilidad; la conclusión de presentación es “no se declara; queda como brecha”.
+
 ![GMM](fig6_gmm_criticas.png)
 
-**Tabla 7.1. Celdas críticas (strategic).** dip p bruto y Holm (m=10, rate ≤ 0.025); ΔBIC positivo favorece 2 componentes; μ y w son las medias y pesos GMM ordenados.
+**Tabla 7.1. Celdas críticas (strategic; lectura exploratoria).** dip p bruto y Holm (m=10, rate ≤ 0.025); ΔBIC positivo favorece 2 componentes; μ y w son las medias y pesos GMM ordenados.
 
 | Horizonte | rate | PF | Media (DE) | dip p | Holm p | ΔBIC | μ baja / alta | w baja / alta | Lectura |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -208,12 +262,18 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 
 **Lectura honesta.**
 
-- **Bimodalidad estadísticamente consistente** (dip Holm + ΔBIC > 10 + separación > 1.2): solo **PF5 0.025 a 50k** (0.867/0.998; 17/83) y **PF5 0.020 a 100k** (0.758/0.999; 20/80). En ambos casos la componente “baja” es **conformidad parcial**, no la trampa baja de ~0.25. Son mezclas de tiempos de escape.
+- **Si se aplican todos los filtros** (dip Holm + ΔBIC > 10 + separación > 1.2), solo **PF5 0.025 a 50k** (0.867/0.998; 17/83) y **PF5 0.020 a 100k** (0.758/0.999; 20/80) pasan. En ambos casos la componente “baja” es **conformidad parcial**, no la trampa baja de ~0.25. Son mezclas de tiempos de escape. **No se declara bimodalidad robusta** con N=30 (ver 1.1).
 - **PF5 0.020 a 50k no es bimodal.** El GMM de 2 componentes prefiere 1 (ΔBIC = −3.2) y el dip p = 0.93. La distribución es un continuo 0.258–0.986 con 3 valores altos aislados (0.945, 0.966, 0.986). El GMM 2 que se obtiene (0.427/0.738) parte el continuo, no separa trampa vs techo. Esto **no reproduce** el GMM 0.45/0.90 reportado previamente.
 - **PF1 0.015 a 50k** tiene GMM 2 fuerte (0.839/0.998; ΔBIC +103), pero dip p = 0.040 y Holm = 0.279. La evidencia es **sugestiva, no concluyente** con N=30.
 - **El umbral 0.90 es descriptivo y no coincide con la separación GMM.** En PF1 0.015, 73.3% de los runs superan 0.90, pero el GMM asigna 44% a la componente baja centrada en 0.839, que incluye valores 0.919–0.962. Por eso la tabla 4.1 dice “73.3% >0.90” y la tabla 7.1 dice “44/56”: no son contradictorios, miden particiones distintas.
 - **Los rechazos del dip en celdas techo son artefactos.** Ejemplos: PF1 0.030 (rango 0.995–0.999; dip p < 1e−15; ΔBIC −10.2), PF5 0.030 (rango 0.992–1.000; dip p < 1e−15; ΔBIC −3.7), PF1 0.025 (rango 0.993–0.999). El dip es sensible a micro-gaps de una variable acotada; no debe leerse como bimodalidad sustantiva. PF1 0.020 es un caso intermedio: dip rechaza, pero 29/30 están en 0.993–0.999 y un solo run en 0.945; la componente minoritaria pesa 3%.
 - **No hay evidencia de coexistencia estable trampa baja ↔ techo.** La celda que más se acerca es PF5 0.015 a 100k: 27/30 en trampa baja, 2 en estado medio, 1 escape al techo. Es una trampa con escape raro, no una bimodalidad 50/50.
+
+### 7.1 La distribución completa de PF5 0.020 a 50k
+
+![30 corridas PF5 0.020](fig_pf5_0020_50k_runs.png)
+
+**30 corridas de PF5 0.020.** Cada línea es una corrida; el punto final se colorea por estado (bajo <0.35, medio 0.35–0.90, techo >0.90). Línea gruesa = mediana; punteada = media; banda = IQR. La media 0.537 queda por encima de la mediana 0.492 porque 3 corridas terminan sobre 0.90; 4 quedan bajo 0.35. La celda es un continuo: el 0.537 no describe a un run típico. Es la figura usada en el deck (lámina 11).
 
 ![Distribuciones](fig4_distribuciones_anova.png)
 
@@ -225,7 +285,7 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 
 **Tabla 8.1. Mismas celdas strategic (50k y 100k son corridas independientes; N=30).**
 
-| rate | PF | PIR 50k | PIR 100k | Techo 50k | Techo 100k | Transición dentro de 100k (50k→100k) |
+| rate | PF | PIR 50k (batch 50k) | PIR 100k (batch 100k) | Techo 50k | Techo 100k | Transición dentro de 100k (50k→100k) |
 |---:|---:|---:|---:|---:|---:|---|
 | 0.005 | 1 | 0.135 | 0.110 | 0.000 | 0.000 | 30 bajo→bajo |
 | 0.005 | 5 | 0.189 | 0.166 | 0.000 | 0.000 | 30 bajo→bajo |
@@ -238,6 +298,8 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 | 0.025 | 1 | 0.998 | 0.998 | 1.000 | 1.000 | 30 techo→techo |
 | 0.025 | 5 | 0.976 | 0.999 | 0.933 | 1.000 | 30 techo→techo |
 
+> **No restar las dos primeras columnas:** `PIR 50k` viene del batch independiente de 50k y `PIR 100k` del batch de 100k. La columna de transición usa el tick 50k del propio batch de 100k; es la única comparación pareada. Los valores pareados del batch de 100k son 0.324→0.576 (PF1 0.010), 0.257→0.267 (PF5 0.015) y 0.685→0.950 (PF5 0.020).
+
 **Movimiento (dentro de las corridas de 100k):**
 
 | rate | PF | \|ΔPIR\| 0–50k | \|ΔPIR\| 50–100k | Fracción con \|Δ\| > 0.05 | DE intra 80–100k (mediana) |
@@ -248,15 +310,19 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 | 0.020 | 5 | 0.253 | 0.266 | 0.83 | 0.0004 |
 | 0.025 | 5 | 0.496 | 0.001 | 0.00 | 0.0000 |
 
+![Trayectorias 100k](fig3_trayectorias_100k.png)
+
+**Trayectorias strategic a 100k.** (cinco tasas conflictivas), media de 30 corridas e IQR por tasa. Es la figura usada en el deck (lámina 10); complementa la comparación pareada de `fig7_50k_vs_100k.png`, no la reemplaza.
+
 **Interpretación.**
 
-- **PF5 0.020 sigue moviéndose:** 25/30 runs (83%) cambian más de 0.05 entre 50k y 100k; 18 pasan de “medio” a techo, 9 ya estaban en techo y 3 pasan de bajo a medio. La media sube 0.537→0.950. A 80k–100k la mayoría ya está estable (DE intra mediana 0.0004), pero 3 runs siguen en 0.41–0.72. Es una **convergencia lenta**, no una coexistencia estable.
-- **PF5 0.015 está atrapado:** 27/30 siguen bajo (<0.35), 2 pasan a medio, 1 escapa al techo (0.951). La media no cambia (0.276→0.267). Es la trampa baja más clara.
-- **PF1 0.010 sigue subiendo:** los 30 runs se mueven >0.05 entre 50k y 100k (media 0.304→0.576); 3 siguen bajo, 27 en medio, ninguno en techo. La DE intra 80–100k es 0.0395, la más alta de la tabla: el horizonte de 100k todavía no alcanza.
-- **PF1 0.015 converge:** 29/30 ya están en techo a 100k; la bimodalidad de 50k se resuelve hacia arriba.
+- **PF5 0.020 sigue moviéndose:** 25/30 runs (83%) cambian más de 0.05 entre 50k y 100k; 18 pasan de “medio” a techo, 9 ya estaban en techo y 3 pasan de bajo a medio. En el batch de 100k, la media pareada sube 0.685→0.950; el corte independiente de 50k daba 0.537. A 80k–100k la mayoría ya está estable (DE intra mediana 0.0004), pero 3 runs siguen en 0.41–0.72. Es una **convergencia lenta**, no una coexistencia estable.
+- **PF5 0.015 está atrapado:** 27/30 siguen bajo (<0.35), 2 pasan a medio, 1 escapa al techo (0.951). La media pareada del batch de 100k no cambia (0.257→0.267); el corte independiente de 50k daba 0.276. Es la trampa baja más clara.
+- **PF1 0.010 sigue subiendo:** los 30 runs se mueven >0.05 entre 50k y 100k (media pareada 0.324→0.576; el corte independiente de 50k daba 0.304); 3 siguen bajo, 27 en medio, ninguno en techo. La DE intra 80–100k es 0.0395, la más alta de la tabla: el horizonte de 100k todavía no alcanza.
+- **PF1 0.015 converge:** 29/30 ya están en techo a 100k; la aparente bimodalidad de 50k se resuelve hacia arriba.
 - **PF5 0.025 converge:** 93% en techo a 50k; 100% a 100k.
 
-**Conclusión:** la bimodalidad de 50k en PF1 0.015 y PF5 0.025 **no persiste** como tal a 100k: se resuelve en techo. La mezcla de PF5 0.020 a 100k persiste, pero es escape lento vs techo, no trampa vs techo. No hay evidencia de biestabilidad estable en el rango estudiado.
+**Conclusión:** la aparente bimodalidad de 50k en PF1 0.015 y PF5 0.025 **no persiste** como tal a 100k: se resuelve en techo. La mezcla de PF5 0.020 a 100k persiste, pero es escape lento vs techo, no trampa vs techo. No se declara bimodalidad y no hay evidencia de biestabilidad estable en el rango estudiado.
 
 ---
 
@@ -282,7 +348,7 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 
 **Lectura.**
 
-> **Advertencia inferencial.** Con bimodalidad, techos y varianzas desiguales, el contraste de medias (Welch) y el rank-sum (Wilcoxon) se reportan como **descriptivos**, no como pruebas de una diferencia poblacional. Wilcoxon detecta dominancia estocástica, no una diferencia de medianas, cuando las formas distribucionales difieren; por eso se acompaña de Cliff's δ.
+> **Advertencia inferencial.** Con mezclas, techos y varianzas desiguales, el contraste de medias (Welch) y el rank-sum (Wilcoxon) se reportan como **descriptivos**, no como pruebas de una diferencia poblacional. Wilcoxon detecta dominancia estocástica, no una diferencia de medianas, cuando las formas distribucionales difieren; por eso se acompaña de Cliff's δ.
 
 - En PF1, la separación es completa (Cliff = +1) en todas las tasas: no hay solapamiento entre strategic y random. La ventaja es máxima en 0.015–0.020.
 - En PF5, la separación también es completa pero **en contra** de strategic en 0.005–0.015 (Cliff = −1). En 0.020 es −0.94. En 0.025 el Cliff cambia a +0.61, pero la diferencia de medias es −0.017 y Welch p = 0.221: la “ventaja” es de forma/techo, no de nivel. En 0.030–0.040 las diferencias son ≤0.001 y no tienen relevancia práctica, aunque algunas p sean <0.05 por la varianza casi nula.
@@ -354,11 +420,11 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 
 ### 12.1 Se confirma
 
-1. **Zona crítica de strategic PF5 en 0.015–0.020.** A 50k, 0.015 es trampa baja (0.276; 96.7% < 0.35) y 0.020 es transición (0.537); el techo empieza en 0.025 (0.976; 93.3% > 0.90). A 100k, 0.015 sigue en 0.267 y 0.020 salta a 0.950.
+1. **Zona crítica de strategic PF5 en 0.015–0.020.** A 50k, 0.015 es trampa baja (0.276; 96.7% < 0.35) y 0.020 es transición (0.537); el techo empieza en 0.025 (0.976; 93.3% > 0.90). En el batch de 100k, 0.015 sigue en 0.267 y 0.020 sube 0.685→0.950 (pareado).
 2. **Random es determinista en todas las celdas.** DE ≤ 0.015; en la mayoría ≤ 0.01. No hay bimodalidad ni colapso estocástico en random (al menos en el rango y N estudiados).
-3. **PF1 muestra el fenómeno desplazado.** La transición de PF1 está en 0.010–0.015: a 50k, 0.015 es bimodal/sugestivo (0.839/0.998); a 100k, 97% en techo. En 0.010, PF1 sigue subiendo a 100k (0.304→0.576).
+3. **PF1 muestra el fenómeno desplazado.** La transición de PF1 está en 0.010–0.015: a 50k, 0.015 es una mezcla sugestiva (0.839/0.998), no una bimodalidad confirmada; a 100k, 97% en techo. En 0.010, PF1 sigue subiendo: 0.324→0.576 en el batch pareado de 100k (el corte independiente de 50k daba 0.304).
 4. **El “umbral 0.04” a 10k era transitorio.** A 10k, solo 0.040 PF1 está cerca del techo (0.96); a 50k, el techo de PF1 se extendió a 0.020 y el de PF5 a 0.025. La curva de fase depende fuertemente del horizonte.
-5. **La bimodalidad de PF1 0.015 es real como mezcla GMM** (ΔBIC +103), aunque el dip no sobreviva Holm. Es una mezcla entre conformidad parcial (~0.84) y techo (~1.00), no entre trampa baja y techo.
+5. **PF1 0.015 muestra una mezcla GMM fuerte** (ΔBIC +103), pero el dip no sobrevive Holm; se reporta como **exploratoria**, no como bimodalidad confirmada. La mezcla es entre conformidad parcial (~0.84) y techo (~1.00), no entre trampa baja y techo.
 
 ### 12.2 No se confirma
 
@@ -372,8 +438,8 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 1. **Reversión cualitativa del ranking de estrategias por PF × cobertura.** Con PF1: strategic > random > income en todo el rango. Con PF5 y cobertura ≤0.020: random > income > strategic. Con PF5 y cobertura ≥0.030: strategic ≈ random > income. No es un cambio de magnitud: es un cambio de signo y de orden.
 2. **Tamaño del fracaso de strategic PF5:** −0.53 a −0.68 de PIR frente a random en 0.005–0.015, con separación completa (Cliff −1). En 0.020, −0.44 (Cliff −0.94). Es el hallazgo más fuerte del experimento.
 3. **Mecanismo correlacional: la cobertura de señales se angosta en strategic PF5.** En las celdas de trampa, la fracción de contribuyentes alguna vez señalados es ~0.68–0.74, frente a ~0.97–0.98 en random PF5 y ~0.98–0.99 en strategic PF1. El fiscal-risk-score medio es 1.31 y 1.16 en 0.005–0.010 y 0.85 en 0.015, frente a ~0.0–0.3 en las demás. Consistente con un targeting que se concentra en un subconjunto y deja fuera a una fracción grande; es descriptivo, no causal.
-4. **Horizonte: 50k no es estado estacionario en las celdas de transición.** PF1 0.010 sigue subiendo a 100k (0.304→0.576; 30/30 se mueven >0.05); PF5 0.020 sube 0.537→0.950 (25/30 se mueven >0.05). Reportar solo 50k sobreestima la trampa de PF5 0.020 y subestima el avance de PF1 0.010.
-5. **El colapso <0.15 no captura la trampa de PF5.** PF5 0.005–0.015 está en 0.16–0.28, por encima del umbral; la definición de colapso solo detecta PF1 0.005. Se recomienda reportar en paralelo la fracción <0.35 y las componentes GMM.
+4. **Horizonte: 50k no es estado estacionario en las celdas de transición.** En el batch pareado de 100k, PF1 0.010 sube 0.324→0.576 (30/30 se mueven >0.05) y PF5 0.020 sube 0.685→0.950 (25/30 se mueven >0.05). Los cortes independientes de 50k daban 0.304 y 0.537. Reportar solo 50k sobreestima la trampa de PF5 0.020 y subestima el avance de PF1 0.010.
+5. **El colapso <0.15 no captura la trampa de PF5.** PF5 0.005–0.015 está en 0.16–0.28, por encima del umbral; la definición de colapso solo detecta PF1 0.005. Se reporta en paralelo la **fracción final <0.35** como baja conformidad; el 0.35 sostenido se usa solo como sensibilidad (sección 6.2), no como colapso. Las componentes GMM quedan como análisis exploratorio.
 6. **La inferencia clásica es engañosa:** la interacción η² = 0.115 supera al efecto principal de PF (0.041); el Mann–Whitney marginal PF1 vs PF5 no es significativo (p = 0.137) mientras la interacción es enorme; la heterocedasticidad (razón de DE 128) y la curtosis 20 invalidan F/p. Los contrastes por celda y Cliff's δ son la evidencia robusta.
 7. **Paradoja de Simpson en las correlaciones:** detección +0.726 global vs −0.186 parcial; señales +0.204 global vs −0.570 (PF1)/+0.880 (PF5). Cualquier conclusión mecanística basada en correlaciones globales sería incorrecta.
 
@@ -381,7 +447,7 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 
 ## 13. Caveats y límites
 
-1. **N=30 por celda es modesto para bimodalidad.** El dip test y el GMM tienen baja potencia/estabilidad con N=30; una componente minoritaria de 3–5 runs puede deberse a un outlier. Se marcaron esos casos, pero no se puede descartar que una N mayor revele una mezcla real.
+1. **N=30 por celda es modesto para bimodalidad.** El dip test y el GMM tienen baja potencia/estabilidad con N=30; una componente minoritaria de 3–5 runs puede deberse a un outlier. Se marcaron esos casos, pero no se puede descartar que una N mayor revele una mezcla real. Por eso la bimodalidad no se declara en el deck y queda como brecha.
 2. **El GMM 2 puede ajustar outliers y colas, no solo modas.** En celdas techo, el BIC prefiere 2 componentes por la varianza casi nula, no por bimodalidad. Se usó la regla de rango/techo y peso minoritario, pero es una decisión metodológica; los resultados crudos están en `bimodalidad.csv`.
 3. **No hay random/income a 100k.** La comparación de estrategias a 100k no es posible; solo se compara strategic 50k vs 100k y se usa random 50k como referencia.
 4. **50k y 100k son independientes.** La comparación entre horizontes es entre runs; solo la transición 50k→100k dentro de las corridas de 100k es pareada.
@@ -390,7 +456,7 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 7. **`fiscal-risk-score`, PRA y cobertura de señales son endógenos.** Sus correlaciones describen el estado del sistema, no efectos causales.
 8. **La grilla de parámetros es finita.** No se puede localizar el umbral con precisión mayor que el espaciado (0.005); el cruce PF5 está entre 0.015 y 0.020 a 100k, y entre 0.020 y 0.025 a 50k.
 9. **No se aplicó corrección de múltiples comparaciones a las correlaciones** (exploratorias). Los contrastes strategic vs random usan BH; los dip usan Holm. Los p del ANOVA son descriptivos.
-10. **No se testea formalmente “no biestabilidad”.** Se concluye “no hay evidencia de biestabilidad estable” a partir de dip/GMM/transiciones, no “se demuestra ausencia”.
+10. **No se testea formalmente “no biestabilidad”.** Se concluye “no hay evidencia de biestabilidad estable” a partir de GMM/transiciones y de la persistencia a 100k; el dip se reporta solo como análisis exploratorio. No se “demuestra ausencia”.
 11. **`SS_PIAR` no es confiable** y no se usó; cualquier análisis previo que lo haya usado como detector de estado estacionario debe revisarse.
 12. **Los datos de 50k strategic tienen un mínimo de PIR 0.110**, por lo que el colapso <0.15 es poco frecuente; no debe confundirse “no colapsa” con “cumple”.
 
@@ -419,12 +485,32 @@ La evolución temporal (fig3) muestra que las celdas de techo se saturan tempran
 | `hallazgos_clave.json` | Resumen legible por máquina de los hallazgos principales. |
 | `fig1_curva_fase.png` | Curva de fase 50k (PF1/PF5; 3 estrategias). |
 | `fig2_ventana_vs_final.png` | Ventana 30k–50k vs final; sesgo del snapshot. |
-| `fig3_trayectorias.png` | Trayectorias strategic por tasa; mediana, IQR y 6 runs/celda. |
+| `fig3_trayectorias.png` | Trayectorias strategic 50k por tasa; mediana, IQR y 6 runs/celda (canónica). |
+| `fig3_trayectorias_100k.png` | Trayectorias strategic 100k (cinco tasas); media e IQR; versión del deck. |
 | `fig4_distribuciones_anova.png` | Distribución por run + QQ/residuos del ANOVA. |
-| `fig5_colapso.png` | Fracción de colapso, KM y tiempos. |
+| `fig5_colapso.png` | Fracción de colapso, KM y tiempos (canónica; incluye línea horizontal 0.5). |
+| `fig5_colapso_035.png` | Sensibilidad del colapso a umbral 0.35; KM/tiempos de PF1 0.015. |
 | `fig6_gmm_criticas.png` | ECDF + GMM en 8 celdas críticas. |
+| `fig_pf5_0020_50k_runs.png` | Las 30 corridas de PF5 0.020 a 50k; mediana, media, IQR y estado final. |
 | `fig7_50k_vs_100k.png` | Trayectoria pareada, Δ, techo y movimiento. |
 | `fig8_correlaciones.png` | Scatters, heatmap global/parcial/PF y correlación intra-tasa. |
+
+### 14.1 Figuras canónicas y figuras del deck
+
+Las figuras del deck son variantes de las canónicas; no cambian los datos, solo el encuadre o el estadístico graficado. Viven en el repo `diapo_creator`, bajo `avance_tesis_definitivo/assets/`.
+
+| Tema | Canónica (este informe) | Deck | Cambio |
+|---|---|---|---|
+| Curva de fase | `fig1_curva_fase.png` | `fig1_curva_fase_v2.png` | Líneas continuas para todas las estrategias; sin umbrales 0.15/0.90. |
+| Trayectorias 50k | `fig3_trayectorias.png` | `fig3_trayectorias_v2.png` | Media + IQR; sin corridas individuales; líneas continuas. |
+| Trayectorias 100k | — | `fig3_trayectorias_100k.png` | Nueva: cinco tasas conflictivas, media + IQR. |
+| Colapso | `fig5_colapso.png` | `fig5_colapso.png` | Sin la línea horizontal 0.5; el resto igual. |
+| Colapso 0.35 | — | `fig5_colapso_035.png` | Nueva sensibilidad: mismo detector con umbral 0.35; paneles (b)/(c) para PF1 0.015. |
+| Horizonte | `fig7_50k_vs_100k.png` | `fig7_50k_vs_100k.png` | Solo panel (b): cambio PIR(100k) − PIR(50k); se eliminan (a), (c) y (d). |
+| Correlaciones | `fig8_correlaciones.png` | `fig8_key.png` | Recorte de (e)/(f) con eje X completo: columnas del heatmap y tasas 0.005–0.040. |
+| PF5 0.020 | — | `fig_pf5_0020_50k_runs.png` | Nueva: 30 corridas, media/mediana/IQR y estado final. |
+
+**Criterio de las figuras del deck:** no se dibujan umbrales ni líneas de referencia que no estén explicados; no se muestran corridas individuales salvo la lámina de PF5 0.020; cuando una figura tiene varios paneles redundantes, se conserva solo el que sostiene la tarjeta. La figura de colapso 0.35 se usa para mostrar que el primer cruce no distingue una trampa de un dip; no reemplaza al colapso 0.15.
 
 **Reproducir:**
 
@@ -433,4 +519,4 @@ cd /home/mts/Proyectos/Tesis/tesis
 Resultados_experimentos/venv/bin/python Resultados_experimentos/Exp_definitivo/analizar_definitivo.py
 ```
 
-El script no escribe fuera de `Resultados_experimentos/Exp_definitivo/` y no toca `server_runs/data/`.
+El script no escribe fuera de `Resultados_experimentos/Exp_definitivo/` y no toca `server_runs/data/`. Reproduce las figuras canónicas y el análisis primario con umbral 0,15. Las variantes de presentación (0,35; 30 corridas; trayectorias 100k; recortes) se generaron a partir de los mismos CSV y están documentadas en 14.1.
